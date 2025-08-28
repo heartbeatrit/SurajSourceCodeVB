@@ -1,0 +1,7 @@
+[ODBC]
+DRIVER=SQL Server
+UID=sa
+WSID=RK
+APP=2007 Microsoft Office system
+SERVER=Rk\RK2014
+Description=RK

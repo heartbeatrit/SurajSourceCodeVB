@@ -1,0 +1,23 @@
+Pending ERP Points
+ 
+1 Min Stock Report -> DONE 
+2 We found ERP Problem that When we pick Purchase order Sno in GRN time When we pick Sno and click on OK than again user can pick up same sno from pick up gird before save the GRN. We require when user pick any sno than again it’s not pick before save the document in any pick up mode (Ex:- P.O to Indent , GRN to PO)
+3 Purchase Return Problem :- Excise Entry Double
+4 Packing List Require in Domestic Sales   
+5 PCFC Loan related development in Bank Receipt Entry.
+6 Qty For excise Show auto in Excise Entry Screen.
+ 
+ 
+ 
+Pending Production Points
+  
+1 Id Memo, Yield Sheet and internal plant material transfer Related Development in All Plant. (Multiple Cycle problem)
+2 Short Qty related Development
+3 Sales Challan Development
+4 On click Report  module for Sri Kunalbhai
+5 Working Sheet
+6 Internal Order prepared intimation to other plant user.
+7 Size wise Process in Work Order and pick same size wise  process in planning copy
+8 Print Link Order no & internal order no in Work Order Format
+
+ 

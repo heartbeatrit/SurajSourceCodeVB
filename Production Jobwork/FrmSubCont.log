@@ -1,0 +1,72 @@
+Line 580: Class XButtons.XButton of control cmdaccept was not a loaded control class.
+Line 602: Class XButtons.XButton of control cmddiscard was not a loaded control class.
+Line 1111: Class XButtons.XButton of control cmdPrint was not a loaded control class.
+Line 1133: Class XButtons.XButton of control cmdCancel was not a loaded control class.
+Line 1155: Class XButtons.XButton of control Cmdsave was not a loaded control class.
+Line 1177: Class XButtons.XButton of control cmdDelete was not a loaded control class.
+Line 1200: Class XButtons.XButton of control cmdAddon was not a loaded control class.
+Line 1222: Class XButtons.XButton of control cmdAdjustchln was not a loaded control class.
+Line 1244: Class XButtons.XButton of control CmdOAAdjust was not a loaded control class.
+Line 1266: Class XButtons.XButton of control CmdPrintAnn was not a loaded control class.
+Line 1462: Class XButtons.XButton of control CmdExit was not a loaded control class.
+Line 1484: Class XButtons.XButton of control cmdProductDetail was not a loaded control class.
+Line 586: The property name _ExtentX in cmdaccept is invalid.
+Line 587: The property name _ExtentY in cmdaccept is invalid.
+Line 589: The property name Caption in cmdaccept is invalid.
+Line 600: The property name ContainerID in cmdaccept is invalid.
+Line 580: Property Picture in cmdaccept could not be set.
+Line 608: The property name _ExtentX in cmddiscard is invalid.
+Line 609: The property name _ExtentY in cmddiscard is invalid.
+Line 611: The property name Caption in cmddiscard is invalid.
+Line 622: The property name ContainerID in cmddiscard is invalid.
+Line 602: Property Picture in cmddiscard could not be set.
+Line 1117: The property name _ExtentX in cmdPrint is invalid.
+Line 1118: The property name _ExtentY in cmdPrint is invalid.
+Line 1120: The property name Caption in cmdPrint is invalid.
+Line 1131: The property name ContainerID in cmdPrint is invalid.
+Line 1111: Property Picture in cmdPrint could not be set.
+Line 1139: The property name _ExtentX in cmdCancel is invalid.
+Line 1140: The property name _ExtentY in cmdCancel is invalid.
+Line 1142: The property name Caption in cmdCancel is invalid.
+Line 1153: The property name ContainerID in cmdCancel is invalid.
+Line 1133: Property Picture in cmdCancel could not be set.
+Line 1161: The property name _ExtentX in Cmdsave is invalid.
+Line 1162: The property name _ExtentY in Cmdsave is invalid.
+Line 1164: The property name Caption in Cmdsave is invalid.
+Line 1175: The property name ContainerID in Cmdsave is invalid.
+Line 1155: Property Picture in Cmdsave could not be set.
+Line 1184: The property name _ExtentX in cmdDelete is invalid.
+Line 1185: The property name _ExtentY in cmdDelete is invalid.
+Line 1187: The property name Caption in cmdDelete is invalid.
+Line 1198: The property name ContainerID in cmdDelete is invalid.
+Line 1177: Property Picture in cmdDelete could not be set.
+Line 1206: The property name _ExtentX in cmdAddon is invalid.
+Line 1207: The property name _ExtentY in cmdAddon is invalid.
+Line 1209: The property name Caption in cmdAddon is invalid.
+Line 1220: The property name ContainerID in cmdAddon is invalid.
+Line 1200: Property Picture in cmdAddon could not be set.
+Line 1228: The property name _ExtentX in cmdAdjustchln is invalid.
+Line 1229: The property name _ExtentY in cmdAdjustchln is invalid.
+Line 1231: The property name Caption in cmdAdjustchln is invalid.
+Line 1242: The property name ContainerID in cmdAdjustchln is invalid.
+Line 1222: Property Picture in cmdAdjustchln could not be set.
+Line 1250: The property name _ExtentX in CmdOAAdjust is invalid.
+Line 1251: The property name _ExtentY in CmdOAAdjust is invalid.
+Line 1253: The property name Caption in CmdOAAdjust is invalid.
+Line 1264: The property name ContainerID in CmdOAAdjust is invalid.
+Line 1244: Property Picture in CmdOAAdjust could not be set.
+Line 1273: The property name _ExtentX in CmdPrintAnn is invalid.
+Line 1274: The property name _ExtentY in CmdPrintAnn is invalid.
+Line 1276: The property name Caption in CmdPrintAnn is invalid.
+Line 1287: The property name ContainerID in CmdPrintAnn is invalid.
+Line 1266: Property Picture in CmdPrintAnn could not be set.
+Line 1468: The property name _ExtentX in CmdExit is invalid.
+Line 1469: The property name _ExtentY in CmdExit is invalid.
+Line 1471: The property name ImageLeft in CmdExit is invalid.
+Line 1482: The property name ContainerID in CmdExit is invalid.
+Line 1462: Property Picture in CmdExit could not be set.
+Line 1491: The property name _ExtentX in cmdProductDetail is invalid.
+Line 1492: The property name _ExtentY in cmdProductDetail is invalid.
+Line 1494: The property name ImageLeft in cmdProductDetail is invalid.
+Line 1505: The property name ContainerID in cmdProductDetail is invalid.
+Line 1484: Property Picture in cmdProductDetail could not be set.

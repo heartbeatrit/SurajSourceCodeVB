@@ -1,0 +1,8 @@
+Line 62: Class Restaurant.xpcmdbutton of control cmdCancel was not a loaded control class.
+Line 72: Class Restaurant.xpcmdbutton of control cmdPrint was not a loaded control class.
+Line 68: The property name _extentx in cmdCancel is invalid.
+Line 69: The property name _extenty in cmdCancel is invalid.
+Line 62: Property Font in cmdCancel could not be set.
+Line 78: The property name _extentx in cmdPrint is invalid.
+Line 79: The property name _extenty in cmdPrint is invalid.
+Line 72: Property Font in cmdPrint could not be set.

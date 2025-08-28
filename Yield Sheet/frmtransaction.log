@@ -1,0 +1,6 @@
+Line 178: Class nService.datecontrol of control dateto was not a loaded control class.
+Line 187: Class nService.datecontrol of control datefrom was not a loaded control class.
+Line 184: The property name _ExtentX in dateto is invalid.
+Line 185: The property name _ExtentY in dateto is invalid.
+Line 193: The property name _ExtentX in datefrom is invalid.
+Line 194: The property name _ExtentY in datefrom is invalid.

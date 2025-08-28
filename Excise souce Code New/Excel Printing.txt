@@ -1,0 +1,18 @@
+With ActiveSheet.PageSetup
+        .PrintTitleRows = "$1:$2"
+        .PrintTitleColumns = ""
+    End With
+    ActiveSheet.PageSetup.PrintArea = ""
+    With ActiveSheet.PageSetup
+        .LeftHeader = ""
+        .CenterHeader = ""
+... lots of lines removed! ...
+        .CenterVertically = False
+        .Orientation = xlLandscape
+        .Draft = False
+        .PaperSize = xlPaperA4
+        .FirstPageNumber = xlAutomatic
+        .Order = xlDownThenOver
+        .BlackAndWhite = False
+        .Zoom = 100
+    End With 

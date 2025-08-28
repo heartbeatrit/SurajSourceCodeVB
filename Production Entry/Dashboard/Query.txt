@@ -1,0 +1,3 @@
+stocktable
+	exiseas
+	qc as per tr. type

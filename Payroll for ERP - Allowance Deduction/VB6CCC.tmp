@@ -1,0 +1,19 @@
+VERSION 5.00
+Begin VB.Form FrmEmployee 
+   Appearance      =   0  'Flat
+   BackColor       =   &H80000005&
+   ClientHeight    =   6780
+   ClientLeft      =   120
+   ClientTop       =   120
+   ClientWidth     =   10320
+   ControlBox      =   0   'False
+   LinkTopic       =   "Form1"
+   ScaleHeight     =   6780
+   ScaleWidth      =   10320
+   StartUpPosition =   3  'Windows Default
+End
+Attribute VB_Name = "FrmEmployee"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False

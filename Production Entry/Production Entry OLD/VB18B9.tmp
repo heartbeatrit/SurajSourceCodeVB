@@ -1,0 +1,98 @@
+VERSION 5.00
+Object = "{AE106030-6295-4032-B94A-58E066679281}#1.1#0"; "XButtons.ocx"
+Begin VB.Form FrmItemUpload 
+   Appearance      =   0  'Flat
+   BackColor       =   &H80000005&
+   BorderStyle     =   1  'Fixed Single
+   ClientHeight    =   6690
+   ClientLeft      =   15
+   ClientTop       =   15
+   ClientWidth     =   7695
+   ControlBox      =   0   'False
+   LinkTopic       =   "Form1"
+   MaxButton       =   0   'False
+   MDIChild        =   -1  'True
+   MinButton       =   0   'False
+   ScaleHeight     =   6690
+   ScaleWidth      =   7695
+   Begin XButtons.XButton cmdImport 
+      Height          =   585
+      Left            =   240
+      TabIndex        =   0
+      Tag             =   "8"
+      Top             =   600
+      Width           =   1260
+      _ExtentX        =   2223
+      _ExtentY        =   1032
+      ForeColor       =   0
+      Caption         =   "Import Excel"
+      Picture         =   "FrmItemUpload.frx":0000
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ContainerID     =   263028
+   End
+   Begin XButtons.XButton cmdExit 
+      Height          =   585
+      Left            =   2640
+      TabIndex        =   1
+      Top             =   600
+      Width           =   1095
+      _ExtentX        =   1931
+      _ExtentY        =   1032
+      ForeColor       =   0
+      Caption         =   "E&xit"
+      Picture         =   "FrmItemUpload.frx":04CF
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ContainerID     =   263028
+   End
+   Begin XButtons.XButton cmdSave 
+      Height          =   585
+      Left            =   1560
+      TabIndex        =   2
+      Top             =   600
+      Width           =   1110
+      _ExtentX        =   1958
+      _ExtentY        =   1032
+      ForeColor       =   0
+      Caption         =   "&Save"
+      Picture         =   "FrmItemUpload.frx":0A29
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ContainerID     =   263028
+   End
+   Begin VB.Image ImageBar 
+      Height          =   375
+      Left            =   0
+      Picture         =   "FrmItemUpload.frx":0F83
+      Stretch         =   -1  'True
+      Top             =   0
+      Width           =   18975
+   End
+End
+Attribute VB_Name = "FrmItemUpload"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False

@@ -1,0 +1,23 @@
+Select Employee.empCompId,Employee.Empid,Employee.Name,
+Case When EmployeeLEave.Leave='CL' then Total Else 0 End+
+(Select Sum(Days) From MOnthlyleave m where Mondate<'31-May-2023' 
+and empid =Employeeleave.EmpID and Type='CL')  as CLTotal,
+Case When EmployeeLEave.Leave='PL' then Total Else 0 End as PLTotal,
+Case When EmployeeLEave.Leave='SL' then Total Else 0 End as SLTotal,
+Sum(Case when Monthlyleave.Type='CL' then Days else 0 End) as UsedCL,
+Sum(Case when Monthlyleave.Type='PL' then Days else 0 End) as UsedPL,
+Sum(Case when Monthlyleave.Type='SL' then Days else 0 End) as UsedSL,
+Case When EmployeeLEave.Leave='CL' then Total Else 0 End-
+Sum(Case when Monthlyleave.Type='CL' then Days else 0 End) as BalanceCL,
+Case When EmployeeLEave.Leave='PL' then Total Else 0 End-
+Sum(Case when Monthlyleave.Type='PL' then Days else 0 End) as BalancePL, 
+Case When EmployeeLEave.Leave='SL' then Total Else 0 End-
+Sum(Case when Monthlyleave.Type='sL' then Days else 0 End) as BalancesL     From EmployeeLeave 
+Inner join Employee On Employee.Empid = Employeeleave.EmpID 
+Left outer join Monthlyleave On employeeleave.Empid = Monthlyleave.empid and 
+Monthlyleave.Mondate between '31-May-2023' and '31-May-2023' and Monthlyleave.Type=Employeeleave.Leave 
+Group  by Employee.EmpID ,Employee.EmpCompId ,Employeeleave.Total,Employeeleave.Leave,Employee.Name  
+
+
+
+ 

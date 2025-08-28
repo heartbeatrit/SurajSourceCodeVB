@@ -1,0 +1,40 @@
+.OPTION EXPLICIT
+.Set Cabinet=off
+.Set Compress=off
+.Set MaxDiskSize=CDROM
+.Set ReservePerCabinetSize=6144
+.Set DiskDirectoryTemplate=".."
+.Set CompressionType=MSZIP
+.Set CompressionLevel=7
+.Set CompressionMemory=21
+.Set CabinetNameTemplate="T.fat Report Desktop.CAB"
+"Setup.Lst"
+"setup.exe"
+.Set Cabinet=on
+.Set Compress=on
+"T.fat Report Desktop.exe"
+"msvbvm60.dll"
+"oleaut32.dll"
+"olepro32.dll"
+"asycfilt.dll"
+"stdole2.tlb"
+"COMCAT.DLL"
+"msado26.tlb"
+"msdbrptr.dll"
+"msstdfmt.dll"
+"TfatStdLibrary.dll"
+"TFATErpDLL.dll"
+"MSCOMCTL.OCX"
+"MSCOMCT2.OCX"
+"MSADODC.OCX"
+"XButtons.ocx"
+"MSHFLXGD.OCX"
+"FM20.DLL"
+"XPButton.ocx"
+"TABCTL32.OCX"
+"MSCHRT20.OCX"
+"picclp32.ocx"
+"XGridInputs78.ocx"
+"SETUP1.EXE"
+"VB6STKIT.DLL"
+"ST6UNST.EXE"

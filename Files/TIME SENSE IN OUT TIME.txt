@@ -1,0 +1,11 @@
+Drop table TempInout 
+Create Table TempInout (No varchar(50),TMNo varchar(50),EnNo varchar(50),Name text,GMNo varchar(50),Mode varchar(50),
+INOUT varchar(50) ,Antipass varchar(50),DaiGong varchar(50),Inouttime Datetime )
+
+bulk insert [dbo].TempInout from 'F:\timesense.txt' with (fieldterminator = '\t', rowterminator = '
+', FIRSTROW = 2 )
+ 
+ 
+Select No, EnNo as Empid,Convert(Datetime,Convert(varchar(10),Inouttime,103),103) as ADate,
+Name,Case When INOUT ='S' then 'IN' Else 'OUT' End as InoutFlag,Inouttime from Tempinout
+ 

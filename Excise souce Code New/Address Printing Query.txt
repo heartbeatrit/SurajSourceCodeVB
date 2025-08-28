@@ -1,0 +1,27 @@
+Dim mParty As String, mAdrl1 As String, mAdrl2 As String, mAdrl3 As String, mCIty As String, mEccno As String, mRange As String, mDiv As String
+        
+        mParty = FindValuenTfatSet("Select Name From " + mnTfatSet + ".Dbo.TfatBranch ")
+        mAdrl1 = FindValuenTfatSet("Select Addrl1 From " + mnTfatSet + ".Dbo.TfatBranch ")
+        mAdrl2 = FindValuenTfatSet("Select Addrl2 From " + mnTfatSet + ".Dbo.Tfatbranch ")
+        mAdrl3 = FindValuenTfatSet("Select Addrl3 From " + mnTfatSet + ".Dbo.TfatBranch ")
+        mCIty = FindValuenTfatSet("Select aCity +'-'+ aPin From " + mnTfatSet + ".Dbo.TfatBranch ")
+        mEccno = FindValuenTfatSet("Select ECCno From " + mnTfatSet + ".Dbo.TfatBranch ")
+        mRange = FindValuenTfatSet("Select Range   From " + mnTfatSet + ".Dbo.TfatBranch ")
+        mDiv = FindValuenTfatSet("Select  Div  From " + mnTfatSet + ".Dbo.TfatBranch ")
+        
+        oSheet.Rows.Cells(3, 1).Formula = mParty
+        oSheet.Rows.Cells(4, 1).Formula = mAdrl1
+        oSheet.Rows.Cells(5, 1).Formula = mAdrl2
+        oSheet.Rows.Cells(6, 1).Formula = mAdrl3
+        oSheet.Rows.Cells(7, 1).Formula = mCIty
+        oSheet.Rows.Cells(8, 1).Formula = "ECC No. : " + mEccno
+        oSheet.Rows.Cells(9, 1).Formula = "Range : " + mRange + "   " + "Div : " + mDiv
+        Dim mFdate As String, mTDate As String
+        
+        mFdate = Format(frmExcise.DTPSDate.Value, "dd-MMM-yyyy")
+        mTDate = Format(frmExcise.DTPEDate.Value, "dd-MMM-yyyy")
+        oSheet.Rows.Cells(10, 1).Formula = "From Date : " + mFdate + "  " + "To Date : " + mTDate
+        If frmExcise.OBTariff.Value = True Then
+            oSheet.Rows.Cells(11, 1).Formula = "Tariff : " + frmExcise.CmbCode.Text
+        End If
+   

@@ -1,0 +1,15 @@
+Select I.Srl,Grade=I.Xgrade,[OD THK]=I.xOD+' OD X '+I.XThk+' THK ',Length=I.XLength+' '+isnull(D.F002,''), PartyName=Case When IsNull(Master.Name,'')= '' Then m.Name Else master.Name End,
+OrderNo=Case When isnull(O54.Srl,'')='' Then o.Srl else o54.Srl End  ,WoNo = (Case When Isnull(W.Srl,'') = '' then w1.Srl Else w.Srl End),
+ I.Qty,OrderQty=I.Qty-I.Pending,  I.Pending,Hold=(Case when   IsNull(O54.HoldFlag,0)=0 then '' else 'HOLD'   end),Hold1=(Case when   IsNull(O.HoldFlag,0)=0 then '' else 'HOLD'   end),
+AI.F039 as MaterialReqdDate, DelyDate=Case When Isnull(AddonOS.F079,'')='' Then OS1.F079 Else AddonOS.F079 End  
+From IndentStk I   Inner Join ItemMaster on ItemMaster.code=I.Code left outer Join AddonIP AI on AI.yearcode+AI.type+AI.prefix+AI.srl = I.yearcode+I.type+I.prefix+I.srl and ai.docdate = i.docdate 
+left outer Join TempIndAddon  D on D.YearCode=I.YearCode And D.Branch=I.Branch  And D.Type=I.Type And D.Prefix=I.Prefix And D.Srl=I.Srl And D.Sno=I.Sno     
+ Left Outer Join workorder w on w.YearCode=Substring(D.F085,8,11) And w.Branch=D.Branch And w.Type=Substring(D.F085,19,3)  And w.Prefix=Substring(D.F085,22,8) And w.Srl=Left(D.F085,6) And 
+ w.Sno=Right(D.F085,5)        
+Left Outer Join workorder w1 on w1.YearCode+w1.Type+w1.Prefix+w1.Sno+w1.Srl = i.Wonumber 
+ Left Outer Join Ordersstk O on W1.WoParent = o.YearCode+o.Type+o.Prefix+o.Sno+o.Srl And o.Subtype='OS'  
+ Left Outer Join OrdersStk O54 on W.WoParent = o54.YearCode+o54.Type+o54.Prefix+o54.Sno+o54.Srl And o54.Subtype='OS' 
+ Left Outer Join AddonOS on AddonOs.YearCode=O54.YearCode And AddonOs.Branch=O54.Branch And AddonOs.Type=O54.Type And AddonOs.Prefix=O54.Prefix And AddonOs.Srl=O54.Srl
+ Left Outer Join AddonOS OS1 on OS1.YearCode=O.YearCode And OS1.Branch=O.Branch And OS1.Type=O.Type And OS1.Prefix=O.Prefix And OS1.Srl=O.Srl      
+ Left Outer Join Master on Master.Code=O54.Party   Left Outer Join Master m on M.Code=O.Party where I.YearCode >= '00101042016' and I.Qty>0 and I.CancFlag=0 and I.CloseFlag=0 and I.Code='SSPS'         
+ and I.SubType<>'MR' and I.Pending>0 Order by I.xGrade,cast(I.xOD as Money),Cast(I.XThk as Money)

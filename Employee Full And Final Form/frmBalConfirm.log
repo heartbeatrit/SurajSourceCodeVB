@@ -1,0 +1,30 @@
+Line 89: Class MSForms.Label of control Label1 was not a loaded control class.
+Line 124: Class MSForms.Label of control lblComp was not a loaded control class.
+Line 138: Class MSForms.Label of control lblBranch was not a loaded control class.
+Line 152: Class MSForms.OptionButton of control OBRT12SUP was not a loaded control class.
+Line 95: The property name VariousPropertyBits in Label1 is invalid.
+Line 96: The property name Caption in Label1 is invalid.
+Line 97: The property name Size in Label1 is invalid.
+Line 99: The property name FontHeight in Label1 is invalid.
+Line 100: The property name FontCharSet in Label1 is invalid.
+Line 101: The property name FontPitchAndFamily in Label1 is invalid.
+Line 130: The property name VariousPropertyBits in lblComp is invalid.
+Line 131: The property name Caption in lblComp is invalid.
+Line 132: The property name Size in lblComp is invalid.
+Line 134: The property name FontHeight in lblComp is invalid.
+Line 135: The property name FontCharSet in lblComp is invalid.
+Line 136: The property name FontPitchAndFamily in lblComp is invalid.
+Line 144: The property name VariousPropertyBits in lblBranch is invalid.
+Line 145: The property name Caption in lblBranch is invalid.
+Line 146: The property name Size in lblBranch is invalid.
+Line 148: The property name FontHeight in lblBranch is invalid.
+Line 149: The property name FontCharSet in lblBranch is invalid.
+Line 150: The property name FontPitchAndFamily in lblBranch is invalid.
+Line 159: The property name VariousPropertyBits in OBRT12SUP is invalid.
+Line 162: The property name DisplayStyle in OBRT12SUP is invalid.
+Line 163: The property name Size in OBRT12SUP is invalid.
+Line 164: The property name Value in OBRT12SUP is invalid.
+Line 165: The property name Caption in OBRT12SUP is invalid.
+Line 167: The property name FontHeight in OBRT12SUP is invalid.
+Line 168: The property name FontCharSet in OBRT12SUP is invalid.
+Line 169: The property name FontPitchAndFamily in OBRT12SUP is invalid.

@@ -1,0 +1,7 @@
+9>  cHARGES NOT COMING 
+
+10> GETTING ERROR WHILE PRESSING EDIT BUTTON , "INVALID COLUMN NAME BRANCH" 
+
+
+
+21> data is not fetching in main grid according to type selection

@@ -1,0 +1,13 @@
+SELECT a.Type as type,a.Srl as QuoNo,a.docdate as quodate,b.Name as partyname,Q.Code as ICode,I.Name as IName,
+a.Qty as qty,a.Amt as Amt,C.F002 as PersonName,C.F033 as Followup,C.F034 as Follow_Date,C.F029 as Projectname FROM Quote a 
+
+INNER JOIN Master b ON a.Code = b.Code 
+
+INNER JOIN Address d ON a.Code = d.Code and a.altaddress = d.sno  
+
+INNER JOIN AddOnQS c ON a.Branch + a.YearCode + a.Type + a.Prefix + a.Srl = c.Branch + c.YearCode + c.Type + c.Prefix + c.Srl  
+
+Inner join QuoteStk  Q ON a.Branch+a.YearCode + a.Type + a.Prefix + a.Srl = Q.Branch+Q.YearCode + Q.Type + Q.Prefix + Q.Srl  And Q.SNo='00001'  
+Inner join Itemmaster I on I.Code = Q.Code  
+Inner Join Itemmaster on  ItemMaster.code = substring(i.grouptree,1,6) Where a.branch='HO' and a.docdate between '01-Jun-2022' and GetDate() ORDER BY a.Srl
+

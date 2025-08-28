@@ -1,0 +1,385 @@
+VERSION 5.00
+Object = "{AE106030-6295-4032-B94A-58E066679281}#1.1#0"; "XButtons.OCX"
+Begin VB.Form FrmPassWord 
+   Appearance      =   0  'Flat
+   BackColor       =   &H80000005&
+   ClientHeight    =   3615
+   ClientLeft      =   120
+   ClientTop       =   120
+   ClientWidth     =   7335
+   ControlBox      =   0   'False
+   BeginProperty Font 
+      Name            =   "Tahoma"
+      Size            =   9.75
+      Charset         =   0
+      Weight          =   400
+      Underline       =   0   'False
+      Italic          =   0   'False
+      Strikethrough   =   0   'False
+   EndProperty
+   LinkTopic       =   "Form3"
+   ScaleHeight     =   3615
+   ScaleWidth      =   7335
+   StartUpPosition =   2  'CenterScreen
+   Begin VB.PictureBox Picture1 
+      Appearance      =   0  'Flat
+      BackColor       =   &H80000005&
+      ForeColor       =   &H80000008&
+      Height          =   735
+      Left            =   3960
+      Picture         =   "FrmPassword.frx":0000
+      ScaleHeight     =   705
+      ScaleWidth      =   705
+      TabIndex        =   9
+      Top             =   720
+      Width           =   735
+   End
+   Begin VB.TextBox txtPwd 
+      Appearance      =   0  'Flat
+      BackColor       =   &H00FFFFC0&
+      Height          =   375
+      IMEMode         =   3  'DISABLE
+      Left            =   5400
+      PasswordChar    =   "+"
+      TabIndex        =   2
+      Top             =   2160
+      Width           =   1575
+   End
+   Begin VB.TextBox txtUser 
+      Appearance      =   0  'Flat
+      BackColor       =   &H00FFFFC0&
+      Height          =   375
+      Left            =   5400
+      TabIndex        =   1
+      Top             =   1680
+      Width           =   1575
+   End
+   Begin XButtons.XButton cmdCancel 
+      Height          =   465
+      Left            =   5880
+      TabIndex        =   4
+      Top             =   2760
+      Width           =   1095
+      _ExtentX        =   0
+      _ExtentY        =   0
+      ForeColor       =   0
+      Caption         =   "&Cancel"
+      Picture         =   "FrmPassword.frx":0ECA
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ContainerID     =   1577382
+   End
+   Begin XButtons.XButton cmdAccept 
+      Height          =   465
+      Left            =   4800
+      TabIndex        =   3
+      Top             =   2760
+      Width           =   1095
+      _ExtentX        =   0
+      _ExtentY        =   0
+      ForeColor       =   0
+      Caption         =   "&Log IN"
+      Picture         =   "FrmPassword.frx":1688
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ContainerID     =   1577382
+   End
+   Begin VB.Image Image2 
+      Height          =   975
+      Left            =   120
+      Picture         =   "FrmPassword.frx":1C02
+      Top             =   120
+      Width           =   2250
+   End
+   Begin VB.Label Label2 
+      BackStyle       =   0  'Transparent
+      Caption         =   "&Password :"
+      BeginProperty Font 
+         Name            =   "Cambria"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   375
+      Left            =   3960
+      TabIndex        =   8
+      Top             =   2160
+      Width           =   1215
+   End
+   Begin VB.Label Label1 
+      BackStyle       =   0  'Transparent
+      Caption         =   "&User ID :"
+      BeginProperty Font 
+         Name            =   "Cambria"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   255
+      Left            =   3960
+      TabIndex        =   7
+      Top             =   1680
+      Width           =   855
+   End
+   Begin VB.Label Label5 
+      BackStyle       =   0  'Transparent
+      Caption         =   "Product Searial No."
+      BeginProperty Font 
+         Name            =   "Cambria"
+         Size            =   11.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   375
+      Left            =   120
+      TabIndex        =   6
+      Top             =   3000
+      Width           =   2175
+   End
+   Begin VB.Label Label6 
+      BackStyle       =   0  'Transparent
+      Caption         =   "ST518"
+      BeginProperty Font 
+         Name            =   "Cambria"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   375
+      Left            =   2400
+      TabIndex        =   5
+      Top             =   3000
+      Width           =   855
+   End
+   Begin VB.Line Line1 
+      X1              =   3600
+      X2              =   3600
+      Y1              =   0
+      Y2              =   3600
+   End
+   Begin VB.Image Image1 
+      Height          =   975
+      Left            =   120
+      Stretch         =   -1  'True
+      Top             =   6360
+      Visible         =   0   'False
+      Width           =   1335
+   End
+   Begin VB.Label lblheading 
+      BackStyle       =   0  'Transparent
+      Caption         =   "T.fat"
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   14.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   495
+      Left            =   120
+      TabIndex        =   0
+      Top             =   240
+      Visible         =   0   'False
+      Width           =   4335
+   End
+End
+Attribute VB_Name = "FrmPassWord"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+
+Public xLib As New TfatStdLib
+Public gUser As String
+    
+Private Sub cmdAccept_Click()
+    If FindValue("Select Ids from " + gDataBaseGenStr + "TfatPass Where Ids='" + txtUser.Text + "'") = "" Then
+        MsgBox "UserId is wrong", vbCritical + vbInformation
+        txtUser.SetFocus
+        Exit Sub
+    End If
+    'txtPwd.Text = "780631980280701511021280980180701001380980380280801790980001080380801201880511601280901511080380880380601880411980280011511401511601380780001880131280"
+    'txtPwd.Text = xlib.DeCrypt(FindValue("Select Passwords from " + gDataBaseGenStr + "TfatPass Where Ids='" + txtUser.Text + "'"))
+    If txtPwd.Text <> xLib.DeCrypt(FindValue("Select Passwords from " + gDataBaseGenStr + "TfatPass Where Ids='" + txtUser.Text + "'")) Then
+        MsgBox "Password is wrong", vbCritical + vbInformation
+        txtPwd.SetFocus
+        Exit Sub
+    End If
+    gUser = FindValue("Select Ids from " + gDataBaseGenStr + "Tfatpass Where Ids='" + txtUser.Text + "'")
+    'gUser = "ABC"
+    Unload FrmPassWord
+    'FrmMain.mnuFile.Item(0).Visible = False
+    'FrmMain.mnuTransaction.Visible = False
+    FrmMain.Show
+    
+    'FrameBranch.Visible = True
+    'BranchCollect
+End Sub
+
+Private Sub cmdCancel_Click()
+    Me.Tag = ""
+    Me.Hide
+    Unload Me
+End Sub
+
+Private Sub cmdDiscard_Click()
+    Me.Tag = ""
+    Me.Hide
+    Unload Me
+End Sub
+
+Private Sub cmdSelect_Click()
+    If gBranch = "" Or gBranchName = "" Then
+        
+        'gBranch = FindData(gDataBaseGenStr + "TfatBranch", "Code", "Code='HO0000' And CompCode='004'")
+        gBranchName = tvwBranch.SelectedItem.Text
+    End If
+    
+    If gBranch = "" Then Exit Sub
+   ' FrmMain.Caption = FrmMain.Caption + gBranchName
+    'FrmMain.StatusBar.Panels(1).Text = gBranch
+    Me.Tag = "S"
+    FrmMain.Show
+    Me.Hide
+    
+End Sub
+
+Private Sub Form_Load()
+    'cmdSelect.cap , "Select"
+    'cmdCancel.ImageSetup "Cancel", "Cancel"
+    'cmdaccept.ImageSetup "Select", "Accept"
+    ''cmddiscard.ImageSetup "Cancel", "Discard"
+    'cmdDefineNew.ImageSetup "Add", "Define New"
+    'lblheading.Caption = "T.fat " + gSoftwareHeading
+    gBranch = ""
+End Sub
+    
+Private Sub BranchCollect()
+    Dim mUserBranch As String
+    
+    If UCase(gUser) <> "SUPER" Then
+        Dim rsUser As New ADODB.Recordset
+        'If Trim(Dir(App.Path + "\TfatVisual.Inf")) <> "" Then
+            OpenRsView rsUser, gDataBaseGenStr + "TfatBranch", "CharIndex('" + gUser + "',Users)<>0 And Code = 'HO0000' And CompCode = '004'", "Code"
+        'Else
+        '    OpenRsView rsUser, gDataBaseGenStr + "TfatUseropt", "IDs='" + gUser + "'", "Distinct Branch"
+        'End If
+        
+        If rsUser.EOF = False Then
+            rsUser.MoveFirst
+            Do While rsUser.EOF = False
+                mUserBranch = mUserBranch + "'" + rsUser!Code + "',"
+                rsUser.MoveNext
+            Loop
+        End If
+        rsUser.Close
+        If mUserBranch = "" Then Exit Sub
+        mUserBranch = Mid(mUserBranch, 1, Len(mUserBranch) - 1)
+    End If
+    
+    tvwBranch.Nodes.Clear
+    Dim mBranch As String, Rootitem As Node, mSno As Integer, mRoot As Integer
+    Dim mstr As String
+    mRoot = 0
+    
+    'mBranch = ReadFile(App.Path + "\NatureActive.Inf")
+    Dim mBranchArr() As String, i As Integer
+    mBranchArr = Split(mBranch, "#")
+    If mBranch <> "" Then
+        mBranch = ""
+        For i = 0 To UBound(mBranchArr())
+            If Trim(mBranchArr(i)) <> "" Then
+                mBranch = mBranch + "'" + mBranchArr(i) + "',"
+            End If
+        Next
+        If mBranch <> "" Then mBranch = Mid(mBranch, 1, Len(mBranch) - 1)
+    End If
+    
+    mRoot = mRoot + 1
+    Set Rootitem = tvwBranch.Nodes.Add(, , "root" + Trim(Str(mRoot)), "Bussiness Location", 3)
+    If InStr(mBranch, "#") <> 0 Then mBranch = Mid(mBranch, 2)
+    Dim rsBranch As New ADODB.Recordset
+    rsBranch.CursorLocation = adUseClient
+    If UCase(gUser) <> "SUPER" Then
+        If InStr(UCase(mUserBranch), "ALL") <> 0 Then
+            rsBranch.Open "Select Name from " + gDataBaseGenStr + "TfatBranch " + IIf(mBranch <> "", " Where Code in (" + mBranch + ")", "") + " order by Name", Xmain.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+        Else
+            rsBranch.Open "Select Name from " + gDataBaseGenStr + "TfatBranch " + IIf(mBranch <> "", " Where Code in (" + mUserBranch + ")", "") + " order by Name", Xmain.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+        End If
+    Else
+        rsBranch.Open "Select Name from " + gDataBaseGenStr + "TfatBranch " + IIf(mBranch <> "", " Where Code in (" + mBranch + ")", "") + " order by Name", Xmain.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+    End If
+    If rsBranch.EOF = False Then
+        rsBranch.MoveFirst
+        mstr = rsBranch.Fields("name")
+        With tvwBranch.Nodes
+            Do Until rsBranch.EOF
+                Set Rootitem = .Add("root" + Trim(Str(mRoot)), tvwChild, , rsBranch.Fields("name"), 2)
+                rsBranch.MoveNext
+            Loop
+        End With
+    End If
+    rsBranch.Close
+    
+    For i = 1 To tvwBranch.Nodes.Count
+        tvwBranch.Nodes.Item(i).Selected = True
+    Next
+    tvwBranch.SetFocus
+End Sub
+
+'Private Sub tvwBranch_KeyPress(KeyAscii As Integer)
+'    If KeyAscii = 13 Then SendKeys "{Tab}"
+'End Sub
+'
+'Private Sub tvwBranch_NodeClick(ByVal Node As MSComctlLib.Node)
+'    Dim mBranch As String
+'    mBranch = tvwBranch.SelectedItem.Text
+'    If mBranch <> "" Then
+'        gBranchName = mBranch
+'    End If
+'End Sub
+
+Private Sub txtPwd_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 13 Then
+        'SendKeys "{Tab}"
+        cmdAccept.SetFocus
+    End If
+End Sub
+
+Private Sub txtUser_KeyPress(KeyAscii As Integer)
+    
+    If KeyAscii = 13 Then SendKeys "{Tab}"
+End Sub
+Public Function OpenRsView(ByVal xDb As ADODB.Recordset, Optional ByVal mDataBase As String = "", Optional ByVal mCond As String = "", Optional ByVal mField As String = "", Optional ByVal mSqlStr As String = "", Optional ByVal mOrder As String = "", Optional ByVal mGroup As String = "")
+    xDb.CursorLocation = adUseClient
+    xDb.Open IIf(Trim(mSqlStr) <> "", mSqlStr, "Select " + IIf(Trim(mField) <> "", mField, "*") + " From " + mDataBase + IIf(mCond <> "", " Where " + mCond, " ") + IIf(mGroup <> "", " Group By " + mGroup, " ") + IIf(mOrder <> "", " Order By " + mOrder, " ")), Xmain.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+End Function
+

@@ -1,0 +1,10 @@
+Drop table TempInout 
+Create Table TempInout (No varchar(50),TMNo varchar(50),EnNo varchar(50),Name text,GMNo varchar(50),Mode varchar(50),
+INOUT varchar(50) ,Antipass varchar(50),DaiGong varchar(50),DateTime text )
+
+bulk insert [dbo].TempInout from 'F:\timesense.txt' with (fieldterminator = '\t', rowterminator = '
+')
+ 
+ 
+Select * from Tempinout
+ 

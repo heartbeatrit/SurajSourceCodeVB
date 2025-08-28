@@ -1,0 +1,34 @@
+Line 29: Class ProjetXPButton.XPButton of control CmdGenerate was not a loaded control class.
+Line 49: Class MSForms.ComboBox of control CmbMachine was not a loaded control class.
+Line 82: Class MSForms.ComboBox of control CmbPeriod was not a loaded control class.
+Line 114: Class MSForms.ComboBox of control CmbComp was not a loaded control class.
+Line 36: The property name _ExtentX in CmdGenerate is invalid.
+Line 37: The property name _ExtentY in CmdGenerate is invalid.
+Line 38: The property name Caption in CmdGenerate is invalid.
+Line 55: The property name VariousPropertyBits in CmbMachine is invalid.
+Line 58: The property name DisplayStyle in CmbMachine is invalid.
+Line 59: The property name Size in CmbMachine is invalid.
+Line 60: The property name MatchEntry in CmbMachine is invalid.
+Line 61: The property name ShowDropButtonWhen in CmbMachine is invalid.
+Line 62: The property name SpecialEffect in CmbMachine is invalid.
+Line 64: The property name FontHeight in CmbMachine is invalid.
+Line 65: The property name FontCharSet in CmbMachine is invalid.
+Line 66: The property name FontPitchAndFamily in CmbMachine is invalid.
+Line 89: The property name VariousPropertyBits in CmbPeriod is invalid.
+Line 91: The property name DisplayStyle in CmbPeriod is invalid.
+Line 92: The property name Size in CmbPeriod is invalid.
+Line 93: The property name MatchEntry in CmbPeriod is invalid.
+Line 94: The property name ShowDropButtonWhen in CmbPeriod is invalid.
+Line 95: The property name SpecialEffect in CmbPeriod is invalid.
+Line 97: The property name FontHeight in CmbPeriod is invalid.
+Line 98: The property name FontCharSet in CmbPeriod is invalid.
+Line 99: The property name FontPitchAndFamily in CmbPeriod is invalid.
+Line 120: The property name VariousPropertyBits in CmbComp is invalid.
+Line 123: The property name DisplayStyle in CmbComp is invalid.
+Line 124: The property name Size in CmbComp is invalid.
+Line 125: The property name MatchEntry in CmbComp is invalid.
+Line 126: The property name ShowDropButtonWhen in CmbComp is invalid.
+Line 127: The property name SpecialEffect in CmbComp is invalid.
+Line 129: The property name FontHeight in CmbComp is invalid.
+Line 130: The property name FontCharSet in CmbComp is invalid.
+Line 131: The property name FontPitchAndFamily in CmbComp is invalid.

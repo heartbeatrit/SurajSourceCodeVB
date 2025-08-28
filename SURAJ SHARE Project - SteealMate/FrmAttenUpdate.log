@@ -1,0 +1,53 @@
+Line 67: Class MSHierarchicalFlexGridLib.MSHFlexGrid of control GridData was not a loaded control class.
+Line 230: Class MSComDlg.CommonDialog of control cmdlExcel was not a loaded control class.
+Line 240: Class NewDateC.NewDate of control txtDate was not a loaded control class.
+Line 261: Class NewDateC.NewDate of control TxtDateTo was not a loaded control class.
+Line 282: Class XButtons.XButton of control cmdUpdate was not a loaded control class.
+Line 304: Class XButtons.XButton of control Command1 was not a loaded control class.
+Line 326: Class XButtons.XButton of control CmdError was not a loaded control class.
+Line 348: Class XButtons.XButton of control Command2 was not a loaded control class.
+Line 73: The property name _ExtentX in GridData is invalid.
+Line 74: The property name _ExtentY in GridData is invalid.
+Line 75: The property name _Version in GridData is invalid.
+Line 77: The property name RowHeightMin in GridData is invalid.
+Line 78: The property name BackColorFixed in GridData is invalid.
+Line 79: The property name BackColorBkg in GridData is invalid.
+Line 80: The property name AllowUserResizing in GridData is invalid.
+Line 82: The property name _NumberOfBands in GridData is invalid.
+Line 83: The property name _Band(0).Cols in GridData is invalid.
+Line 233: The property name _ExtentX in cmdlExcel is invalid.
+Line 234: The property name _ExtentY in cmdlExcel is invalid.
+Line 235: The property name _Version in cmdlExcel is invalid.
+Line 236: The property name DialogTitle in cmdlExcel is invalid.
+Line 237: The property name FileName in cmdlExcel is invalid.
+Line 238: The property name Filter in cmdlExcel is invalid.
+Line 246: The property name _ExtentX in txtDate is invalid.
+Line 247: The property name _ExtentY in txtDate is invalid.
+Line 257: The property name StartDate in txtDate is invalid.
+Line 258: The property name LastDate in txtDate is invalid.
+Line 259: The property name Text in txtDate is invalid.
+Line 267: The property name _ExtentX in TxtDateTo is invalid.
+Line 268: The property name _ExtentY in TxtDateTo is invalid.
+Line 278: The property name StartDate in TxtDateTo is invalid.
+Line 279: The property name LastDate in TxtDateTo is invalid.
+Line 280: The property name Text in TxtDateTo is invalid.
+Line 288: The property name _ExtentX in cmdUpdate is invalid.
+Line 289: The property name _ExtentY in cmdUpdate is invalid.
+Line 291: The property name Caption in cmdUpdate is invalid.
+Line 302: The property name ContainerID in cmdUpdate is invalid.
+Line 282: Property Picture in cmdUpdate could not be set.
+Line 310: The property name _ExtentX in Command1 is invalid.
+Line 311: The property name _ExtentY in Command1 is invalid.
+Line 313: The property name Caption in Command1 is invalid.
+Line 324: The property name ContainerID in Command1 is invalid.
+Line 304: Property Picture in Command1 could not be set.
+Line 332: The property name _ExtentX in CmdError is invalid.
+Line 333: The property name _ExtentY in CmdError is invalid.
+Line 335: The property name Caption in CmdError is invalid.
+Line 346: The property name ContainerID in CmdError is invalid.
+Line 326: Property Picture in CmdError could not be set.
+Line 354: The property name _ExtentX in Command2 is invalid.
+Line 355: The property name _ExtentY in Command2 is invalid.
+Line 357: The property name Caption in Command2 is invalid.
+Line 368: The property name ContainerID in Command2 is invalid.
+Line 348: Property Picture in Command2 could not be set.

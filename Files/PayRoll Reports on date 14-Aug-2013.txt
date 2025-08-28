@@ -1,0 +1,235 @@
+********Employee Report 
+Select * from Employee 
+
+Drop table tempsal
+  Select Employee.PfAppl,Employee.Profappl,Count(H.Empid) as Pdays,Employee.Empcompid as Compid,
+  Employee.Deptno as Dept,Employee.Postno,Employee.CateNo,Employee.EMpType,
+  Employee.GradeNo,H.EmpID as Empid,H.Shift as Shift,
+  Employee.RateHour*employee.HrsPerDay as Rate,employee.Basic,employee.HrsPerDay, 
+  Sum(H.Worked)+Sum(H.OT1) as TotHours into tempSal
+   from Hourlyatten H Inner Join Employee on H.EmpID = Employee.EmpID 
+  Where Mondate = '30-Jun-2013' And Employee.Status = 'W' 
+  Group By H.EmpID,H.Shift,Employee.Empcompid,
+  Employee.Deptno,Employee.Postno,Employee.CateNo,Employee.EMpType,Employee.GradeNo,
+  Employee.RateHour,employee.Basic,employee.HrsPerDay,Employee.PfAppl,Employee.ProfAppl 
+  
+  Select EmpId,Compid,Dept,Postno,Cateno,Emptype,Gradeno,
+  Shift,Basic as BasicRate,Rate,Hrsperday,Pdays,
+  Tothours,Basic*pdays as Basic,Case When Pfappl = 0 then 0 else 
+  (Basic*pdays)*12/100 end as PF,0 as Ptax
+   ,Pdays*3 as Food, Round(Rate/HrsPerDay*TotHours+(3*pdays),0) as GrossSal,
+  case when Round(Rate/HrsPerDay*TotHours+(3*pdays),0)-(Basic*pdays)<0 then 0 else 
+  Round(Rate/HrsPerDay*TotHours+(3*pdays),0)-(Basic*pdays) end as OtherAmt from TempSal 
+*******salary report 
+Employee report
+Select 
+row_number() OVER (ORDER BY Employee.Name, dept.Name) as Srno,Employee.Empid,Employee.Empcompid,
+Employee.Name as Name,Post.Name as Post,Dept.Name as department,Addon@E.F007 as Location,
+Monthly.PresentDay,Monthly.Reghr+Monthly.Ot1 as TotalHours,
+Cast(Employee.Basic as Decimal(14,2)) as BasicRate,
+Employee.Ratehour*Employee.Hrsperday as TotalRate,
+Monthly.basic,Monthly.Allamt2 as OtherAmt,Monthly.TotalAllow as GrossSal,
+Monthly.PfAmtEMP as PF,Monthly.Proftax as Ptax,Monthly.Ded2 as Food,
+Isnull(Monthly.PfAmtEMP,0)+Isnull(Monthly.Proftax,0)+Isnull(Monthly.Ded2,0) as totDed,
+Convert(char(10),Monthly.Mondate, 103) as MonthDate,
+Cast(Monthly.NetSalary as Decimal(14,2)) as NetSalary,'' as Sign  
+From (((((Monthly   LEFT JOIN Employee  on Employee.EmpID  = Monthly.EmpID) 
+LEFT JOIN EmpCategory  on EmpCategory.CateNo = Monthly.Category) 
+LEFT JOIN Post on Post.Code = Monthly.Post) LEFT JOIN Dept on Dept.Code = Monthly.Dept)
+ LEFT JOIN Grade on Grade.GradeNo = Monthly.Grade) 
+ Left join Addon@E on Addon@E.Code = Employee.Empid 
+ Where  EmpCategory.Branch=Monthly.Branch  
+ And  Post.Branch=Monthly.Branch And Dept.Branch=Monthly.Branch  And Grade.Branch=Monthly.Branch  And 
+Monthly.Mondate = '~MonDate' And Dept.Name in (~Department) And Addon@E.F007 in 
+(~Location) 
+
+!! {Para MonDate#D#10 % Location#SQX#Select Distinct Dft as Location From Addons 
+Where Subtype ='@E' And Fld ='F007' Order By Dft#Location % 
+Department#SQS#Select Distinct Name as Department From Dept Order By Dept#Department}
+
+
+
+********Attendance
+ ::Execute  
+If (Select Name from Sysobjects where Name='TempDataAtten')='TempDataAtten'  
+   Begin  Drop Table TempDataAtten End   
+::Execute Select * into TempDataAtten from (Select Shift.Name as shift,F007 as Location,Dept.Name as Department,F002 as Division,
+f003 as dydivision,f004 as Section,Post.name as post,Count(HourlyAtten.EmpID) as Present, 
+Count(Employee.Empid)-Count(HourlyAtten.EmpID) as Absent  from  employee 
+left outer join HourlyAtten on Hourlyatten.empid = employee.Empid 
+inner join Addon@E on Employee.empid = addon@e.code 
+inner join post on post.code = employee.postno inner join dept on dept.code = employee.Deptno 
+Inner join Shift on shift.code = employee.shift Where ADate Between '~FromDate' And '~ToDate' 
+Group By F007,Dept.Name,F002,f003,f004,Post.name,shift.name) as a 
+::Select Crewsize.plant,Crewsize.shift,Crewsize.Department,
+ Crewsize.Division,Crewsize.DyDivision,Crewsize.Section,Crewsize.Post,
+ Crewsize.Noofworkers,TempDataAtten.Present,TempDataAtten.Absent  from Crewsize
+Left outer join Tempdataatten On CrewSize.Plant = TempDataAtten.Location 
+And CrewSize.Shift = TempDataAtten.shift And Crewsize.Division = TempDataAtten.Division  And 
+Crewsize.dyDivision = TempDataAtten.DyDivision And CrewSize.Section = TempDataAtten.Section and 
+Crewsize.post = tempdataatten.post Where Crewsize.Plant in (~Location) And Crewsize.Shift = '~Shift'  
+!! {Para FromDate#D#10 % ToDate#D#10 % Location#SQX#Select Distinct Dft as Location From Addons Where Subtype 
+='@E' And Fld ='F007' Order By Dft#Location % Shift#SQS#Select Distinct Name as Shift From Shift Order By Shift#Shift }
+
+
+
+
+***Contractor Commission After Less 
+Select Month,YEAR,COntractor,Location,PResentdays as TotalDuty,
+Absentdays as LessDuty,Actualdays as Duty,Acommission as LessComm,
+Commission as Commission from COntractorcomm 
+Where Month ='~Month' And YEAR = '~Year' 
+ !! {Para Month#SQX#Select Distinct Month From Contractorcomm#Month 
+Year#SQX#Select Distinct YEAR From Contractorcomm#Year} 
+
+
+***Daily shiftwise reprot
+Select Row_number () Over(order by E.Empid) as Srno,
+E.Empid,E.EmpCompid,E.Name,
+Convert(varchar(10),E.Doj,103) as Joindate,
+E.Hrsperday*E.RateHour as Rate,
+Addon@E.F002 as Division,Addon@E.F007 as Location,
+Dept.Name as Dept,Addon@E.F003 as DyDivision,
+Addon@E.F005 as CName,
+Post.Name as Post,Shift.Name as Shift From HourlyAtten 
+Inner Join Employee E on HourlyAtten.EmpID = E.EmpID 
+Inner Join Addon@E on E.EmpID = Addon@E.Code 
+Inner Join Post on E.PostNo = Post.Code 
+Inner Join Dept on E.Deptno= Dept.Code 
+Inner Join Shift on E.Shift  = Shift.Code 
+Where aDate = '~ADate' And Addon@E.F007 in (~Location) And Addon@E.F003 in (~SubDivision) 
+And Addon@E.F004 in (~Section) And Post.Name in (~Post) And Shift.Name in (~Shift) 
+
+!! {Para ADate#D#10 %  Location#SQX#Select Distinct Dft From Addons Where Subtype ='@E' And Fld ='F007' Order By Dft#Location % SubDivision#SQX#Select Distinct Dft From Addons Where Subtype ='@E' And Fld ='F003' Order By Dft#SubDivision % Section#SQX#Select Distinct Dft From Addons Where Subtype ='@E' And Fld ='F004' Order By Dft#Section %  Shift#SQX#Select Distinct Name as Shift From Shift order By Name#Shift %  Post#SQX#Select Distinct Name as Post From Post order By Name#Post}
+
+
+
+
+** Contractor Commission Name 
+Select 
+Row_number () Over(Order By F005,F007) as Srno,Addon@E.F007 as Location,
+COUNT(H.EmpID) as TotalDuty,0 as LessDuty,'Contractor : '+F005 as Contractor,
+COUNT(H.EmpID)-0 as Duty,COUNT(H.EmpID)*15 as AcComm,
+0*15 as LessComm,(COUNT(H.EmpID)*15)-0*15 as Commission    
+From Hourlyatten H  
+Inner Join Employee E on H.EmpID = E.EmpID 
+Inner Join AddOn@E on AddOn@E.Code = E.EmpID 
+Where Left(dateName(m,adate),3) ='Jun' And YEAR(Adate) = '2013' 
+And addon@E.F005 ='ARUN' 
+Group By Addon@E.F007,F005  
+
+!!{Para Contractor#SQX#Select Distinct Dft From Addons Where Subtype ='@E' And Fld ='F005' Order By Dft#Contractor}
+
+
+**** Contractor Commission Table 
+Select Name from Sysobjects Where name = 'ContractorComm'
+Create Table ContractorComm (Month Varchar(10),Year Varchar(10),Contractor Varchar(100),
+Location Varchar(100),Presentdays Int, AbsentDays Int,
+ActualDays Int,Pcommission Float,Acommission Float,Commission Float) 
+
+Select 
+COUNT(H.EmpID) as PDays,
+0 as AbDays,0 as Days,
+Count(H.EmpID)*15 as PCOmmission,
+0 as ACommission,0 as Commission  
+From Hourlyatten H  
+Inner Join Employee E on H.EmpID = E.EmpID 
+Inner Join AddOn@E on AddOn@E.Code = E.EmpID 
+Where Left(dateName(m,adate),3) ='Jun' And YEAR(Adate) = '2013' 
+And addon@E.F005 ='ARUN' And Addon@E.F007 ='W P D' 
+
+
+
+
+***GATE ATTENDANCE REPORT 
+
+Select E.Empid,E.EmpCompid,
+E.Name,Addon@E.F005 as Contractor,
+'Sub Division : '+Addon@E.F003 as DyDivision,
+Post.Name as Post,' ' InTime, ' ' OutTIme,
+Dept.Name as dept From Employee E 
+Inner Join Addon@E on E.EmpID = Addon@E.Code 
+Inner Join Post on E.PostNo = Post.Code 
+Inner Join Dept on E.Deptno= Dept.Code 
+Where  E.Status = 'W' 
+
+***Absent Report 
+Select row_number () Over(order by E.Empid) as Srno,
+E.Empid,E.EmpCompid,E.Name,Addon@E.F007 as Location,
+Addon@E.F003 as DyDivision,
+Post.Name as Post,' ' InTime, ' ' OutTime,
+Dept.Name as dept From Employee E 
+Inner Join Addon@E on E.EmpID = Addon@E.Code 
+Inner Join Post on E.PostNo = Post.Code 
+Inner Join Dept on E.Deptno= Dept.Code 
+Where  E.Status = 'W' And Empid not in  
+(Select Distinct EMPid From HourlyAtten Where aDate = '~ADate') 
+And Post.Name in (~Post)  
+
+!!{Para ADate#D#10 % Post#SQX#Select Distinct Name as Post From Pot order By Name#Post}
+
+** Monthly Update Report 
+Select row_number () Over(order by E.Empid) as Srno,
+E.Empid,E.EmpCompid,E.Name,Addon@E.F007 as Location,
+Addon@E.F005 as Contractor,
+Addon@E.F004 as Section,
+Addon@E.F003 as DyDivision,Doj as JoinDate,
+Case When E.Status <> 'W' Then Convert(varchar(10),Dor,103)  else '' End as ResignDate 
+Post.Name as Post,Dept.Name as dept From Employee E 
+Inner Join Addon@E on E.EmpID = Addon@E.Code 
+Inner Join Post on E.PostNo = Post.Code 
+Inner Join Dept on E.Deptno= Dept.Code 
+Where ((E.Doj Between '~FromDate' And '~ToDate') 
+Or E.Dor Between '~FromDate' And '~ToDate'))
+
+!!{Para FromDate#D#10 % ToDate#D#10 }
+
+** monthly salary summery 
+Select 
+row_number() OVER (ORDER BY Addon@E.F007) as Srno,
+Isnull(Addon@E.F007,'') as Location, 
+Sum(Monthly.basic) as Basic,
+Sum(Monthly.Allamt2) as OtherAmt,
+Sum(Monthly.TotalAllow) as GrossSal, 
+Sum(Monthly.PfAmtEMP) as PF,
+Sum(Monthly.Proftax) as Ptax,
+Sum(Monthly.Ded2) as Food, 
+Sum(Isnull(Monthly.PfAmtEMP,0)+Isnull(Monthly.Proftax,0)+Isnull(Monthly.Ded2,0)) as  totDed, 
+Sum(Cast(Monthly.NetSalary as Decimal(14,2))) as NetSalary 
+From Monthly   
+ Inner JOIN Employee  on Employee.EmpID  = Monthly.EmpID  
+ Inner JOIN Addon@E on Addon@E.Code = Monthly.Empid 
+ Where Monthly.Mondate = '~MonDate' And Addon@E.F007 in (~Location) 
+ group By Addon@E.F007
+ 
+ !! {Para MonDate#D#10 % Location#SQX#Select Distinct Dft  From Addons 
+ Where Subtype ='@E' And Fld ='F007' Order By Dft#Location}
+
+
+**********Daily Shift wise Present Report
+Select Row_number () Over(order by E.Empid) as Srno,
+E.Empid,E.EmpCompid,E.Name,
+Convert(varchar(10),E.Doj,103) as Joindate,
+E.Hrsperday*E.RateHour as Rate,
+Addon@E.F002 as Division,Addon@E.F007 as Location,
+Dept.Name as Dept,Addon@E.F003 as DyDivision,
+Addon@E.F005 as CName,
+Post.Name as Post,Shift.Name as Shift From HourlyAtten 
+Inner Join Employee E on HourlyAtten.EmpID = E.EmpID 
+Inner Join Addon@E on E.EmpID = Addon@E.Code 
+Inner Join Post on E.PostNo = Post.Code 
+Inner Join Dept on E.Deptno= Dept.Code 
+Inner Join Shift on E.Shift  = Shift.Code 
+Where aDate = '~ADate' And Addon@E.F007 in (~Location) And Addon@E.F003 in (~SubDivision) 
+And Addon@E.F004 in (~Section) And Post.Name in (~Post) And Shift.Name in (~Shift) 
+
+!!{Para ADate#D#10 % 
+Location#SQX#Select Distinct Dft From Addons Where Subtype ='@E' And Fld ='F007' Order By Dft#Location %
+SubDivision#SQX#Select Distinct Dft From Addons Where Subtype ='@E' And Fld ='F003' Order By Dft#SubDivision %
+Section#SQX#Select Distinct Dft From Addons Where Subtype ='@E' And Fld ='F004' Order By Dft#Section %  
+Shift#SQX#Select Distinct Name as Shift From Shift order By Name#Shift % 
+Post#SQX#Select Distinct Name as Post From Post order By Name#Post}
+
+
+
+

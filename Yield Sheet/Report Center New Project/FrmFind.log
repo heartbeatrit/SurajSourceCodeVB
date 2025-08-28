@@ -1,0 +1,6 @@
+Line 27: Class Restaurant.xpcmdbutton of control cmdDiscard was not a loaded control class.
+Line 45: Class Restaurant.xpcmdbutton of control cmdAccept was not a loaded control class.
+Line 33: The property name _ExtentX in cmdDiscard is invalid.
+Line 34: The property name _ExtentY in cmdDiscard is invalid.
+Line 51: The property name _ExtentX in cmdAccept is invalid.
+Line 52: The property name _ExtentY in cmdAccept is invalid.

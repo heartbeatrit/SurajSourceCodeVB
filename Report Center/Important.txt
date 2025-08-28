@@ -1,0 +1,2512 @@
+
+****************************
+Frmkot
+****************************
+
+' Description     :   Kitchen Order Ticket.
+' Author          :   Siddhesh
+' Creation Date   :   14-Mar-07 Siddhesh
+' Modifiy Date    :   24-Mar-07 SDS
+
+Option Explicit
+    Dim NewCust As Boolean, mLocation As String, mTableNo As String
+    Dim mSub As String, mType As String, mSaving As Boolean, mIsPrint As Boolean, mCardMode As Boolean
+    Dim mCardNumber As String, mCardBalance As Currency, mLockDisc As Boolean, mSankalp As Boolean
+
+Private Sub cmbParty_Validate(Cancel As Boolean)
+    If cmbParty.ListIndex > -1 Then
+        txtPartyName.Text = xSTD.FieldOfTable("Master", "Name", "Code='" & cmbParty.ItemData(cmbParty.ListIndex) & "' ", "T", "D")
+        txtPartyAddr.Text = xSTD.FieldOfTable("Address", "Adrl1 + Adrl2 + Adrl3 + ', ' + City + ' - ' + Pin", "Code='" & cmbParty.ItemData(cmbParty.ListIndex) & "' ", "T", "D")
+        txtPartyContact.Text = xSTD.FieldOfTable("Address", "Tel1", "Code='" & cmbParty.ItemData(cmbParty.ListIndex) & "' ", "T", "D")
+        txtPartyPickup.Text = Format(xSTD.GetDateTime, "hh.mm")
+    End If
+End Sub
+
+Private Sub cmbTableNo_GotFocus()    
+    'cmbTableNo.Text = ""
+    ' it doesnt work as it will allow entry at other nodes also
+'    xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + mTableNo + "'"
+End Sub
+
+Private Sub cmd_Click()
+    'Dim mStr As String
+    'mStr = xSTD.FieldOfTable("Address", "Code", "Tel1='" & txtPartyContact.Text & "'")
+    'If mStr = "" Then Exit Sub
+    '2226028
+    Load frmAmaslist
+    With frmAmaslist
+        .dataAcc.ConnectionString = xSTD.gsDbDbf
+        .dataAcc.RecordSource = "Select DocDate,PartyRemark from rSales Where PartyContact='" + txtPartyContact.Text + "' And Branch='" + gsBranch + "'"
+        .HideBoundColumn = False
+        .dataAcc.Refresh
+        .Width = Me.Width * 90 / 100
+        .Show vbModal
+        Unload frmAmaslist
+        Set frmAmaslist = Nothing
+    End With
+End Sub
+
+Private Sub cmdCancelKOT_Click()
+    If cmdCancelKOT.Visible = False Then Exit Sub
+    '
+    mSaving = True
+    xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+    frmCancelKOT.Tag = cmbTableNo.Text
+    frmCancelKOT.Show vbModal
+    xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+    Call NewKOT
+    mSaving = False
+End Sub
+
+Private Sub cmdKOT_Click()
+    Load frmAmaslist
+    With frmAmaslist
+        .dataAcc.ConnectionString = xSTD.gsDbDbf
+        .dataAcc.RecordSource = "Select TableCode,Srl,DocTime,K.Code,Qty,I.Name,K.Rate,K.Disc,K.Amt,K.TaxCode,PaxNo,K.Remark from KOT K,ItemMaster I Where I.Code=K.Code And TableCode='" + cmbTableNo.Text + "' And Branch='" + gsBranch + "'"
+        .HideBoundColumn = False
+        .dataAcc.Refresh
+        .Width = Me.Width * 90 / 100
+        .Show vbModal
+        Unload frmAmaslist
+        Set frmAmaslist = Nothing
+    End With
+End Sub
+
+Private Sub cmdReprint_Click()
+    frmReprint.Show vbModal
+End Sub
+
+Private Sub Form_Activate()
+    If xSTD.gsdbSet.State = adStateClosed Then xSTD.gsdbSet.Open
+    If xSTD.gsDbStd.State = adStateClosed Then xSTD.gsDbStd.Open
+    If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+End Sub
+
+Private Sub Form_Load()
+    FormResize Me, False
+    UpdateAuditTrail Me.lblCaption.Caption
+    SetColours Me, True
+    lblTableStatus.Caption = ""
+    txtKOTDt.Text = Format(gsLoginDate, "dd/mm/yyyy")
+    mSub = "KT"
+    mType = "KOT"
+    mSaving = False
+    '
+    If Dir(gsAppPath + "\LockDisc.Inf") <> "" Then
+        mLockDisc = True
+    End If
+    '
+    If Dir(gsAppPath + "\Sankalp.Inf") <> "" Then
+        mSankalp = True
+        Dim mFlag As String
+        mFlag = xLib.ReadFile(gsAppPath + "\Sankalp.Inf")
+        If Left(mFlag, 1) = "1" Then cmdCancelKOT.Visible = False
+        If mID(mFlag, 2, 1) = "1" Then cmdCancelBill.Visible = False
+        If mID(mFlag, 3, 1) = "1" Then cmdCancelSettle.Visible = False
+    End If
+    '
+    Grid.AllowPopup = False
+    Call FillTables(cmbTableNo)
+    Call FillParty(cmbParty)
+    'Call FillCoupons(cmbCoupon)
+    Call FillSalesman(cmbCaptain, "002")      '   For Captain
+    Call FillSalesman(cmbBearer, "004")       '   For Bearer
+    '
+    Call NewKOT
+End Sub
+
+Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
+    Dim mCancel As Boolean      '   Use for TableNo Validation is Cancel or not.
+    mCancel = False
+    '
+    If KeyCode = vbKeyF2 Then
+        KeyCode = vbKeyF4
+    ElseIf KeyCode = vbKeyEscape Then
+        If Grid.Rows = 2 And Grid.TextMatrix(1, 1) = "" Then
+            xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+            Call NewKOT
+        ''    ULoad frmKOT
+        ''    Set frmKOT = Nothing
+        ElseIf nMsgBox("Do you want to Cancel this order?", vbYesNo + vbInformation) = vbYes Then
+            xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+            Call NewKOT
+        End If
+    ElseIf Shift = 4 And KeyCode = vbKeyX Then
+        ULoad frmKOT
+        Set frmKOT = Nothing
+    ElseIf KeyCode = vbKeyN And Shift = 2 Then
+        If Me.ActiveControl.Name = "cmbTableNo" Then Call cmbTableNo_Validate(mCancel)
+        If Me.ActiveControl.Name = "Grid" Then Call Grid_AfterEdit(Grid.Col, mCancel)
+        KeyCode = 0
+        If mCancel = False Then Call cmdCngTable_Click
+    ElseIf KeyCode = vbKeyF5 Then
+        If Me.ActiveControl.Name = "cmbTableNo" Then Call cmbTableNo_Validate(mCancel)
+        If Me.ActiveControl.Name = "Grid" Then Call Grid_AfterEdit(Grid.Col, mCancel)
+        KeyCode = 0
+        If mCancel = False Then Call cmdGenBill_Click 'Else cmbTableNo.SetFocus
+    ElseIf KeyCode = vbKeyF8 Then
+        If Me.ActiveControl.Name = "cmbTableNo" Then Call cmbTableNo_Validate(mCancel)
+'        If Me.ActiveControl.Name = "Grid" Then Call Grid_AfterEdit(Grid.Col, mCancel)
+        KeyCode = 0
+        If mCancel = False Then Call cmdSettlement_Click 'Else cmbTableNo.SetFocus
+    ElseIf KeyCode = vbKeyF9 Then
+        If Me.ActiveControl.Name = "cmbTableNo" Then Call cmbTableNo_Validate(mCancel)
+        If Me.ActiveControl.Name = "Grid" Then Call Grid_AfterEdit(Grid.Col, mCancel)
+        KeyCode = 0
+        If mCancel = False Then Call DirectSettlement 'Else cmbTableNo.SetFocus
+    ElseIf KeyCode = vbKeyF7 Or KeyCode = vbKeyInsert Then
+        If Me.ActiveControl.Name = "cmbTableNo" Then Call cmbTableNo_Validate(mCancel)
+        If Me.ActiveControl.Name = "Grid" Then Call Grid_AfterEdit(Grid.Col, mCancel)
+        KeyCode = 0
+        If mCancel = False Then
+            If mCardMode = False Then
+                Call cmdPrint_Click 'Else cmbTableNo.SetFocus
+            Else
+                Call DirectSettlement
+            End If
+        End If
+    ElseIf KeyCode = vbKeyF10 Then
+        KeyCode = 0
+        Call cmdCancelKOT_Click
+        cmbTableNo.SetFocus
+    ElseIf KeyCode = vbKeyF11 Then
+        If Me.ActiveControl.Name = "cmbTableNo" Then Call cmbTableNo_Validate(mCancel)
+        KeyCode = 0
+        If mCancel = False Then Call cmdCancelBill_Click 'Else cmbTableNo.SetFocus
+    ElseIf KeyCode = vbKeyF12 Then
+        KeyCode = 0
+        Call cmdCancelSettle_Click
+        cmbTableNo.SetFocus
+    ElseIf KeyCode = vbKeyT And Shift = 2 Then
+        KeyCode = 0
+        Shift = 0
+        Call cmdShiftTable_Click
+        cmbTableNo.SetFocus
+    ElseIf KeyCode = vbKeyX And Shift = 3 Then
+        KeyCode = 0
+        Shift = 0
+        Call cmdTableStatus_Click
+        Me.ActiveControl.SetFocus
+    End If
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        If Me.ActiveControl.Name = txtPartyContact.Name Then
+            txtPartyContact_Validate False
+            If Val(txtPartyContact.Text) = 0 Then Grid.SetFocus Else txtPartyName.SetFocus
+        ElseIf Me.ActiveControl.Name = txtPartyName.Name Then
+            If txtPartyAddr.Visible And txtPartyAddr.Enabled Then txtPartyAddr.SetFocus
+        ElseIf Me.ActiveControl.Name = txtPartyAddr.Name Then
+            If txtPartyPickup.Visible And txtPartyPickup.Enabled Then txtPartyPickup.SetFocus
+        ElseIf Me.ActiveControl.Name = txtPartyPickup.Name Then
+            If txtPartyRemark.Visible And txtPartyRemark.Enabled Then txtPartyRemark.SetFocus
+        ElseIf Me.ActiveControl.Name <> "Grid" Then
+            SendKeys "{Tab}"
+        End If
+    End If
+End Sub
+
+Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
+    xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+    If frmMenu.Visible And frmMenu.Enabled Then frmMenu.SetFocus
+End Sub
+
+Private Sub Form_Resize()
+    On Error Resume Next
+    FormResize Me, False
+    Grid.Height = Grid.Height - 1025 + SSPanel2.Height
+    SSPanel1.Height = SSPanel1.Height - 1025 + SSPanel2.Height
+    SSPanel2.Top = SSPanel1.Top + SSPanel1.Height + 25
+    SSPanel2.Height = 1000
+    cmdCancelKOT.Top = 500
+    cmdCancelBill.Top = 500
+    cmdCancelSettle.Top = 500
+    cmdShiftTable.Top = 500
+    cmdReprint.Top = 500
+    cmdReprint.Left = cmdPrint.Left
+    Err.Clear
+End Sub
+
+Private Sub NewKOT(Optional TableNo As String = "")
+    txtKOTNo.Text = ""  ''GenerateKOTNo
+    If cmbParty.ListCount > 0 Then cmbParty.ListIndex = -1
+    txtPartyName.Text = ""
+    txtPartyAddr.Text = ""
+    txtPartyContact.Text = ""
+    txtPartyPickup.Text = ""
+    txtPartyRemark.Text = ""
+    cmbTableNo.Text = TableNo
+    mCardMode = False
+    mTableNo = TableNo
+    mLocation = TableLocation(TableNo)
+    'mIsPrint = Not xSTD.FieldOfTable("Stores", "StopKOT", "Branch='" + gsBranch + "' And Code='" + mLocation + "'", "L")
+'    xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + TableNo + "'"
+'    mLocation = ""
+    lblLocation.Caption = ""        '   mLocation
+    lblTableStatus.Caption = ""
+    txtPx.Text = 1
+    cmbCaptain.ListIndex = -1
+    cmbBearer.ListIndex = -1
+    '
+    txtDisc.Text = 0
+    If cmbCoupon.ListCount > 0 Then cmbCoupon.ListIndex = -1
+    txtNetAmt.Caption = "0.00"
+    txtDiscAmt.Caption = "0.00"
+    txtTaxAmt.Caption = "0.00"
+    txtBillAmt.Caption = "0.00"
+    'lblBalance.Caption = ""
+    lblQty.Caption = "0.00"
+    '
+    With Grid
+        .Enabled = True
+        .GridEdit = True
+        .KeyColumn = 1
+        .AllowSort = False
+        .AllowAdd = True
+        .AllowDelete = True
+        .FixedCols = 1
+        .ToolTipText = ""
+        .RowHeightMin = 400
+        .Font.Name = "Arial"
+        .Font.Size = 12
+        '
+        .Rows = 2
+        .Cols = 9
+        '.ConString(1) = xStd.gsDbDbf
+        ' 0 - Srno
+        .ColWidth(0) = 500
+        .ColProperty(0, AllowEdit) = True
+        .ColProperty(0, ColType) = "T"
+        .ColProperty(0, EditType) = 1
+        .ColProperty(0, Heading) = "Sr"
+        .ColProperty(0, Trigger) = ""
+        ' 1 - Product Code
+        .ColProperty(1, AllowEdit) = True
+        .ColProperty(1, ColType) = "T"
+        .ColProperty(1, EditType) = 3
+        .ColProperty(1, Heading) = "Code"
+        .ColProperty(1, ComboValue) = "D^" + FillProductStr("Code,Name,(Select top 1 Rate from MenuMaster Where ItemCode=itemmaster.Code)", mLocation, "Code,Name")
+        .ColProperty(1, Trigger) = ""
+        ' 2 - Product Description
+        .ColWidth(2) = 3000
+        .ColProperty(2, AllowEdit) = True
+        .ColProperty(2, ColType) = "T"
+        .ColProperty(2, EditType) = 3
+        .ColProperty(2, Heading) = "Description"
+        .ColProperty(2, ComboValue) = "D^" + FillProductStr("Name,Code,(Select top 1 Rate from MenuMaster Where ItemCode=itemmaster.Code)", mLocation, "Name,Code")
+        .ColProperty(2, Trigger) = ""
+        ' 3 - Qty
+        .ColProperty(3, AllowEdit) = True
+        .ColProperty(3, ColType) = "N"
+        .ColProperty(3, EditType) = 1
+        .ColProperty(3, Decs) = 0
+        .ColProperty(3, Heading) = "Qty"
+        .ColProperty(3, Trigger) = ""
+        ' 4 - Rate
+        .ColProperty(4, AllowEdit) = True
+        .ColProperty(4, ColType) = "T"
+        .ColProperty(4, EditType) = 1
+        .ColProperty(4, Decs) = 2
+        .ColProperty(4, Heading) = "Rate"
+        .ColProperty(4, Trigger) = ""
+        ' 5 - Disc
+        .ColProperty(5, AllowEdit) = Not mLockDisc
+        .ColProperty(5, ColType) = "N"
+        .ColProperty(5, Decs) = 2
+        .ColProperty(5, EditType) = 1
+        .ColProperty(5, Heading) = "Disc"
+        .ColProperty(5, Trigger) = ""
+        ' 6 - Tax
+        .ColProperty(6, AllowEdit) = False      '' True
+        .ColProperty(6, ColType) = "T"
+        .ColProperty(6, EditType) = 2
+        .ColProperty(6, ComboValue) = xSTD.RecToString("D^Select Code from TaxMaster Where Scope='S'")
+        .ColProperty(6, Heading) = "Tax"
+        .ColProperty(6, Trigger) = ""
+        .ColWidth(6) = 800
+        ' 7 - Amt
+        .ColProperty(7, AllowEdit) = False
+        .ColProperty(7, ColType) = "N"
+        .ColProperty(7, EditType) = 1
+        .ColProperty(7, Decs) = 2
+        .ColProperty(7, Heading) = "Amt"
+        .ColProperty(7, Trigger) = ""
+        ' 8 - Remark
+        .ColWidth(8) = 2000
+        .ColProperty(8, AllowEdit) = True
+        .ColProperty(8, ColType) = "T"
+        .ColProperty(8, EditType) = 1
+        .ColProperty(8, Heading) = "Remark"
+        .ColProperty(8, Trigger) = ""
+        '
+        .Clear
+        .SetHeadings
+        .TextMatrix(1, 0) = "1"
+        .TextMatrix(1, 1) = ""
+        .TextMatrix(1, 2) = ""
+        .TextMatrix(1, 3) = "1"
+        .TextMatrix(1, 4) = "0.00"
+        .TextMatrix(1, 5) = txtDisc.Text
+        .TextMatrix(1, 6) = ""
+        .TextMatrix(1, 7) = "0.00"
+        .TextMatrix(1, 8) = ""
+        .Refresh
+    End With
+    cmbTableNo.SetFocus
+    NewCust = True
+End Sub
+
+Private Sub cmbBearer_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        KeyAscii = 0
+        cmbBearer.ListIndex = -1
+    End If
+End Sub
+
+Private Sub cmbCaptain_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        KeyAscii = 0
+        cmbCaptain.ListIndex = -1
+    End If
+End Sub
+
+Private Sub cmbCoupon_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        KeyAscii = 0
+        cmbCoupon.ListIndex = -1
+    End If
+End Sub
+
+Private Sub cmbCoupon_Click()
+    If cmbCoupon.ListIndex = -1 Then
+        txtDisc.Text = 0
+    Else
+        txtDisc.Text = CouponDisc(cmbCoupon.ItemData(cmbCoupon.ListIndex))
+    End If
+End Sub
+
+Private Sub cmbParty_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        KeyAscii = 0
+        cmbParty.ListIndex = -1
+    End If
+End Sub
+
+Private Sub cmbTableNo_KeyUp(KeyCode As Integer, Shift As Integer)
+''    Call AutoSel(cmbTableNo, KeyCode)
+End Sub
+
+Private Sub cmdCancelBill_Click()
+    If cmdCancelBill.Visible = False Then Exit Sub
+    mSaving = True
+    '  To genreate bill
+    If Trim(Grid.ToolTipText) = "" Then
+        nMsgBox "No Bill found against this table.", vbInformation
+        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+    ElseIf SaveKOT = True Then
+        '  To print KOT
+        If mIsPrint Then
+            Dim mFile As String
+            mFile = xLib.ReadFile("KotPrint.Inf", 1)
+            If Dir(gsAppPath + "\" + mFile) <> "" Then
+                Shell gsAppPath + "\" + mFile + " " & txtKOTDt.Text & gsBranch + "^" + gsHWSerial + "^" + gsUserId + "^" + gsWorkStation + "^" + gsServer + "^" + mType + "^" + txtKOTNo.Text & "^" & GetFormat("KOTFormatCancel", mLocation), vbMinimizedNoFocus
+            Else
+                GetDocPrint mSub + mType & txtKOTNo.Text, "", "", "KOT", False, , False
+            End If
+        End If
+        Call PrintKOT
+        Call CancelBill
+        xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+        Call NewKOT
+        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+    End If
+    mSaving = False
+End Sub
+
+Private Sub cmdCngTable_Click()
+    mSaving = True
+    '   To enter new kot
+    If SaveKOT = True Then
+        Call PrintKOT
+        xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+        Call NewKOT
+        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+    End If
+    mSaving = False
+End Sub
+
+Private Sub cmdGenBill_Click()
+    mSaving = True
+    '  To genreate bill
+    If Not Trim(Grid.ToolTipText) = "" Then
+        nMsgBox "Bill against this table is already generated.", vbInformation
+        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+    ElseIf SaveKOT = True Then
+        Call PrintKOT
+        Call GenerateBill
+        xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+        Call NewKOT
+        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+    End If
+    mSaving = False
+End Sub
+
+Private Sub cmdPrint_Click()
+    mSaving = True
+    If SaveKOT = True Then
+        Call PrintKOT
+        xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+        Call NewKOT
+        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+    End If
+    mSaving = False
+End Sub
+
+Private Sub cmdSettlement_Click()
+    mSaving = True
+    '  To do settlement (when amount paid)
+    If Trim(Grid.ToolTipText) = "" Then
+        nMsgBox "No Bill found against this table.", vbInformation
+        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+    ElseIf SaveKOT = True Then
+        Call PrintKOT
+        Call SettleBill
+        xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+        Call NewKOT
+        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+    End If
+    mSaving = False
+End Sub
+
+Private Sub cmdShiftTable_Click()
+    mSaving = True
+    frmShiftTable.Show vbModal
+    xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+    Call NewKOT
+    mSaving = False
+End Sub
+
+Private Sub cmdTableStatus_Click()
+    mSaving = True
+    frmTableStatus.Show vbModal
+    mSaving = False
+End Sub
+
+Private Sub Grid_AfterEdit(ByVal Column As Integer, Cancel As Boolean)
+    Dim mCol As Integer
+    Cancel = False
+    With Grid
+        mCol = .Col
+        If mCol = 1 Or mCol = 2 Then
+	Dim ProdName As String, ProdLocRate As Double   ' ProdLocRate : Product Rate at Table Location
+            ' fetch code if description is input
+            If mCol = 2 Then
+                .TextMatrix(.Row, 1) = xSTD.FieldOfTable("ItemMaster", "Code", "Name='" & .TextMatrix(.Row, 2) & "' ", "T", "D")   ' AND Flag='L'
+                ProdName = .TextMatrix(.Row, 2)
+            Else
+                ProdName = xSTD.FieldOfTable("ItemMaster", "Name", "Code='" & .TextMatrix(.Row, 1) & "' ", "T", "D")
+            End If
+            '
+            ProdLocRate = ProdRate(.TextMatrix(.Row, 1), mLocation)
+            If ProdName = "" Or ProdLocRate = 0 Then
+                If .Row = .Rows - 1 And .TextMatrix(.Row, 1) = "" Then Exit Sub
+                nMsgBox "Product not found..", vbExclamation + vbOKOnly
+                Cancel = True
+                Grid.SetFocus
+                '.CancelLeave     ' (.Row, mCol) = True
+                Exit Sub
+            End If
+            .TextMatrix(.Row, 2) = ProdName
+            .TextMatrix(.Row, 4) = ProdLocRate
+            .TextMatrix(.Row, 5) = ProdDisc(.TextMatrix(.Row, 1), txtDisc.Text, mLocation)
+            .TextMatrix(.Row, 6) = ProdTaxCode(.TextMatrix(.Row, 1), mLocation)
+            '
+            'if allow to change rate then
+            '   Grid.ColProperty(4, AllowEdit) = False
+            'Else
+            '   Grid.ColProperty(4, AllowEdit) = True
+            'End If
+            CalcAmt
+        ElseIf mCol = 3 Then
+            If Val(.TextMatrix(.Row, 3)) = 0 Then
+                If .Row = .Rows - 1 And .TextMatrix(.Row, 1) = "" Then Exit Sub
+                nMsgBox "Quantity should not be zero.", vbExclamation
+                Cancel = True 'Leave    'Cell(.Row, 3) = True
+                Exit Sub
+            ElseIf Val(.TextMatrix(.Row, 3)) < 0 Then
+                Dim mQty As Double, i As Integer
+                If mCardMode = False Then
+                    mQty = ProdOrderQty(.TextMatrix(.Row, 1), cmbTableNo.Text)
+                    For i = .FixedRows To .Rows - 1
+                        If .TextMatrix(.Row, 1) = .TextMatrix(i, 1) Then
+                            mQty = mQty + Val(.TextMatrix(i, 3))
+                        End If
+                    Next
+                    If mQty < 0 Then
+                        nMsgBox "Negative Quantity should not be greater than order quantity.", vbExclamation
+                        Cancel = True 'Leave    'Cell(.Row, 3) = True
+                        Exit Sub
+                    Else
+                        CalcAmt
+                        .cmdNew_Click 0
+                    End If
+                Else
+                    CalcAmt
+                    .cmdNew_Click 0
+                End If
+            Else
+                CalcAmt
+                .cmdNew_Click 0
+            End If
+        Else        ''  If mCol = 4 Or mCol = 5 Or mCol = 6 Then
+            CalcAmt
+            If mCol = 8 Then .cmdNew_Click 0
+        End If
+'        If mCol = 1 Or mCol = 2 Or mCol = 3 Then
+'            Dim mAmt As Double, mRate As Double, mDisc As Double
+'            'not reqd as it was already done in after addrow
+'            '.TextMatrix(.Row, 5) = FormatNumber(txtDisc.Text, 2, , , vbFalse)
+'            mRate = Val(.TextMatrix(.Row, 3)) * Val(.TextMatrix(.Row, 4))
+'            mDisc = mRate * Val(.TextMatrix(.Row, 5)) / 100
+'            mAmt = mRate - mDisc
+'            .TextMatrix(.Row, 7) = FormatNumber(mAmt, 2, , , vbFalse)
+'            Call CalcTotal
+'        End If
+        ' restore original col or setfocus to col=3, changeleave event will force col=col+1 so, set 2 instead of 3
+        If mCol = 3 Or mCol = 8 Then
+            .Col = 0
+        Else
+            .Col = IIf(mCol = 1, 2, mCol)
+        End If
+        .SetFocus
+    End With
+End Sub
+
+Private Sub Grid_ButtonClick(ByVal Column As Integer)
+    Dim mLQuery As String, dbCode As String, n As Integer
+    On Error GoTo mError
+    '
+    With Grid
+        If .ColProperty(Column, ComboValue) = "" Then Exit Sub
+        '
+        dbCode = Left(.ColProperty(Column, ComboValue), 1)
+        mLQuery = mID(.ColProperty(Column, ComboValue), 3)
+    End With
+    '
+    Load frmAmaslist
+    With frmAmaslist
+        Select Case dbCode
+        Case "D"
+            .dataAcc.ConnectionString = xSTD.gsDbDbf
+        Case "N"
+            .dataAcc.ConnectionString = xSTD.gsDbStd
+        Case "S"
+            .dataAcc.ConnectionString = xSTD.gsdbSet
+        End Select
+        .dataAcc.RecordSource = mLQuery
+        .HideBoundColumn = False
+        .dataAcc.Refresh
+        .Width = Me.Width * 90 / 100
+        .mString = Grid.TextMatrix(Grid.Row, Column)
+        .Show vbModal
+        If Trim(.Tag) <> "" Then
+            Grid.TextMatrix(Grid.Row, Column) = .Grid.TextMatrix(.Grid.Row, 0)
+            If Column = 2 Then
+                Grid.TextMatrix(Grid.Row, 1) = xSTD.FieldOfTable("ItemMaster", "Code", "Name='" + .Grid.TextMatrix(.Grid.Row, 0) + "' And Flag='L'") 'xStd.AccountOfName(.Grid.TextMatrix(.Grid.Row, 0), "I")
+                Grid_AfterEdit 1, False
+            End If
+        End If
+mError:
+        Unload frmAmaslist
+        Set frmAmaslist = Nothing
+    End With
+End Sub
+
+Private Sub Grid_ComboSelect(ByVal Column As Integer, mValue As String)
+    If Column = 6 Then Call CalcAmt
+End Sub
+
+Private Sub Grid_EnterCell()
+    If Grid.Col = 5 And mLockDisc = False Then
+        Grid.ColProperty(Grid.Col, AllowEdit) = ProdAllowDisc(Grid.TextMatrix(Grid.Row, 1), mLocation)
+    End If
+End Sub
+
+Private Sub Grid_GotFocus()
+    If Grid.Row = 0 Then
+        Grid.Row = 1
+        Grid.Col = 1
+    End If
+End Sub
+
+Private Sub Grid_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    If Button = vbRightButton Then Exit Sub
+End Sub
+
+'Private Sub Grid_AfterAddRow(Row As Integer)
+'    With Grid
+'        .TextMatrix(Row + 1, 0) = .Rows - .FixedRows
+'        .TextMatrix(Row + 1, 3) = "1"
+'        .TextMatrix(Row + 1, 4) = "0.00"
+'        .TextMatrix(Row + 1, 5) = txtDisc.Text
+'        .TextMatrix(Row + 1, 6) = ""
+'        .TextMatrix(Row + 1, 7) = "0.00"
+'        .TextMatrix(Row + 1, 8) = ""
+'    End With
+'End Sub
+
+Private Sub Grid_RowAdded()
+    With Grid
+        .TextMatrix(.Row, 0) = .Rows - .FixedRows
+        .TextMatrix(.Row, 3) = "1"
+        .TextMatrix(.Row, 4) = "0.00"
+        .TextMatrix(.Row, 5) = txtDisc.Text
+        .TextMatrix(.Row, 6) = ""
+        .TextMatrix(.Row, 7) = "0.00"
+        .TextMatrix(.Row, 8) = ""
+    End With
+End Sub
+
+Private Sub Grid_LeaveCell()
+'    Dim mCol As Integer
+'    With Grid
+'        mCol = .Col
+'        If mCol = 1 Or mCol = 2 Then
+'            Dim ProdName As String, ProdLocRate As Double   ' ProdLocRate : Product Rate at Table Location
+'            ' fetch code if description is input
+'            If mCol = 2 Then
+'                .TextMatrix(.Row, 1) = xStd.FieldOfTable("ItemMaster", "Code", "Name='" & .TextMatrix(.Row, 2) & "' ", "T", "D")   ' AND Flag='L'
+'                ProdName = .TextMatrix(.Row, 2)
+'            Else
+'                ProdName = xStd.FieldOfTable("ItemMaster", "Name", "Code='" & .TextMatrix(.Row, 1) & "' ", "T", "D")
+'            End If
+'            '
+'            ProdLocRate = ProdRate(.TextMatrix(.Row, 1), mLocation)
+'            If ProdName = "" Or ProdLocRate = 0 Then
+'                If .Row = .Rows - 1 And .TextMatrix(.Row, 1) = "" Then Exit Sub
+'                nMsgBox "Product not found..", vbExclamation + vbOKOnly
+'                .CancelLeave     ' (.Row, mCol) = True
+'                Exit Sub
+'            End If
+'            .TextMatrix(.Row, 2) = ProdName
+'            .TextMatrix(.Row, 4) = ProdLocRate
+'            .TextMatrix(.Row, 5) = ProdDisc(.TextMatrix(.Row, 1), txtDisc.Text, mLocation)
+'            .TextMatrix(.Row, 6) = xStd.FieldOfTable("ItemMaster", "SalesTaxCode", "Code='" & .TextMatrix(.Row, 1) & "' ", "T", "D")
+'            '
+'            'if allow to change rate then
+'            '   Grid.ColProperty(4, AllowEdit) = False
+'            'Else
+'            '   Grid.ColProperty(4, AllowEdit) = True
+'            'End If
+'        ElseIf mCol = 3 Then
+'            If Val(.TextMatrix(.Row, 3)) = 0 Then
+'                If .Row = .Rows - 1 And .TextMatrix(.Row, 1) = "" Then Exit Sub
+'                nMsgBox "Quantity should not be zero.", vbExclamation
+'                .CancelLeave    'Cell(.Row, 3) = True
+'                Exit Sub
+'            Else
+'                Grid.cmdNew_Click 0
+'                Grid.SetFocus
+'            End If
+'        End If
+'        If mCol = 1 Or mCol = 2 Or mCol = 3 Then
+'            Dim mAmt As Double, mRate As Double, mDisc As Double
+'            'not reqd as it was already done in after addrow
+'            '.TextMatrix(.Row, 5) = FormatNumber(txtDisc.Text, 2, , , vbFalse)
+'            mRate = Val(.TextMatrix(.Row, 3)) * Val(.TextMatrix(.Row, 4))
+'            mDisc = mRate * Val(.TextMatrix(.Row, 5)) / 100
+'            mAmt = mRate - mDisc
+'            .TextMatrix(.Row, 7) = FormatNumber(mAmt, 2, , , vbFalse)
+'            Call CalcTotal
+'        End If
+'        ' restore original col or setfocus to col=3, changeleave event will force col=col+1 so, set 2 instead of 3
+'        .Col = IIf(mCol = 1, 2, mCol)
+'        .SetFocus
+'    End With
+End Sub
+
+Private Sub Grid_LostFocus()
+''    Call Grid_AfterEdit(Grid.Col, False)        '' Grid_LeaveCell
+End Sub
+
+Private Sub Grid_RowDeleted()
+    CalcTotal
+End Sub
+
+Private Sub lblCaption_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    mSaving = True
+    If Button = vbLeftButton And Shift = 2 Then
+        xSTD.gsDbDbf.Execute "Update TableMaster set LockedKOT=0"
+        MsgBox "KOT LOCK is Reset..", vbInformation + vbOKOnly
+    End If
+    mSaving = False
+End Sub
+
+'Private Sub Grid_ValidateAddRow(Cancel As Boolean)
+'    Dim i As Integer
+'    For i = Grid.FixedRows To Grid.Rows - 1
+'        If Trim(Grid.TextMatrix(i, 1)) = "" And Trim(Grid.TextMatrix(i, 2)) = "" Then
+'            Cancel = True
+'            nMsgBox "Item should not be left blank.", vbExclamation
+'            Grid.CancelLeaveCell(i, 1) = True
+'            Exit Sub
+'        ElseIf Val(Grid.TextMatrix(i, 3)) = "0" Then
+'            Cancel = True
+'            nMsgBox "Quantity should not be zero.", vbExclamation
+'            Grid.CancelLeaveCell(i, 3) = True
+'            Exit Sub
+'        End If
+'    Next
+'    Grid.SetFocus
+'End Sub
+
+Private Sub txtDisc_Change()
+    Dim i As Integer, Total As Double
+    With Grid
+        For i = .FixedRows To .Rows - 1
+            Dim Amt As Double, Rate As Double, Disc As Double
+            Dim mTaxPerc As Double, mTax As Double, mAddTaxPerc As Double
+'            .TextMatrix(i, 5) = IIf(xStd.FieldOfTable("ItemMaster", "AllowDisc", "Code='" & .TextMatrix(i, 1) & "' ", "L", "D"), txtDisc.Text, 0)     ' AND Flag='L'
+            .TextMatrix(i, 5) = ProdDisc(.TextMatrix(i, 1), Val(txtDisc.Text), mLocation)
+            .TextMatrix(i, 5) = FormatNumber(.TextMatrix(i, 5), 2, , , vbFalse)
+            Rate = Val(.TextMatrix(i, 3)) * Val(.TextMatrix(i, 4))
+            Disc = Rate * Val(.TextMatrix(i, 5))
+            Amt = Rate - Disc / 100
+            mTaxPerc = IIf(Trim(.TextMatrix(i, 6)) = "", 0, TaxPerc(.TextMatrix(i, 6)))
+            mAddTaxPerc = IIf(Trim(.TextMatrix(i, 6)) = "", 0, AddTaxPerc(.TextMatrix(i, 6)))
+            mTax = (Amt * mTaxPerc / 100) + (Amt * mAddTaxPerc / 100)
+            .TextMatrix(i, 7) = FormatNumber(Amt + mTax, 2, , , vbFalse)
+        Next
+    End With
+    Call CalcTotal
+End Sub
+
+Private Sub cmbTableNo_Validate(Cancel As Boolean)
+    Dim LastKot As String
+    If mSaving Then Exit Sub    ' dont validate is in save process
+    If cmbTableNo.Text = "" Then
+        Cancel = True
+        Exit Sub
+    End If
+    If CheckTable(cmbTableNo.Text, True) = False Then
+        SendKeys "{Home}+{End}"
+        Cancel = True
+        Exit Sub
+    End If
+    '
+    mSaving = False
+    '
+    'If mTableNo = cmbTableNo.Text And mTableNo <> "" Then Exit Sub   '   mTableNo <> "" And
+    xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + mTableNo + "'"
+    If xSTD.FieldOfTable("TableMaster", "LockedKOT", "Code = '" & cmbTableNo.Text & "' ", "L", "D") = True Then
+        nMsgBox "Already Open by Another Workstation..", vbInformation + vbOKOnly
+        cmbTableNo.Text = ""
+        Cancel = True
+        Exit Sub
+    End If
+    '
+    LastKot = LastKotNo(cmbTableNo.Text, txtKOTDt.Text)
+    If LastKot = "" Then    ' Opening the Table
+        mLocation = TableLocation(cmbTableNo.Text)
+        mCardMode = xSTD.FieldOfTable("Stores", "CardMode", "Branch='" + gsBranch + "' And Code='" & mLocation & "' ", "L", "D")
+        If mCardMode Then
+            With frmCardReader
+                .Show vbModal
+                If .Tag <> "S" Then
+                    nMsgBox "Card Information is not provided..", vbInformation + vbOKOnly
+                    cmbTableNo.Text = ""
+                    Cancel = True
+                    Unload frmCardReader
+                    Exit Sub
+                End If
+                ' if Saved
+                lblBalance.Visible = True
+                mCardNumber = .mCard
+                mCardBalance = .mBal
+                lblBalance.Caption = "Card Bal: " & xLib.nFormat(mCardBalance)
+                Unload frmCardReader
+                Set frmCardReader = Nothing
+            End With
+        Else
+            lblBalance.Visible = False
+        End If
+    End If
+    '
+    lblBalance.Visible = mCardMode
+    xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=-1 Where Code='" + cmbTableNo.Text + "'"
+    '
+    Call NewKOT(cmbTableNo.Text)       '   For Clear Grid
+    '
+    lblLocation.Caption = "Location : " & LocationName(mLocation) & IIf(HappyHour(mLocation), " - (Happy Hours)", "")
+    mType = KOTType(mLocation)      ''  xStd.FieldOfTable("Stores", "TypeKOT", "Branch='" + gsBranch + "' And Code='" + mLocation + "'", "L")
+'    LastKot = LastKotNo(cmbTableNo.Text, txtKOTDt.Text)
+    Call FillCoupons(cmbCoupon, mLocation)
+    '
+    If LastKot = "" Then
+        cmbParty.ListIndex = -1
+        txtPartyName.Text = ""
+        txtPx.Text = 1
+        cmbCaptain.ListIndex = -1
+        cmbBearer.ListIndex = -1
+        cmbCoupon.ListIndex = -1
+        cmbCoupon.Enabled = True
+        txtDisc.Text = 0
+        txtDisc.Enabled = True
+        lblTableStatus.Caption = "(Opening Table)"
+        NewCust = True
+    Else
+        lblTableStatus.Caption = "(Running Table)"
+        NewCust = False
+        Dim rsKOT As New ADODB.Recordset, i As Integer
+        With rsKOT
+            .CursorLocation = adUseClient
+            .Open " SELECT Px, Bearer, Captain, Coupon, Disc, Code, PartyName, PartyAddr, PartyContact, PartyPickup, PartyRemark, IsNull(BillNo, '') AS BillNo " & _
+                  " FROM OpenTables WHERE Srl ='" & LastKot & "' AND TableCode = '" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(txtKOTDt.Text) & " AND Branch='" & gsBranch & "' ", xSTD.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+            If .EOF Then
+                If .State = adStateOpen Then .Close
+                .CursorLocation = adUseClient
+                .Open " SELECT Px, Bearer, Captain, Coupon, Disc, Code, PartyName, PartyAddr, PartyContact, PartyPickup, PartyRemark " & _
+                      " FROM rSales WHERE Type+Prefix+Srl ='" & LastKot & "' AND TableCode = '" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(txtKOTDt.Text) & " AND Branch='" & gsBranch & "' ", xSTD.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+                If .EOF Then
+                    xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + mTableNo + "'"
+                    NewCust = True
+                    Exit Sub
+                End If
+                Grid.Enabled = False
+                Grid.ToolTipText = "To enter product cancel bill againt this table."
+                lblTableStatus.Caption = "(Settlement Pending)"
+            End If
+            txtPx.Text = !Px
+            For i = 0 To cmbBearer.ListCount - 1
+                If cmbBearer.ItemData(i) = !Bearer Then cmbBearer.ListIndex = i: Exit For
+            Next
+            For i = 0 To cmbCaptain.ListCount - 1
+                If cmbCaptain.ItemData(i) = !Captain Then cmbCaptain.ListIndex = i: Exit For
+            Next
+            cmbCoupon.ListIndex = -1
+            For i = 0 To cmbCoupon.ListCount - 1
+                If cmbCoupon.ItemData(i) = !Coupon Then cmbCoupon.ListIndex = i: Exit For
+            Next
+            cmbParty.ListIndex = -1
+            For i = 0 To cmbParty.ListCount - 1
+                If cmbParty.ItemData(i) = !Code Then cmbParty.ListIndex = i: Exit For
+            Next
+            txtDisc.Text = !Disc
+            txtPartyName.Text = !PartyName
+            txtPartyAddr.Text = !PartyAddr
+            txtPartyContact.Text = !PartyContact
+''            txtPartyPickup.Text = !PartyPickup
+            txtPartyRemark.Text = !PartyRemark
+            .Close
+        End With
+''        cmbCoupon.Enabled = False           'Allow only in first KOT, otherwise option is avaible in Generate Bill.
+''        txtDisc.Enabled = False
+        Set rsKOT = Nothing
+        Grid.SetFocus
+    End If
+    Grid.ColProperty(4, AllowEdit) = xSTD.FieldOfTable("Stores", "AllowRateChange", "Branch='" + gsBranch + "' And Code='" + mLocation + "'", "L")
+End Sub
+
+'Private Sub txtKOTDt_Validate(Cancel As Boolean)
+'    If xStd.dtCtoD(txtKOTDt.Text) > xMain.gdtLastDate Or xStd.dtCtoD(txtKOTDt.Text) < xMain.gdtStartDate Then
+'        nMsgBox "Date out of Period...! ", vbOKOnly + vbCritical
+'        Cancel = True
+'        Exit Sub
+'    End If
+'    txtKOTNo.Text = GenerateKOTNo
+'End Sub
+
+Private Sub CalcTotal()
+    Dim i As Integer, NetAmt As Double, DiscAmt As Double, BillAmt As Double
+    Dim mTaxPerc As Double, mTax As Double, TaxAmt As Double, mQty As Currency, mAddTaxPerc As Currency
+    With Grid
+        .Redraw = False
+        For i = .FixedRows To .Rows - 1
+            Dim ProdAmt As Double, ProdRate As Double, ProdDisc As Double
+            ProdRate = Val(.TextMatrix(i, 3)) * Val(.TextMatrix(i, 4))
+            NetAmt = NetAmt + ProdRate
+            mQty = mQty + Val(.TextMatrix(i, 3))
+            ProdDisc = ProdRate * Val(.TextMatrix(i, 5)) / 100
+            DiscAmt = DiscAmt + ProdDisc
+            ProdAmt = ProdRate - ProdDisc
+            mTaxPerc = IIf(Trim(.TextMatrix(i, 6)) = "", 0, TaxPerc(.TextMatrix(i, 6)))
+            mAddTaxPerc = IIf(Trim(.TextMatrix(i, 6)) = "", 0, AddTaxPerc(.TextMatrix(i, 6)))
+            mTax = (ProdAmt * mTaxPerc / 100) + (ProdAmt * mAddTaxPerc / 100)
+            TaxAmt = TaxAmt + mTax
+            BillAmt = BillAmt + FormatNumber(ProdAmt + mTax, 2)
+        Next
+        .Redraw = True
+    End With
+    BillAmt = FormatNumber(BillAmt, 0)
+    '
+    lblQty.Caption = FormatNumber(mQty, 2, , , vbFalse)
+    txtNetAmt.Caption = FormatNumber(NetAmt, 2, , , vbFalse)
+    txtDiscAmt.Caption = FormatNumber(DiscAmt, 2, , , vbFalse)
+    txtTaxAmt.Caption = FormatNumber(TaxAmt, 2, , , vbFalse)
+    txtBillAmt.Caption = FormatNumber(BillAmt, 2, , , vbFalse)
+    lblBalance.Caption = "Card Bal: " & xLib.nFormat(mCardBalance - Val(txtBillAmt.Caption))
+End Sub
+
+Private Function SaveKOT() As Boolean
+    Dim mSQL As String, i As Integer, Availability As String
+    Dim mParty As String, mCoupon As String, mCaptain As String, mBearer As String
+    Dim rsKOT As New ADODB.Recordset, mTouch As Currency
+    '
+    SaveKOT = False
+    If mSankalp Then
+        If cmbCaptain.Text = "" Then
+            MsgBox "Captain is required..", vbCritical + vbOKOnly
+            If cmbCaptain.Enabled And cmbCaptain.Visible Then cmbCaptain.SetFocus
+            Exit Function
+        End If
+    End If
+    '
+    If mCardMode = True Then
+        If mCardBalance - Val(txtBillAmt.Caption) < 0 Then
+            MsgBox "In-Sufficient Card Balance..Can't Book Sale..", vbInformation + vbOKOnly
+            Exit Function
+        End If
+    End If
+    '   cmbTableNo_Validate event not fire when shortcut key is press
+    If CheckTable(cmbTableNo.Text) = False Then
+        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+        SaveKOT = False
+        Exit Function
+    End If
+    mLocation = TableLocation(cmbTableNo.Text)
+    mIsPrint = Not xSTD.FieldOfTable("Stores", "StopKOT", "Branch='" + gsBranch + "' And Code='" + mLocation + "'", "L")
+    '   Grid_LeaveCell event not fire when shortcut key is press
+    If Me.ActiveControl.Name = Grid.Name Then Call Grid_LeaveCell     ' To Calculate Amt of last order given.
+'    For i = Grid.FixedRows To Grid.Rows - 1
+'        If Val(Grid.TextMatrix(i, 3)) = 0 Then
+'            nMsgBox "Quantity should not be zero.", vbExclamation
+'            Grid.CancelLeaveCell(i, 3) = True
+'            Exit Function
+'        End If
+'    Next
+    ''  0-SrNo, 1-ProdCode, 2-ProdName, 3-Qty, 4-Rate, 5-Disc, 6-Tax, 7-Amt, 8-Remark
+    ''  To check Negative Quantity is write or wrong
+    rsKOT.CursorLocation = adUseClient
+    rsKOT.Open FillProductStr("Code", mLocation, "Code"), xSTD.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+    With Grid
+        For i = .FixedRows To .Rows - 1
+            If Trim(.TextMatrix(i, 1)) = "" Then GoTo NextProd
+            If rsKOT.RecordCount > 0 Then rsKOT.MoveFirst
+            rsKOT.Find "Code='" + Trim(.TextMatrix(i, 1)) + "'"
+            If rsKOT.EOF = True Then
+                'If xSTD.FieldOfTable("ItemMaster", "Code", "Code='" + Trim(.TextMatrix(i, 1)) + "'") = "" Then
+                MsgBox "Invalid Product Code..", vbInformation + vbOKOnly
+                If .Enabled And .Visible Then .SetFocus
+                SaveKOT = False
+                Exit Function
+            End If
+            '
+            If Val(.TextMatrix(i, 3)) = 0 Then
+                MsgBox "Qty is Zero..", vbInformation + vbOKOnly
+                If .Enabled And .Visible Then .SetFocus
+                SaveKOT = False
+                Exit Function
+            End If
+            '
+            If Val(.TextMatrix(i, 4)) = 0 Then
+                MsgBox "Rate is Zero..", vbInformation + vbOKOnly
+                If .Enabled And .Visible Then .SetFocus
+                SaveKOT = False
+                Exit Function
+            End If
+            '
+            If .TextMatrix(i, 6) = "" Or xSTD.FieldOfTable("TaxMaster", "Code", "Code='" + Trim(.TextMatrix(i, 6)) + "'") = "" Then
+                MsgBox "Tax Code is Blank or Invalid", vbInformation + vbOKOnly
+                If .Enabled And .Visible Then .SetFocus
+                SaveKOT = False
+                Exit Function
+            End If
+            '
+            If Val(.TextMatrix(i, 3)) < 0 Then
+                Dim mQty As Double, j As Integer
+                If mCardMode = False Then
+                    mQty = ProdOrderQty(.TextMatrix(i, 1), cmbTableNo.Text)
+                    For j = .FixedRows To .Rows - 1
+                        If .TextMatrix(i, 1) = .TextMatrix(j, 1) Then
+                            mQty = mQty + Val(.TextMatrix(j, 3))
+                        End If
+                    Next j
+                    If mQty < 0 Then
+                        nMsgBox "Product Quantity Shouldn't be Greater than Order Quantity..", vbExclamation
+                        .Col = 3
+                        .Row = i
+                        .SetFocus
+                        SaveKOT = False
+                        Exit Function
+                    End If
+                End If
+            End If
+NextProd:
+        Next i
+    End With
+    rsKOT.Close
+    '
+    If Grid.Rows = 2 And Grid.TextMatrix(1, 1) = "" Then
+        If lblTableStatus.Caption <> "(Opening Table)" And lblTableStatus.Caption <> "" Then
+            SaveKOT = True
+            Exit Function
+        Else
+            nMsgBox "No product is selected."
+            Grid.Col = 1
+            Grid.Row = 1
+            Grid.SetFocus
+            SaveKOT = False
+            Exit Function
+        End If
+    End If
+    '
+    If Not cmbParty.ListIndex = -1 Then mParty = cmbParty.ItemData(cmbParty.ListIndex)
+    If Not cmbCoupon.ListIndex = -1 Then mCoupon = cmbCoupon.ItemData(cmbCoupon.ListIndex)
+    If Not cmbCaptain.ListIndex = -1 Then mCaptain = cmbCaptain.ItemData(cmbCaptain.ListIndex)
+    If Not cmbBearer.ListIndex = -1 Then mBearer = cmbBearer.ItemData(cmbBearer.ListIndex)
+    mTouch = xSTD.GetDateTimeValue
+    '
+    On Error GoTo mError
+    '
+    xSTD.gsDbDbf.BeginTrans
+    '
+    ' Generate txtkotno only if in add mode (i.e. if txtkotno is blank)
+    If Trim(txtKOTNo.Text) = "" Then
+        txtKOTNo.Text = GenerateKOTNo(mType)
+        If txtKOTNo.Text = "" Then
+            Screen.MousePointer = vbNormal
+            xSTD.gsDbDbf.RollbackTrans
+            SaveKOT = False
+            Exit Function
+        End If
+        xSTD.gsDbDbf.Execute "Update DocTypes Set LastSerial='" + txtKOTNo.Text + "' Where Code='" + mType + "' And Branch='" + gsBranch + "'"
+    End If
+    '
+    xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+    rsKOT.CursorLocation = adUseClient
+    rsKOT.Open " SELECT DISTINCT Code,TaxCode,Type+Srl AS Srl,Store " & _
+               " FROM KOT WHERE TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(txtKOTDt.Text) & " AND Branch='" & gsBranch & "' ", xSTD.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+    '
+    If rsKOT.RecordCount > 0 Then
+        With rsKOT
+            Dim mDisc As Double, mCalcDisc As Double, mTaxPerc As Double, mAddTaxPerc As Double
+            .MoveFirst
+            While Not .EOF
+                mTaxPerc = (100 + IIf(Trim(!TaxCode) = "", 0, TaxPerc(!TaxCode))) / 100
+                mAddTaxPerc = (100 + IIf(Trim(!TaxCode) = "", 0, AddTaxPerc(!TaxCode))) / 100
+                mDisc = ProdDisc(!Code, txtDisc.Text, !Store)
+                mCalcDisc = (100 - mDisc) / 100
+                mSQL = " UPDATE KOT SET Disc=" & mDisc & ", Amt=(((Qty * Rate * " & mCalcDisc & ") * " & mTaxPerc & ") * " & mAddTaxPerc & ") " & _
+                       " Where  TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' " & _
+                       " AND    Code='" & !Code & "' AND TaxCode='" & !TaxCode & "' AND Store='" & !Store & "' AND  Type+Srl='" & !Srl & "'"
+                xSTD.gsDbDbf.Execute mSQL
+                '
+                .MoveNext
+            Wend
+            .Close
+        End With
+        Set rsKOT = Nothing
+        ' Update OpenTables
+        Dim rsOpenSrl As New ADODB.Recordset
+        With rsOpenSrl
+            .CursorLocation = adUseClient
+            .Open "SELECT (Type+Srl) AS Srl FROM OpenTables WHERE TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " ", xSTD.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+            If .RecordCount > 0 Then .MoveFirst
+            While Not .EOF
+                mSQL = " UPDATE OpenTables SET Coupon='" & mCoupon & "', Disc=" & txtDisc.Text & ", BillAmount=(SELECT Round(SUM(K.Amt),0) FROM OpenTables O INNER JOIN KOT K ON O.Srl = K.Srl AND O.Type = K.Type AND O.TableCode=K.TableCode And O.Branch=K.Branch AND O.DocDate=K.DocDate WHERE O.TableCode='" & cmbTableNo.Text & "' AND O.Type+O.Srl='" & !Srl & "' AND O.DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " AND O.Store='" & mLocation & "' And O.Branch='" & gsBranch & "' ) " & _
+                       " FROM OpenTables O WHERE  O.TableCode='" & cmbTableNo.Text & "' AND O.Type+O.Srl='" & !Srl & "' AND O.DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " AND O.Store='" & mLocation & "' And O.Branch='" & gsBranch & "' "
+                ''       INNER JOIN KOT K ON O.Srl = K.Srl AND O.Type = K.Type AND O.TableCode=K.TableCode AND O.DocDate=K.DocDate And O.Branch=K.Branch "
+                xSTD.gsDbDbf.Execute mSQL
+                .MoveNext
+            Wend
+            .Close
+        End With
+        Set rsOpenSrl = Nothing
+    End If
+'    ' Generate txtkotno only if in add mode (i.e. if txtkotno is blank)
+'    If Trim(txtKOTNo.Text) = "" Then
+'        txtKOTNo.Text = GenerateKOTNo(mType)
+'        If txtKOTNo.Text = "" Then
+'            Screen.MousePointer = vbNormal
+'            xSTD.gsDbDbf.RollbackTrans
+'            SaveKOT = False
+'            Exit Function
+'        End If
+'    End If
+    '
+    For i = Grid.FixedRows To Grid.Rows - 1
+        If Grid.TextMatrix(i, 1) = "" Or Val(Grid.TextMatrix(i, 3)) = 0 Then GoTo NextOrder
+        mSQL = "INSERT INTO KOT (Sno,PaxNo,SubType, Type, Srl, DocDate, DocTime, TableCode, Store, Code, Qty, Rate, Disc, TaxCode, Amt, Remark, Branch, TouchValue, Authorise, AuthIds, YearCode, HWSerial, HWSerial2,Captain) " & _
+               "VALUES (" & i & "," & Val(txtPx.Text) & ",'" + mSub + "','" + mType + "','" & txtKOTNo.Text & "', " & xLib.dtMmDdYy(gsLoginDate) & ", " & rGetTime & ", '" & cmbTableNo.Text & "', '" & mLocation & "', '" & Grid.TextMatrix(i, 1) & "', " & Grid.TextMatrix(i, 3) & ", " & Grid.TextMatrix(i, 4) & ", " & Grid.TextMatrix(i, 5) & ", '" & Grid.TextMatrix(i, 6) & "', " & Grid.TextMatrix(i, 7) & ", '" & Grid.TextMatrix(i, 8) & "', " & _
+               " '" & gsBranch & "', " & mTouch & ", 'A00', '" & gsUserId & "', '" & gsYearCode & "', '" & Right(gsHWSerial, 6) & "', '" & Right(gsHWSerial, 6) & "','" + mCaptain + "')"
+        xSTD.gsDbDbf.Execute mSQL
+NextOrder:
+    Next
+    '
+    mSQL = " UPDATE OpenTables SET Px = '" & txtPx.Text & "', Code = '" & mParty & "', PartyName = '" & txtPartyName.Text & "', " & _
+           "                       PartyAddr = '" & txtPartyAddr.Text & "', PartyContact = '" & txtPartyContact.Text & "', PartyPickup = '" & txtPartyPickup.Text & "', " & _
+           "                       PartyRemark = '" & txtPartyRemark.Text & "', Captain = '" & mCaptain & "', Bearer = '" & mBearer & "' " & _
+           " Where TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' "     '   AND Split <> 0
+    xSTD.gsDbDbf.Execute mSQL
+    mSQL = xSTD.FieldOfTable("OpenTables", "CancelBillNo", "TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' ")
+    '
+    mSQL = " INSERT INTO OpenTables (Type, Srl, DocDate, DocTime, TableCode, Store, Px, Code, PartyName, " & _
+           " PartyAddr, PartyContact, PartyPickup, PartyRemark, Captain, Bearer, Coupon, Disc, BillAmount, " & _
+           " Branch, TouchValue, Authorise, AuthIds, YearCode, HWSerial, HWSerial2,CancelBillNo) " & _
+           " Values ('" + mType + "', '" & txtKOTNo.Text & "', " & xLib.dtMmDdYy(gsLoginDate) & ", " & rGetTime & ", '" & cmbTableNo.Text & "', '" & mLocation & "', '" & txtPx.Text & "', " & _
+           " '" & mParty & "', '" & txtPartyName.Text & "', '" & txtPartyAddr.Text & "', '" & txtPartyContact.Text & "', '" & txtPartyPickup.Text & "', " & _
+           " '" & txtPartyRemark.Text & "', '" & mCaptain & "', '" & mBearer & "', '" & mCoupon & "', " & txtDisc.Text & ", " & txtBillAmt.Caption & ", " & _
+           " '" & gsBranch & "', " & mTouch & ", '" & "A00" & "', '" & gsUserId & "', " & _
+           " '" & gsYearCode & "', '" & Right(gsHWSerial, 6) & "', '" & Right(gsHWSerial, 6) & "','" & mSQL & "' )"
+    xSTD.gsDbDbf.Execute mSQL
+    '
+    mSaving = False
+    'cmbTableNo.Text = ""
+    mTableNo = ""
+    '
+    xSTD.gsDbDbf.CommitTrans
+    SaveKOT = True
+    Exit Function
+mError:
+    Screen.MousePointer = vbNormal
+    xSTD.gsDbDbf.RollbackTrans
+    nMsgBox "Record not Saved." & vbCrLf & Err.Description, vbCritical
+    SaveKOT = False
+End Function
+
+Private Sub DirectSettlement()
+    mSaving = True
+    '  To check bill is already generate or not
+    If Trim(Grid.ToolTipText) = "" Then
+        If SaveKOT = True Then
+            Call PrintKOT
+            '
+            frmGenerateBill.mTable = cmbTableNo.Text
+            frmGenerateBill.mCardMode = mCardMode
+            frmGenerateBill.mCardNumber = mCardNumber
+            frmGenerateBill.cmbTableNo.Text = cmbTableNo.Text
+            frmGenerateBill.Show     ' vbModal, frmKOT
+            frmGenerateBill.cmdPrint_Click
+            '
+            Call SettleBill
+            xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+            Call NewKOT
+            If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+        End If
+    ElseIf SaveKOT = True Then
+        Call PrintKOT
+        Call SettleBill
+        xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+        Call NewKOT
+        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+    End If
+    mSaving = False
+    Screen.MousePointer = vbNormal
+End Sub
+
+Private Sub SettleBill()
+    mSaving = True
+    frmSettlement.mTable = cmbTableNo.Text
+    frmSettlement.cmbTableNo.Text = cmbTableNo.Text
+    frmSettlement.Show vbModal      ', frmKOT
+    mSaving = False
+End Sub
+
+Private Sub GenerateBill()
+    mSaving = True
+    With frmGenerateBill
+        .mTable = cmbTableNo.Text
+        .mCardMode = mCardMode
+        .mCardNumber = mCardNumber
+        .cmbTableNo.Text = cmbTableNo.Text
+        .Show vbModal    ', frmKOT
+    End With
+    mSaving = False
+End Sub
+
+Private Sub CancelBill()
+    mSaving = True
+''  frmCancelBill.txtTableNo.Text = cmbTableNo.Text
+    frmCancelBill.Tag = cmbTableNo.Text
+    frmCancelBill.Show vbModal    ', frmKOT
+    mSaving = False
+End Sub
+
+Private Sub cmdCancelSettle_Click()
+    If cmdCancelSettle.Visible = False Then Exit Sub
+    mSaving = True
+    frmCancelSettlement.mTable = cmbTableNo.Text
+    frmCancelSettlement.Show vbModal
+    xSTD.gsDbDbf.Execute "Update TableMaster Set LockedKOT=0 Where Code='" + cmbTableNo.Text + "'"
+    Call NewKOT
+    mSaving = False
+End Sub
+
+Private Sub CalcAmt()
+    Dim mAmt As Double, mRate As Double, mDisc As Double
+    Dim mTaxPerc As Double, mTax As Double, mAddTaxPerc As Double
+    With Grid
+        'not reqd as it was already done in after addrow
+        '.TextMatrix(.Row, 5) = FormatNumber(txtDisc.Text, 2, , , vbFalse)
+        mRate = Val(.TextMatrix(.Row, 3)) * Val(.TextMatrix(.Row, 4))
+        mDisc = mRate * Val(.TextMatrix(.Row, 5)) / 100
+        mAmt = mRate - mDisc
+        mTaxPerc = IIf(Trim(.TextMatrix(.Row, 6)) = "", 0, TaxPerc(.TextMatrix(.Row, 6)))
+        mAddTaxPerc = IIf(Trim(.TextMatrix(.Row, 6)) = "", 0, AddTaxPerc(.TextMatrix(.Row, 6)))
+        mTax = (mAmt * mTaxPerc / 100) + (mAmt * mAddTaxPerc / 100)
+        .TextMatrix(.Row, 7) = FormatNumber(mAmt + mTax, 2, , , vbFalse)
+        Call CalcTotal
+    End With
+End Sub
+
+Private Sub PrintKOT()
+    If mIsPrint = False Then Exit Sub
+    'If xSTD.FieldOfTable("KOT", "Srl", "TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(txtKOTDt.Text) & " AND Branch='" & gsBranch & "'") = "" Then Exit Sub
+    '
+    If Grid.TextMatrix(1, 1) = "" Then Exit Sub
+    '  To print KOT
+    Dim mFile As String
+    mFile = xLib.ReadFile("KotPrint.Inf", 1)
+    If Dir(gsAppPath + "\" + mFile) <> "" Then
+        Shell gsAppPath + "\" + mFile + " " & txtKOTDt.Text & gsBranch + "^" + gsHWSerial + "^" + gsUserId + "^" + gsWorkStation + "^" + gsServer + "^" + mType + "^" + txtKOTNo.Text & "^" & GetFormat("KOTFormat", mLocation), vbMinimizedNoFocus
+    Else
+        GetDocPrint mSub + mType & txtKOTNo.Text, "", "", "KOT", False, , False
+    End If
+End Sub
+
+Private Sub txtDisc_Validate(Cancel As Boolean)
+    If mLockDisc = False Then Exit Sub
+    If Val(txtDisc.Text) <> 0 Then
+        Dim mPass As String, mInput As String
+        mPass = xLib.DeCrypt(xSTD.FieldOfTable("TfatPass", "Passwords", "IDs='Manager'", "T", "N"))
+        mInput = InputBox("Authorise the Discount..", "Discount Authorisation")
+        If mInput <> mPass Then
+            MsgBox "Not Authorised to Provide Discount..", vbCritical + vbOKOnly
+            txtDisc.Text = 0
+            Cancel = True
+        End If
+    End If
+End Sub
+
+Private Sub txtPartyContact_Validate(Cancel As Boolean)
+    Dim mStr As String
+    mStr = xSTD.FieldOfTable("Address", "Code", "Tel1='" & txtPartyContact.Text & "'")
+    If mStr = "" Then       ''  PartyName
+'        mStr = xStd.FieldOfTable("rSales", "Code", "PartyContact='" + txtPartyContact.Text + "'")
+        txtPartyName.Text = xSTD.FieldOfTable("rSales", "PartyName", "PartyContact='" & txtPartyContact.Text & "' Order By DocDate Desc, DocTime Desc", "T", "D")
+        txtPartyAddr.Text = xSTD.FieldOfTable("rSales", "PartyAddr", "PartyContact='" & txtPartyContact.Text & "' Order By DocDate Desc, DocTime Desc", "T", "D")
+        txtPartyRemark.Text = xSTD.FieldOfTable("rSales", "PartyRemark", "PartyContact='" & txtPartyContact.Text & "' Order By DocDate Desc, DocTime Desc ", "T", "D")
+        txtPartyPickup.Text = Format(xSTD.GetDateTime, "hh.mm")
+    Else
+        cmbParty.ListIndex = xLib.FindListIndex(cmbParty, xSTD.FieldOfTable("Master", "Name", "Code='" & mStr & "'"))
+        cmbParty_Validate False
+    End If
+End Sub
+
+Private Sub txtPartyName_LostFocus()
+    txtPartyName.Text = UCase(txtPartyName.Text)
+End Sub
+
+Private Sub txtPartyAddr_LostFocus()
+    txtPartyAddr.Text = UCase(txtPartyAddr.Text)
+End Sub
+
+
+
+
+
+
+***************************************
+Frmsettlement
+***************************************
+' Description     :   For bill settlement of all KOT (Kitchen Order Ticket).
+' Author          :   Siddhesh
+' Creation Date   :   25-Mar-07 Siddhesh
+' Modifiy Date    :   25-Mar-07
+
+Option Explicit
+    Dim mCardMode As Boolean, mCardNumber As String
+    Public mTable As String, mDirectMode As Boolean
+    
+Private Sub cmbBillNo_Click()
+''    txtBillAmt.Text = xStd.FieldOfTable("rSales", "BillAmount", "Srl = '" & cmbBillNo.Text & "' AND Branch='" & gsBranch & "'", "N", "D")
+    Dim rsSales As New ADODB.Recordset, i As Integer, mLocation As String
+    On Error GoTo mError
+    rsSales.CursorLocation = adUseClient
+    rsSales.Open " SELECT * FROM rSales " & _
+                 " WHERE Type+Prefix+Srl='" & cmbBillNo.Text & "' AND TableCode IN (SELECT Code FROM TableMaster WHERE Location IN (SELECT Code FROM Stores WHERE Branch='" + gsBranch + "' And CharIndex('#" & gsUserId & "^', Users)>0 )) " & _
+                 " AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' And Canceled=0 AND Status<>'S' ", xSTD.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+    '   Type=' " & BillType("") & " ' AND
+    If rsSales.RecordCount > 0 Then rsSales.MoveFirst
+    '
+    With rsSales
+        '' cmbTableNo.Text = IIf(.EOF, "", !TableCode)
+        '
+        mLocation = TableLocation(cmbTableNo.Text)
+        mCardMode = xSTD.FieldOfTable("Stores", "CardMode", "Branch='" + gsBranch + "' And Code='" & mLocation & "' ", "L", "D")
+        mCardNumber = IIf(.EOF Or IsNull(!CardNumber), "", !CardNumber)
+        '
+        txtCCAmt.Enabled = AllowCrCard(mLocation)
+        Call FillFoodCoupons(cmbFCoupon1, mLocation)
+        Call FillFoodCoupons(cmbFCoupon2, mLocation)
+        Call FillFoodCoupons(cmbFCoupon3, mLocation)
+        '
+        txtCaptain.Tag = IIf(.EOF Or IsNull(!Captain), "", !Captain)
+        txtCaptain.Text = xSTD.FieldOfTable("SalesMan", "Name", "Code = '" & txtCaptain.Tag & "'", "T", "D")
+        '
+        txtBearer.Tag = IIf(.EOF Or IsNull(!Bearer), "", !Bearer)
+        txtBearer.Text = xSTD.FieldOfTable("SalesMan", "Name", "Code = '" & txtBearer.Tag & "'", "T", "D")
+        '
+        txtParty.Tag = IIf(.EOF Or IsNull(!Code), "", !Code)
+        txtParty.Text = IIf(.EOF Or IsNull(!PartyName), "", !PartyName)
+        '
+        txtBillAmt.Text = IIf(.EOF Or IsNull(!BillAmount), "", !BillAmount)
+        '
+        txtCash.Text = IIf(.EOF Or IsNull(!CashAmt), "", !CashAmt)
+        txtCardAmt.Text = IIf(.EOF Or IsNull(!CardAmt), "", !CardAmt)
+        If mCardMode = False Then
+            If Val(txtCash.Text) = 0 Then txtCash.Text = FormatNumber(txtBillAmt.Text, 2, , , vbFalse)
+        Else
+            If Val(txtCardAmt.Text) = 0 Then
+                txtCardAmt.Text = FormatNumber(txtBillAmt.Text, 2, , , vbFalse)
+                txtDC.Text = mCardNumber
+            End If
+        End If
+        ''  If (.EOF Or IsNull(!CashAmt)) Then txtBillAmt_Change Else txtCash.Text = !CashAmt
+        '
+        txtFCAmt1.Text = IIf(.EOF Or IsNull(!FCAmt1), "", !FCAmt1)
+        If Not (.EOF Or IsNull(!FCType1)) Then
+            For i = 0 To cmbFCoupon1.ListCount - 1
+                If cmbFCoupon1.ItemData(i) = !FCType1 Then cmbFCoupon1.ListIndex = i: Exit For
+            Next
+        Else
+            cmbFCoupon1.ListIndex = -1
+        End If
+        '
+        txtFCAmt2.Text = IIf(.EOF Or IsNull(!FCAmt2), "", !FCAmt2)
+        If Not (.EOF Or IsNull(!FCType2)) Then
+            For i = 0 To cmbFCoupon2.ListCount - 1
+                If cmbFCoupon2.ItemData(i) = !FCType2 Then cmbFCoupon2.ListIndex = i: Exit For
+            Next
+        Else
+            cmbFCoupon2.ListIndex = -1
+        End If
+        '
+        txtFCAmt3.Text = IIf(.EOF Or IsNull(!FCAmt3), "", !FCAmt3)
+        If Not (.EOF Or IsNull(!FCType3)) Then
+            For i = 0 To cmbFCoupon3.ListCount - 1
+                If cmbFCoupon3.ItemData(i) = !FCType3 Then cmbFCoupon3.ListIndex = i: Exit For
+            Next
+        Else
+            cmbFCoupon3.ListIndex = -1
+        End If
+        '
+        txtCurVoucher.Text = IIf(.EOF Or IsNull(!CVAmt), "", !CVAmt)
+        '
+        txtChqAmt.Text = IIf(.EOF Or IsNull(!ChqAmt), "", !ChqAmt)
+        txtChqNo.Text = IIf(.EOF Or IsNull(!ChqNo), "", !ChqNo)
+        If Not (.EOF Or IsNull(!ChqBank)) Then
+            For i = 0 To cmbChqBank.ListCount - 1
+                If cmbChqBank.ItemData(i) = !ChqBank Then cmbChqBank.ListIndex = i: Exit For
+            Next
+        Else
+            cmbChqBank.ListIndex = -1
+        End If
+        '
+        txtCCAmt.Text = IIf(.EOF Or IsNull(!CCAmt), "", !CCAmt)
+        txtCCNo.Text = IIf(.EOF Or IsNull(!CCNo), "", !CCNo)
+        If Not (.EOF Or IsNull(!CCBank)) Then
+            For i = 0 To cmbCCBank.ListCount - 1
+                If cmbCCBank.ItemData(i) = !CCBank Then cmbCCBank.ListIndex = i: Exit For
+            Next
+        Else
+            cmbCCBank.ListIndex = -1
+        End If
+        '
+        txtTipsAmt.Text = IIf(.EOF Or IsNull(!TipsAmt), "", !TipsAmt)
+        txtDebitAmt.Text = IIf(.EOF Or IsNull(!DebitAmt), "", !DebitAmt)
+        If Not (.EOF Or IsNull(!Debtors)) Then
+            For i = 0 To cmbDebtors.ListCount - 1
+                If cmbDebtors.ItemData(i) = !Debtors Then cmbDebtors.ListIndex = i: Exit For
+            Next
+        Else
+            cmbDebtors.ListIndex = -1
+        End If
+        .Close
+    End With
+    Exit Sub
+mError:
+    nMsgBox "Error : " & vbCrLf & Err.Description
+    If rsSales.State = adStateOpen Then rsSales.Close
+    Err.Clear
+End Sub
+
+Private Sub cmbTableNo_KeyUp(KeyCode As Integer, Shift As Integer)
+    Call AutoSel(cmbTableNo, KeyCode)
+End Sub
+
+Private Sub cmdSettlement_Click()
+    ' To Pay Bill
+    Dim mSQL As String
+    If CheckTable(cmbTableNo.Text) = False Then
+        nMsgBox "Table number is not specified..", vbExclamation + vbOKOnly
+        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+        Exit Sub
+    ElseIf cmbBillNo.Text = "" Then
+        nMsgBox "Bill No. Should not be blank..", vbExclamation + vbOKOnly
+        cmbTableNo.SetFocus
+        Exit Sub
+    ElseIf (Not Val(txtFCAmt1.Text) = 0) And cmbFCoupon1.ListIndex = -1 Then
+        nMsgBox "FoodCoupon1 type  should not be blank..", vbExclamation + vbOKOnly
+        cmbFCoupon1.SetFocus
+        Exit Sub
+    ElseIf (Not Val(txtFCAmt2.Text) = 0) And cmbFCoupon2.ListIndex = -1 Then
+        nMsgBox "FoodCoupon2 type  should not be blank..", vbExclamation + vbOKOnly
+        cmbFCoupon2.SetFocus
+        Exit Sub
+    ElseIf (Not Val(txtFCAmt3.Text) = 0) And cmbFCoupon3.ListIndex = -1 Then
+        nMsgBox "FoodCoupon3 type  should not be blank..", vbExclamation + vbOKOnly
+        cmbFCoupon3.SetFocus
+        Exit Sub
+    ElseIf (Not Val(txtChqAmt.Text) = 0) And Val(txtChqNo.Text) = 0 Then
+        nMsgBox "Cheque no. should not be 0..", vbExclamation + vbOKOnly
+        txtChqNo.SetFocus
+        Exit Sub
+    ElseIf (Not Val(txtChqAmt.Text) = 0) And cmbChqBank.Text = "" Then
+        nMsgBox "Bank Name of Cheque should not be blank..", vbExclamation + vbOKOnly
+        cmbChqBank.SetFocus
+        Exit Sub
+'    ElseIf (Not Val(txtCCAmt.Text) = 0) And Len(txtCCNo.Text) < 16 Then
+'        nMsgBox "Credit Card no. should not be less than 16 digits..", vbExclamation + vbOKOnly
+'        txtCCNo.SetFocus
+'        Exit Sub
+    ElseIf (Not Val(txtCCAmt.Text) = 0) And cmbCCBank.Text = "" Then
+        nMsgBox "Bank Name of Credit Card should not be blank..", vbExclamation + vbOKOnly
+        cmbCCBank.SetFocus
+        Exit Sub
+    ElseIf Val(txtDebitAmt.Text) <> 0 And Trim(cmbDebtors.Text) = "" Then
+        nMsgBox "Debtors should not be left blank..", vbExclamation + vbOKOnly
+        cmbDebtors.SetFocus
+        Exit Sub
+    End If
+    '
+    If mCardMode = False Then
+        If Trim(txtDC.Text) <> "" And CheckCard() = False Then Exit Sub
+        '
+        If Val(txtCardAmt.Text) <> 0 And Trim(txtDC.Text) = "" Then
+            MsgBox "Card Number is not Provided..", vbCritical + vbOKOnly
+            Exit Sub
+        End If
+    End If
+    '
+    If xLib.Round(Val(txtBillAmt.Text), 2) <> xLib.Round(Val(txtCash.Text) + Val(txtCardAmt.Text) + Val(txtFCAmt1.Text) + Val(txtFCAmt2.Text) + Val(txtFCAmt3.Text) + Val(txtCurVoucher.Text) + Val(txtChqAmt.Text) + Val(txtCCAmt.Text) - Val(txtTipsAmt.Text) + Val(txtDebitAmt.Text), 2) Then
+        nMsgBox "Voucher Doesn't Tally..Can't Save..", vbInformation + vbOKOnly
+        Exit Sub
+    End If
+    '
+    On Error GoTo mError
+    '
+    Dim FCType1 As String, FCType2 As String, FCType3 As String
+    Dim mLocation As String, mDbCode As String, mCC As String, mChq As String
+    mLocation = TableLocation(cmbTableNo.Text)
+    '
+    If cmbFCoupon1.ListIndex >= 0 Then FCType1 = cmbFCoupon1.ItemData(cmbFCoupon1.ListIndex)
+    If cmbFCoupon2.ListIndex >= 0 Then FCType2 = cmbFCoupon2.ItemData(cmbFCoupon2.ListIndex)
+    If cmbFCoupon3.ListIndex >= 0 Then FCType3 = cmbFCoupon3.ItemData(cmbFCoupon3.ListIndex)
+    '
+    xSTD.gsDbDbf.BeginTrans
+    '
+    If cmbDebtors.ListIndex <> -1 Then mDbCode = cmbDebtors.ItemData(cmbDebtors.ListIndex)
+    If cmbChqBank.ListIndex <> -1 Then mChq = cmbChqBank.ItemData(cmbChqBank.ListIndex)
+    '
+    If cmbCCBank.ListIndex <> -1 Then
+        mCC = cmbCCBank.ItemData(cmbCCBank.ListIndex)
+        mCC = xSTD.FieldOfTable("CreditCard", "PostCode", "Code='" + mCC + "'")
+    End If
+    mSQL = " UPDATE rSales " & _
+           " SET Status='S', CashAmt=" & txtCash.Text & ", CardAmt=" & txtCardAmt.Text & ",FCAmt1=" & txtFCAmt1.Text & ", FCType1='" & FCType1 & "', FCAmt2=" & txtFCAmt2.Text & ", FCType2='" & FCType2 & "', FCAmt3=" & txtFCAmt3.Text & ", FCType3='" & FCType3 & "', DebitAmt=" & txtDebitAmt.Text & ", Debtors='" & mDbCode & "', TipsAmt=" & txtTipsAmt.Text & ", CVAmt=" & txtCurVoucher.Text & ", ChqAmt=" & txtChqAmt.Text & ", ChqNo='" & txtChqNo.Text & "', ChqBank='" & mChq & "', CCAmt=" & txtCCAmt.Text & ", CCNo='" & txtCCNo.Text & "', CCBank='" & mCC & "', TouchValue=" & xSTD.GetDateTimeValue & ", SettleBy='" & gsUserId & "', SettleTime=" & rGetTime & " " & _
+           " WHERE Type+Prefix+Srl='" & cmbBillNo.Text & "' AND Type='" & BillType(mLocation) & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " AND Branch='" & gsBranch & "' AND TableCode='" & cmbTableNo.Text & "' "
+'    Debug.Print mSQL
+    xSTD.gsDbDbf.Execute mSQL
+    '
+''    xStd.gsDbDbf.Execute "UPDATE OpenTables SET Status='S', TouchValue=" & xStd.GetDateTimeValue & ", AuthIDs='" & gsUserId & "' Where TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "'"
+    ' BillNo='" & cmbBillNo.Text & "' AND       '   #If need to check Bill No also.#
+    xSTD.gsDbDbf.CommitTrans
+    Unload Me
+    Exit Sub
+mError:
+    Screen.MousePointer = vbNormal
+    xSTD.gsDbDbf.RollbackTrans
+    nMsgBox "Record not Saved." & vbCrLf & Err.Description, vbCritical
+End Sub
+
+Private Sub Form_Activate()
+    If mDirectMode Then
+        cmdSettlement_Click
+    End If
+End Sub
+
+Private Sub Form_Load()
+    FormResize Me, False
+    UpdateAuditTrail Me.lblCaption.Caption
+    SetColours Me       ', True
+    Call FillTables(cmbTableNo)
+    '
+''    Call FillFoodCoupons(cmbFCoupon1)
+''    Call FillFoodCoupons(cmbFCoupon2)
+''    Call FillFoodCoupons(cmbFCoupon3)
+    '
+    Call FillBanks(cmbChqBank)
+    Call FillCC(cmbCCBank)
+    Call FillParty(cmbDebtors)
+    '
+    cmbTableNo.Text = mTable 'frmKOT.cmbTableNo.Text
+    Call cmbTableNo_Validate(True)
+End Sub
+
+Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
+    Dim mCancel As Boolean      '   Use for TableNo Validation is Cancel or not.
+    mCancel = False
+    '
+    If KeyCode = vbKeyF2 Then
+        KeyCode = vbKeyF4
+    ElseIf ((Shift = 4 And KeyCode = vbKeyX) Or KeyCode = vbKeyEscape) And mDirectMode = False Then
+        ULoad frmSettlement
+        Set frmSettlement = Nothing
+    ElseIf KeyCode = vbKeyF8 Or KeyCode = vbKeyInsert Then
+        If Me.ActiveControl.Name = cmbTableNo.Name Then Call cmbTableNo_Validate(mCancel)
+        KeyCode = 0
+        Call cmdSettlement_Click
+    End If
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        SendKeys "{Tab}"
+    End If
+End Sub
+
+Private Sub Form_Resize()
+    On Error Resume Next
+    FormResize Me, False
+End Sub
+
+Private Sub SSPanel1_Click()
+
+End Sub
+
+Private Sub txtBillAmt_Change()
+    txtCash.Text = FormatNumber(txtBillAmt.Text, 2, , , vbFalse)
+    Call CalcDebit
+End Sub
+
+Private Sub txtCardAmt_Change()
+    Call CalcDebit
+End Sub
+
+Private Function CheckCard() As Boolean
+    Dim mBal As Currency, mUsablePercent As Currency
+    Dim mRs As New ADODB.Recordset
+    '
+    CheckCard = True
+    If Val(txtCardAmt.Text) = 0 Then Exit Function
+    If Trim(txtDC.Text) = "" Then Exit Function
+    With mRs
+        .CursorLocation = adUseClient
+        .Open "Select * from CardInfo Where Locked=0 And CardNumber='" + Trim(txtDC.Text) + "'", xSTD.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+        If .RecordCount = 0 Then
+            MsgBox "Invalid Card Number..", vbInformation + vbOKOnly
+            GoTo mError
+        End If
+        If !Locked <> 0 Then
+            MsgBox "Card is Blocked..Can't Use." + vbCrLf + vbCrLf + "Reason: " + !LockReason, vbInformation + vbOKOnly
+            GoTo mError
+        End If
+        '
+        mBal = CardBalance(Trim(txtDC.Text))
+'        mUsablePercent = !UsablePercent
+'        If mUsablePercent = 0 Then mUsablePercent = 15
+        lblBal.Caption = mBal '+ mUsablePercent
+        If mBal - Val(txtCardAmt.Text) <= 0 Then
+            MsgBox "In-Sufficient Card Balance..", vbCritical + vbOKOnly
+            GoTo mError
+        End If
+    End With
+    CheckCard = True
+    mRs.Close
+    Set mRs = Nothing
+    Exit Function
+mError:
+    CheckCard = False
+    txtDC.Text = ""
+    If mRs.State = adStateOpen Then mRs.Close
+    Set mRs = Nothing
+End Function
+
+Private Sub txtCardAmt_Validate(Cancel As Boolean)
+    If CheckCard() = False Then Cancel = True
+End Sub
+
+Private Sub txtDC_Validate(Cancel As Boolean)
+    If CheckCard() = False Then Cancel = True
+End Sub
+
+Private Sub txtCash_Change()
+    Call CalcDebit
+End Sub
+
+Private Sub txtCCAmt_Change()
+    If Val(txtCCAmt.Text) = 0 Then
+        txtCCNo.Enabled = False
+        txtCCNo.Text = ""
+        cmbCCBank.Enabled = False
+        cmbCCBank.ListIndex = -1
+    Else
+        txtCCNo.Enabled = True
+        cmbCCBank.Enabled = True
+    End If
+    Call CalcDebit
+End Sub
+
+Private Sub txtChqAmt_Change()
+    If Val(txtChqAmt.Text) = 0 Then
+        txtChqNo.Enabled = False
+        txtChqNo.Text = ""
+        cmbChqBank.Enabled = False
+        cmbChqBank.ListIndex = -1
+    Else
+        txtChqNo.Enabled = True
+        cmbChqBank.Enabled = True
+    End If
+    Call CalcDebit
+End Sub
+
+Private Sub txtCurVoucher_Change()
+    Call CalcDebit
+End Sub
+
+Private Sub txtDebitAmt_Change()
+    Dim i As Integer
+    If Val(txtDebitAmt.Text) > 0 Then
+        If Trim(txtParty.Tag) <> "" And cmbDebtors.ListCount > 0 Then
+            For i = 0 To cmbDebtors.ListCount - 1
+                If cmbDebtors.ItemData(i) = txtParty.Tag Then cmbDebtors.ListIndex = i: Exit For
+            Next
+        ElseIf cmbDebtors.Style = 0 Then
+            cmbDebtors.ListIndex = -1
+            cmbDebtors.Text = txtParty.Text
+        Else
+            cmbDebtors.ListIndex = -1
+        End If
+    ElseIf cmbDebtors.Style = 0 Then
+        cmbDebtors.ListIndex = -1
+        cmbDebtors.Text = ""
+    Else
+        cmbDebtors.ListIndex = -1
+    End If
+End Sub
+
+Private Sub txtFCAmt1_Change()
+    If Val(txtFCAmt1.Text) = 0 Then
+        cmbFCoupon1.Enabled = False
+        cmbFCoupon1.ListIndex = -1
+    Else
+        cmbFCoupon1.Enabled = True
+'        If cmbFCoupon1.ListCount > 0 Then cmbFCoupon1.ListIndex = 0
+    End If
+    Call CalcDebit
+End Sub
+
+Private Sub txtFCAmt2_Change()
+    If Val(txtFCAmt2.Text) = 0 Then
+        cmbFCoupon2.Enabled = False
+        cmbFCoupon2.ListIndex = -1
+    Else
+        cmbFCoupon2.Enabled = True
+'        If cmbFCoupon2.ListCount > 0 Then cmbFCoupon2.ListIndex = 0
+    End If
+    Call CalcDebit
+End Sub
+
+Private Sub txtFCAmt3_Change()
+    If Val(txtFCAmt3.Text) = 0 Then
+        cmbFCoupon3.Enabled = False
+        cmbFCoupon3.ListIndex = -1
+    Else
+        cmbFCoupon3.Enabled = True
+'        If cmbFCoupon3.ListCount > 0 Then cmbFCoupon3.ListIndex = 0
+    End If
+    Call CalcDebit
+End Sub
+
+Private Sub cmbTableNo_Validate(Cancel As Boolean)
+    Dim BillNo As String, mLocation As String
+    If CheckTable(cmbTableNo.Text) = False Then
+        SendKeys "{Home}+{End}"
+        Cancel = True
+        Exit Sub
+    End If
+    '
+    cmbBillNo.Clear
+    txtBillAmt.Text = 0
+    Call FillBills(cmbBillNo, , cmbTableNo.Text)
+    Call cmbBillNo_Click
+    '
+''    mLocation = TableLocation(cmbTableNo.Text)
+''    Call FillFoodCoupons(cmbFCoupon1, mLocation)
+''    Call FillFoodCoupons(cmbFCoupon2, mLocation)
+''    Call FillFoodCoupons(cmbFCoupon3, mLocation)
+''    '
+''    txtCaptain.Tag = xStd.FieldOfTable("rSales", "Captain", "Srl = '" & BillNo & "' AND Branch='" & gsBranch & "'", "T", "D")
+''    txtCaptain.Text = xStd.FieldOfTable("SalesMan", "Name", "Code = '" & txtCaptain.Tag & "'", "T", "D")                                            ' AND Branch='" & gsBranch & "'
+''    '
+''    txtBearer.Tag = xStd.FieldOfTable("rSales", "Bearer", "Srl = '" & BillNo & "' AND Branch='" & gsBranch & "'", "T", "D")
+''    txtBearer.Text = xStd.FieldOfTable("SalesMan", "Name", "Code = '" & txtBearer.Tag & "'", "T", "D")                                              ' AND Branch='" & gsBranch & "'
+''    '
+''    txtParty.Tag = xStd.FieldOfTable("rSales", "Party", "Srl = '" & BillNo & "' AND Branch='" & gsBranch & "'", "T", "D")
+''    txtParty.Text = xStd.FieldOfTable("rSales", "PartyName", "Srl = '" & BillNo & "' AND Branch='" & gsBranch & "'", "T", "D")        ' xStd.NameOfAccount(txtParty.Tag)
+End Sub
+
+Private Sub CalcDebit()
+    Dim Debit As Double
+    Debit = Val(txtBillAmt.Text) - Val(txtCardAmt.Text) - Val(txtCash.Text) - Val(txtFCAmt1.Text) - Val(txtFCAmt2.Text) - Val(txtFCAmt3.Text) - Val(txtCurVoucher.Text) - Val(txtChqAmt.Text) - Val(txtCCAmt.Text)
+    If Debit < 0 Then
+        txtTipsAmt.Text = Abs(Debit)
+        txtDebitAmt.Text = 0
+    Else
+        txtTipsAmt.Text = 0
+        txtDebitAmt.Text = FormatNumber(Debit, 2, , , vbFalse)
+    End If
+    If Debit = 0 And cmbDebtors.Style = 0 Then cmbDebtors.Text = ""
+End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+***************************************
+FrmGenerateBill
+***************************************
+' Description     :   To Generate Bill of all KOT (Kitchen Order Ticket).
+' Author          :   Siddhesh
+' Creation Date   :   25-Mar-07 Siddhesh
+' Modifiy Date    :   25-Mar-07
+
+Option Explicit
+    Public mCardMode As Boolean, mCardNumber As String, mTable As String
+    Public mDirectMode As Boolean
+
+Private Sub cmbCoupon_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        KeyAscii = 0
+        cmbCoupon.ListIndex = -1
+    End If
+End Sub
+
+Private Sub cmbCoupon_Click()
+    If cmbCoupon.ListIndex = -1 Then
+        txtDiscPerc.Text = 0
+    Else
+        txtDiscPerc.Text = CouponDisc(cmbCoupon.ItemData(cmbCoupon.ListIndex))
+    End If
+End Sub
+
+Private Sub cmbTableNo_KeyUp(KeyCode As Integer, Shift As Integer)
+    Call AutoSel(cmbTableNo, KeyCode)
+End Sub
+
+Private Sub cmbTaxCode_Click()
+    If cmbTaxCode.ListIndex = -1 Then
+        txtTaxPerc.Text = 0
+    Else
+        txtTaxPerc.Text = TaxPerc(cmbTaxCode.ItemData(cmbTaxCode.ListIndex))
+    End If
+End Sub
+
+Private Sub cmbTaxCode_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 27 Then
+        KeyAscii = 0
+        cmbTaxCode.ListIndex = -1
+    End If
+End Sub
+
+''  Private
+Public Sub cmdPrint_Click()
+    Dim mType As String, mPrefix As String, mCancelBillNo As String
+    Dim AllBillNos As String, mToken As Long
+    '  To print Bill
+    Dim mSQL As String, BillNo As String, mValidate As Boolean
+    Dim mLocation As String
+    '
+    If CheckTable(cmbTableNo.Text) = False Then
+        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+        Exit Sub
+    End If
+    mLocation = TableLocation(cmbTableNo.Text)
+    If Val(cmbTableNo.Text) < 990 Then
+        If Val(txtNetAmt.Text) = 0 Then
+            nMsgBox "Net amount should not be 0.", vbInformation
+            If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+            Exit Sub
+        End If
+        '
+        ''  For Multi User Validate Bill Generation
+        If xSTD.FieldOfTable("OpenTables", "SUM(BillAmount)", "TableCode='" & cmbTableNo.Text & "' And Branch='" & gsBranch & "' AND Store='" & mLocation & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " ", "N", "D") = 0 Then
+            nMsgBox "Bill against this table is already generated.", vbInformation
+            If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+            cmbTableNo.Text = mTable 'frmKOT.cmbTableNo.Text
+            Call cmbTableNo_Validate(True)
+    ''''    xStd.gsDbDbf.RollbackTrans
+            Exit Sub
+        End If
+    End If
+    '
+    If Me.ActiveControl.Name = cmbTableNo.Name Then Call cmbTableNo_Validate(mValidate)     ' If hotkey press directly after inserting table no. this event is not fired.
+    If mValidate = True Then Exit Sub
+    ''  To Check Order quantity when split bill
+    If chkSplit.Value = 1 Then
+        Dim r1 As Integer, r2 As Integer
+        With ProdGrid
+            For r1 = .FixedRows To .Rows - 1
+                If Trim(.TextMatrix(r1, 1)) = "" Then GoTo NextProd
+                If Val(.TextMatrix(r1, 3)) < 0 Then
+                    Dim mQty As Double
+                    mQty = 0    ''  ProdOrderQty(.TextMatrix(i, 1), cmbTableNo.Text)
+                    For r2 = .FixedRows To .Rows - 1
+                        If .TextMatrix(r1, 1) = .TextMatrix(r2, 1) And .TextMatrix(r1, 8) = .TextMatrix(r2, 8) Then
+                            mQty = mQty + Val(.TextMatrix(r2, 3))
+                        End If
+                    Next r2
+                    If mQty < 0 Then
+                        nMsgBox "Product quantity should not be greater than order quantity.", vbExclamation
+                        .Col = 3
+                        .Row = r1
+                        .SetFocus
+                        Exit Sub
+                    End If
+                End If
+NextProd:
+            Next r1
+        End With
+    End If
+''    ''  For Multi User Validate Bill Generation
+''    If xSTD.FieldOfTable("OpenTables", "SUM(BillAmount)", "TableCode='" & cmbTableNo.Text & "' And Branch='" & gsBranch & "' AND Store='" & mLocation & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " ", "N", "D") = 0 Then
+''        nMsgBox "Bill against this table is already generated.", vbInformation
+''        If cmbTableNo.Enabled And cmbTableNo.Visible Then cmbTableNo.SetFocus
+''        cmbTableNo.Text = frmKOT.cmbTableNo.Text
+''        Call cmbTableNo_Validate(True)
+''''''    xStd.gsDbDbf.RollbackTrans
+''        Exit Sub
+''    End If
+    '
+    On Error GoTo mError
+    Dim TaxCode As String, CouponCode As String
+    If cmbTaxCode.ListIndex >= 0 Then
+        TaxCode = cmbTaxCode.ItemData(cmbTaxCode.ListIndex)
+    End If
+    If cmbCoupon.ListIndex >= 0 Then
+        CouponCode = cmbCoupon.ItemData(cmbCoupon.ListIndex)
+    End If
+    xSTD.gsDbDbf.BeginTrans
+    '
+    Dim i As Integer, mCoupon As String
+    Dim mDisc As Double, mTaxPerc As Double
+    If Not cmbCoupon.ListIndex = -1 Then mCoupon = cmbCoupon.ItemData(cmbCoupon.ListIndex)
+    With ProdGrid
+        For i = .FixedRows To .Rows - 1
+            If chkSplit.Value = 1 Then
+                mSQL = " UPDATE KOT SET Disc=" & Val(.TextMatrix(i, 5)) & ", Amt=" & Val(.TextMatrix(i, 7)) & ", PaxNo= " & .TextMatrix(i, 8) & " " & _
+                       " Where  Type+Srl='" & .TextMatrix(i, 9) & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Code='" & .TextMatrix(i, 1) & "' AND Qty=" & .TextMatrix(i, 3) & " AND Rate=" & .TextMatrix(i, 4) & " AND TaxCode='" & .TextMatrix(i, 6) & "' AND TableCode='" & cmbTableNo.Text & "' And Branch='" & gsBranch & "' AND RecordKey=" & .TextMatrix(i, 11) & " "
+            Else
+                mTaxPerc = (100 + Val(IIf(Trim(.TextMatrix(i, 6)) = "", 0, TaxPerc(.TextMatrix(i, 6))))) / 100
+                mDisc = (100 - Val(.TextMatrix(i, 5))) / 100
+                ''
+                mSQL = " UPDATE KOT SET Disc=" & Val(.TextMatrix(i, 5)) & ", Amt=((Qty * Rate * " & mDisc & ") * " & mTaxPerc & ") " & _
+                       " Where  TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Code='" & .TextMatrix(i, 1) & "' AND Rate=" & Val(.TextMatrix(i, 4)) & " AND TaxCode='" & .TextMatrix(i, 6) & "' AND Branch='" & gsBranch & "'"
+            End If
+'            Debug.Print mSql
+            xSTD.gsDbDbf.Execute mSQL
+        Next
+    End With
+    '
+    mType = BillType(mLocation)
+    mPrefix = ""
+    mCancelBillNo = xSTD.FieldOfTable("OpenTables", "CancelBillNo", "TableCode='" & cmbTableNo.Text & "' And Branch='" & gsBranch & "' AND Store='" & mLocation & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " ")
+    mToken = xSTD.FieldOfTable("WorkingInfo", "TokenNumber", "WorkDate=" & xLib.dtMmDdYy(gsLoginDate), "N") + 1
+    xSTD.gsDbDbf.Execute "Update WorkingInfo Set TokenNumber=" & mToken & " Where WorkDate=" & xLib.dtMmDdYy(gsLoginDate)
+    '
+    If chkSplit.Value = 0 Then
+        BillNo = GenerateBillNo(mLocation)
+        mSQL = " INSERT INTO rSales (TokenNumber,CardAmt,CardNumber,Canceled,Status,MainType,SubType,Type, Prefix, Srl, DocDate, DocTime, NetAmount, Amt1, Val1, Amt2, Val2, Amt3, Val3, TaxCode, TaxAmt,AddTaxAmt, Disc, DiscAmt, Coupon, " & _
+               "                     Code, PartyName, Px, PartyAddr, PartyContact, PartyPickup, PartyRemark, Captain, Bearer, TableCode, BillAmount, RoundOff, Branch, Store, CancelBillNo, " & _
+               "                     TouchValue, Authorise, AuthIDs, YearCode, HWSerial, HWSerial2,SettleBy,SettleTime ) " & _
+               " VALUES (" & mToken & "," & IIf(mCardNumber <> "", txtBillAmt.Text, 0) & ",'" & mCardNumber & "',0,'','SL','RS','" & mType & "', '" & mPrefix & "', '" & BillNo & "', " & xLib.dtMmDdYy(gsLoginDate) & ", " & rGetTime & ", " & txtNetAmt.Text & ", " & txtChrg1.Text & ", 0, " & txtChrg2.Text & ", 0, " & txtChrg3.Text & ", 0, '" & TaxCode & "', " & txtTaxAmt.Text & ", " & txtAddTaxAmt.Text & ", " & _
+               " " & txtDiscPerc.Text & ", " & txtDiscAmt.Text & ", '" & CouponCode & "', '" & txtParty.Tag & "', '" & txtParty.Text & "', " & txtPx.Text & ", '" & txtPartyAddr.Text & "', '" & txtPartyContact.Text & "', '" & txtPartyPickup.Text & "', " & _
+               " '" & txtPartyRemark.Text & "', '" & txtCaptain.Tag & "', '" & txtBearer.Tag & "', '" & cmbTableNo.Text & "', " & txtBillAmt.Text & ", " & txtRoundOff.Text & ", '" & gsBranch & "', '" & mLocation & "', '" & mCancelBillNo & "', " & _
+               " " & xSTD.GetDateTimeValue & ", '" & "A00" & "', '" & gsUserId & "', '" & gsYearCode & "', '" & Right(gsHWSerial, 6) & "', '" & Right(gsHWSerial, 6) & "','','" & Format(Now, "hh:mm") & "')"
+    '    Debug.Print mSQL
+        xSTD.gsDbDbf.Execute mSQL
+        '
+        AllBillNos = BillNo
+        BillNo = mType & mPrefix & BillNo
+''        xStd.gsDbDbf.Execute " UPDATE OpenTables SET Status='P', BillNo='^" & BillNo & "', Coupon='" & mCoupon & "', Disc=" & txtDiscPerc.Text & ", PartyName = '" & txtParty.Text & "', Px=" & txtPx.Text & ", " & _
+''                             "                       PartyAddr = '" & txtPartyAddr.Text & "', PartyContact = '" & txtPartyContact.Text & "', PartyPickup = '" & txtPartyPickup.Text & "', PartyRemark = '" & txtPartyRemark.Text & "' " & _
+''                             " Where  TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' AND Store='" & mLocation & "' "
+''        xStd.gsDbDbf.Execute " UPDATE KOT SET BillNo='" & BillNo & "', TouchValue=" & xStd.GetDateTimeValue & ", AuthIDs='" & gsUserId & "' " & _
+''                             " Where TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' AND Store='" & mLocation & "' "
+        '
+        If Dir(gsAppPath + "\DontExpandBOM.inf") = "" Then
+            Call ExpandBOM(BillNo)
+        End If
+        '
+        xSTD.gsDbDbf.Execute " INSERT INTO rStock (CancelBill,MainType,Amt,Code,Disc,Qty,Rate,Srl,Type,SubType,DocDate,DocTime,TaxCode,TableCode,Store,PaxNo, BillNo, Remark, TouchValue, Authorise, AuthIDs, HWSerial, HWSerial2, Branch, YearCode,Captain) " & _
+                             " SELECT CancelBill,'SL',Amt*-1, Code, Disc, -1*Qty, Rate, Srl, Type, SubType, DocDate, DocTime, TaxCode, TableCode, Store, PaxNo, '" & BillNo & "' AS BillNo, Remark, TouchValue, Authorise, AuthIDs, HWSerial, HWSerial2, Branch, YearCode,Captain " & _
+                             " From KOT WHERE TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' AND Store='" & mLocation & "' "   ''  AND BillNo='" & BillNo & "'
+        xSTD.gsDbDbf.Execute " DELETE From KOT " & _
+                             " WHERE TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' AND Store='" & mLocation & "' "   ''  AND BillNo='" & BillNo & "'
+    Else
+''        ProdGrid.SortCols (8)
+        Dim rsKOT As New ADODB.Recordset
+        Dim Chrg1 As Double, Chrg2 As Double, Chrg3 As Double
+        Dim NetAmt As Double, DiscAmt As Double, TaxAmt As Double, BillAmt As Double, AddTaxAmt As Double
+        rsKOT.CursorLocation = adUseClient
+''        For Bill Wise Tax Calculation
+''''        mSql = " SELECT  TableCode, BillNo, SUM(Qty * Rate) AS NetAmt, SUM(Qty * Rate * Disc / 100) AS DiscAmt, " & _
+''''               "         SUM((Qty * Rate) - (Qty * Rate * Disc / 100)) AS BillAmt, Case When PaxNo=0 Then 1 Else PaxNo End AS PaxNo " & _
+''''               " FROM    KOT  WHERE   TableCode='" & cmbTableNo.Text & "' AND K.DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' " & _
+''''               " GROUP BY  TableCode, BillNo, PaxNo "
+''        For Product Wise Tax Calculation
+        mSQL = " SELECT  K.TableCode, K.BillNo, SUM(K.Qty * K.Rate) AS NetAmt, " & _
+               "         SUM(K.Qty * K.Rate * K.Disc / 100) AS DiscAmt, " & _
+               "         SUM((K.Qty*K.Rate*((100-K.Disc)/100))*IsNull(T.Pct,0)/100) AS TaxAmt, " & _
+               "         SUM((K.Qty*K.Rate*((100-K.Disc)/100))*IsNull(T.AddTax,0)/100) AS AddTaxAmt, " & _
+               "         Case When K.PaxNo=0 Then 1 Else K.PaxNo End AS PaxNo " & _
+               " FROM    KOT  K LEFT OUTER JOIN TaxMaster T ON T.Scope='S' And T.Code = Case When K.TaxCode='' Then 'II' Else K.TaxCode End " & _
+               " WHERE   K.TableCode='" & cmbTableNo.Text & "' AND K.DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And K.Branch='" & gsBranch & "' " & _
+               " GROUP BY  K.TableCode, K.BillNo, K.PaxNo, K.DocDate"
+        rsKOT.Open mSQL, xSTD.gsDbDbf, adOpenKeyset, adLockOptimistic, adCmdText
+        '
+        If rsKOT.RecordCount > 0 Then rsKOT.MoveFirst
+        AllBillNos = ""
+        '
+        While Not rsKOT.EOF
+            NetAmt = Round(rsKOT!NetAmt, 2)
+            DiscAmt = Round(rsKOT!DiscAmt, 2)
+''            For Billwise
+''            TaxAmt = Round((rsKOT!NetAmt - rsKOT!DiscAmt) * txtTaxPerc.Text / 100, 2)
+            TaxAmt = Round(rsKOT!TaxAmt, 2)     ''  For Productwise
+            AddTaxAmt = Round(rsKOT!AddTaxAmt, 2)    ''  For Productwise
+            Chrg1 = Round(txtChrg1.Text * rsKOT!NetAmt / txtNetAmt.Text, 2)
+            Chrg2 = Round(txtChrg2.Text * rsKOT!NetAmt / txtNetAmt.Text, 2)
+            Chrg3 = Round(txtChrg3.Text * rsKOT!NetAmt / txtNetAmt.Text, 2)
+            BillAmt = Round(NetAmt - DiscAmt + TaxAmt + AddTaxAmt + Chrg1 + Chrg2 + Chrg3, 2)
+            '
+            BillNo = GenerateBillNo(mLocation)
+            mSQL = " INSERT INTO rSales (TokenNumber,CardNumber,Canceled,Status,MainType,SubType,Type, Prefix, Srl, DocDate, DocTime, NetAmount, Amt1, Val1, Amt2, Val2, Amt3, Val3, TaxCode, TaxAmt,AddTaxAmt, Disc, DiscAmt, Coupon, " & _
+                   "                     Code, PartyName, Px, PartyAddr, PartyContact, PartyPickup, PartyRemark, Captain, Bearer, TableCode, BillAmount, RoundOff, Branch, Store, CancelBillNo, " & _
+                   "                     TouchValue, Authorise, AuthIDs, YearCode, HWSerial, HWSerial2 ) " & _
+                   " VALUES (" & mToken & "," & IIf(mCardNumber <> "", txtBillAmt.Text, 0) & ",'" & mCardNumber & "',0,'','SL','RS','" & BillType(mLocation) & "', '', '" & BillNo & "', " & xLib.dtMmDdYy(gsLoginDate) & ", " & rGetTime & ", " & NetAmt & ", " & Chrg1 & ", 0, " & Chrg2 & ", 0, " & Chrg3 & ", 0, '" & TaxCode & "', " & TaxAmt & ", " & AddTaxAmt & ", " & _
+                   " " & txtDiscPerc.Text & ", " & DiscAmt & ", '" & CouponCode & "', '" & txtParty.Tag & "', '" & txtParty.Text & "', " & txtPx.Text & ", '" & txtPartyAddr.Text & "', '" & txtPartyContact.Text & "', '" & txtPartyPickup.Text & "', " & _
+                   " '" & txtPartyRemark.Text & "', '" & txtCaptain.Tag & "', '" & txtBearer.Tag & "', '" & cmbTableNo.Text & "', " & Round(BillAmt, 0) & ", " & Val(Round(BillAmt, 0) - BillAmt) & ", '" & gsBranch & "', '" & mLocation & "', '" & mCancelBillNo & "', " & _
+                   " " & xSTD.GetDateTimeValue & ", '" & "A00" & "', '" & gsUserId & "', '" & gsYearCode & "', '" & Right(gsHWSerial, 6) & "', '" & Right(gsHWSerial, 6) & "' ) "
+        '    Debug.Print mSQL
+            xSTD.gsDbDbf.Execute mSQL
+            '
+            AllBillNos = AllBillNos & "~" & BillNo
+            BillNo = mType & mPrefix & BillNo
+        ''    xStd.gsDbDbf.Execute "Update KOT SET BillNo='" & BillNo & "', TouchValue=" & xStd.GetDateTimeValue & ", AuthIDs='" & gsUserId & "' Where TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' AND Store='" & mLocation & "' AND PaxNo=" & rsKOT!PaxNo & " "
+        '
+            If Dir(gsAppPath + "\DontExpandBOM.inf") = "" Then
+                Call ExpandBOM(BillNo)
+            End If
+        '
+            xSTD.gsDbDbf.Execute " INSERT INTO rStock (CancelBill,MainType,Amt, Code, Disc, Qty, Rate, Srl, Type, SubType, DocDate, DocTime, TaxCode, TableCode, Store, PaxNo, BillNo, Remark, TouchValue, Authorise, AuthIDs, HWSerial, HWSerial2, Branch, YearCode,Captain) " & _
+                                 " SELECT CancelBill,'SL',Amt*-1, Code, Disc, -1*Qty, Rate, Srl, Type, SubType, DocDate, DocTime, TaxCode, TableCode, Store, PaxNo, '" & BillNo & "' AS BillNo, Remark, " & xSTD.GetDateTimeValue & " AS TouchValue, Authorise, '" & gsUserId & "' AS AuthIDs, HWSerial, HWSerial2, Branch, YearCode,Captain " & _
+                                 " From KOT WHERE TableCode='" & cmbTableNo.Text & "' AND PaxNo=" & rsKOT!PaxNo & " AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' AND Store='" & mLocation & "' "     ''  AND BillNo='" & BillNo & "'
+            xSTD.gsDbDbf.Execute " DELETE From KOT " & _
+                                 " WHERE TableCode='" & cmbTableNo.Text & "' AND PaxNo=" & rsKOT!PaxNo & " AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' AND Store='" & mLocation & "' "     ''  AND BillNo='" & BillNo & "'
+            rsKOT.MoveNext
+        Wend
+        rsKOT.Close
+        '
+''        xStd.gsDbDbf.Execute " UPDATE OpenTables SET Status='P', BillNo='" & AllBillNos & "', Coupon='" & mCoupon & "', Disc=" & txtDiscPerc.Text & ", PartyName = '" & txtParty.Text & "', Px=" & txtPx.Text & ", " & _
+''                             "                       PartyAddr = '" & txtPartyAddr.Text & "', PartyContact = '" & txtPartyContact.Text & "', PartyPickup = '" & txtPartyPickup.Text & "', PartyRemark = '" & txtPartyRemark.Text & "' " & _
+''                             " Where  TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' AND Store='" & mLocation & "' "
+        '
+    End If
+    '   To Update Bill Amount in OpenTable
+''    Dim rsOpenSrl As New ADODB.Recordset
+''    With rsOpenSrl
+''        .CursorLocation = adUseClient
+''        .Open "SELECT (Type+Srl) AS Srl FROM OpenTables WHERE TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " ", xStd.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+''        If .RecordCount > 0 Then .MoveFirst
+''        While Not .EOF
+''''            mSQL = " UPDATE OpenTables SET BillAmount=(SELECT Round(SUM(K.Amt),0) FROM OpenTables O INNER JOIN KOT K ON O.Srl = K.Srl AND O.Type = K.Type AND O.TableCode=K.TableCode AND O.DocDate=K.DocDate And O.Branch=K.Branch " & _
+''''                                                     " WHERE  O.TableCode='" & cmbTableNo.Text & "' AND O.Type+O.Srl='" & !Srl & "' AND O.DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " AND O.Store='" & mLocation & "' And O.Branch='" & gsBranch & "') "
+''            mSql = " UPDATE OpenTables SET BillAmount=(SELECT Round(SUM(K.Amt),0) FROM rSales O INNER JOIN rStock K ON O.Srl = K.Srl AND O.Type = K.Type AND O.TableCode=K.TableCode AND O.DocDate=K.DocDate And O.Branch=K.Branch " & _
+''                                                     " WHERE  O.TableCode='" & cmbTableNo.Text & "' AND O.Type+O.Srl='" & !Srl & "' AND O.DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " AND O.Store='" & mLocation & "' And O.Branch='" & gsBranch & "' AND K.Canceled=0 AND K.BomItem=0) " & _
+''                   " FROM OpenTables O " & _
+''                   " WHERE  O.TableCode='" & cmbTableNo.Text & "' AND O.Type+O.Srl='" & !Srl & "' AND O.DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " AND O.Store='" & mLocation & "' And O.Branch='" & gsBranch & "' "
+''            ''       INNER JOIN KOT K ON O.Srl = K.Srl AND O.Type = K.Type AND O.TableCode=K.TableCode AND O.DocDate=K.DocDate And O.Branch=K.Branch "
+''            xStd.gsDbDbf.Execute mSql
+''            '
+''            .MoveNext
+''        Wend
+''        .Close
+''    End With
+''    Set rsOpenSrl = Nothing
+    '
+    xSTD.gsDbDbf.Execute " DELETE From OpenTables " & _
+                         " WHERE TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' AND Store='" & mLocation & "' "
+    xSTD.gsDbDbf.CommitTrans
+    '
+    '  To print Bill
+    Dim mFile As String
+    mFile = xLib.ReadFile("BillPrint.Inf", 1)
+    If Dir(gsAppPath + "\" + mFile) <> "" Then
+        SyncShellExecute gsAppPath + "\" + mFile + " " & gsLoginDate & gsBranch + "^" + gsHWSerial + "^" + gsUserId + "^" + gsWorkStation + "^" + gsServer + "^" + mType + "^" + AllBillNos & "^" & GetFormat("BillFormat", mLocation)
+'        Shell gsAppPath + "\mfile " + mType + "^" + BillNo, vbMinimizedNoFocus
+    Else
+        GetDocPrint "RS" + mType & mID(BillNo, 4), "", "", "rStock", False, mCardMode, False, "", " And YearCode='" + gsYearCode + "' And Branch='" + gsBranch + "' And BillNo='" + BillNo + "' Group by Code,Rate"
+    End If
+    '
+    If mDirectMode Then
+        With frmSettlementDirect
+            .mDirectMode = True
+            .mTable = mTable
+            .cmbTableNo.Text = mTable
+            .Show
+        End With
+    End If
+    Unload Me
+    Exit Sub
+mError:
+    Screen.MousePointer = vbNormal
+    xSTD.gsDbDbf.RollbackTrans
+    nMsgBox "Record not Saved." & vbCrLf & Err.Description, vbCritical
+End Sub
+
+Private Sub chkSplit_Click()
+    If chkSplit.Value = 1 Then
+        Call SummarizeProdDetails
+    Else
+        Call FillProdDetails
+    End If
+    Call txtDiscPerc_Change
+    ProdGrid.SetFocus
+End Sub
+
+Private Sub Form_Load()
+    Me.Width = tfatmain.ScaleWidth * 90 / 100
+'    Me.Height = tfatmain.ScaleHeight * 90 / 100
+    CenterMe Me
+'    FormResize Me, False
+    UpdateAuditTrail Me.lblCaption.Caption
+    SetColours Me ', True
+    '
+    Call ClearProdDetails
+    '
+    Call FillRunningTables(cmbTableNo)
+''    Call FillCoupons(cmbCoupon)
+    Call FillTaxCode(cmbTaxCode)
+    cmbTableNo.Text = mTable 'frmKOT.cmbTableNo.Text
+    Call cmbTableNo_Validate(True)
+End Sub
+
+Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
+    Dim mCancel As Boolean      '   Use for TableNo Validation is Cancel or not.
+    mCancel = False
+    '
+    If KeyCode = vbKeyF2 Then
+        KeyCode = vbKeyF4
+    ElseIf (Shift = 4 And KeyCode = vbKeyX) Then
+        ULoad frmGenerateBill
+        Set frmGenerateBill = Nothing
+    ElseIf Shift = 1 And KeyCode = vbKeyS Then
+        chkSplit.SetFocus
+    ElseIf KeyCode = vbKeyF7 Or KeyCode = vbKeyInsert Then
+        If Me.ActiveControl.Name = cmbTableNo.Name Then Call cmbTableNo_Validate(mCancel)
+        KeyCode = 0
+        If mCancel = False Then Call cmdPrint_Click
+    ElseIf KeyCode = 27 And Me.ActiveControl.Name <> cmbCoupon.Name Then
+        ULoad frmGenerateBill
+        Set frmGenerateBill = Nothing
+    End If
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        SendKeys "{Tab}"
+    End If
+End Sub
+
+Private Sub Form_Resize()
+    On Error Resume Next
+    SSPanel1.Width = Me.Width
+    SSPanel2.Width = Me.Width
+'    SSPanel2.Top = Me.ScaleHeight - SSPanel2.Height - 96
+'    SSPanel1.Height = SSPanel2.Top - SSPanel1.Top
+    ProdGrid.Width = SSPanel1.Width - 96
+'    ProdGrid.Height = (SSPanel1.Height - ProdGrid.Top - 36)
+    FormResize Me, False
+End Sub
+
+Private Sub ProdGrid_ChangeValue(ByVal Column As Integer, mValue As String)
+
+End Sub
+
+Private Sub txtChrg1_Change()
+    Call CalcBillAmt
+End Sub
+
+Private Sub txtChrg2_Change()
+    Call CalcBillAmt
+End Sub
+
+Private Sub txtChrg3_Change()
+    Call CalcBillAmt
+End Sub
+
+Private Sub txtDiscPerc_Change()
+    Dim i As Integer, Total As Double, mLocation As String
+    mLocation = TableLocation(cmbTableNo.Text)
+    '
+    With ProdGrid
+        For i = .FixedRows To .Rows - 1
+            Dim Amt As Double, Rate As Double, Disc As Double
+            Dim mTaxPerc As Double, mTax As Double
+            .TextMatrix(i, 5) = ProdDisc(.TextMatrix(i, 1), txtDiscPerc.Text, mLocation)
+            .TextMatrix(i, 5) = FormatNumber(.TextMatrix(i, 5), 2, , , vbFalse)
+            Rate = Val(.TextMatrix(i, 3)) * Val(.TextMatrix(i, 4))
+            Disc = Rate * Val(.TextMatrix(i, 5))
+            Amt = Rate - Disc / 100
+            mTaxPerc = IIf(Trim(.TextMatrix(i, 6)) = "", 0, TaxPerc(.TextMatrix(i, 6)))
+            mTax = Amt * mTaxPerc / 100
+            .TextMatrix(i, 7) = FormatNumber(Amt + mTax, 2, , , vbFalse)
+        Next
+    End With
+    Call CalcTotal
+End Sub
+
+Private Sub txtNetAmt_Change()
+    Call CalcBillAmt
+End Sub
+
+Private Sub txtTaxPerc_Change()
+    Call CalcBillAmt
+End Sub
+
+Private Sub cmbTableNo_Validate(Cancel As Boolean)
+    Dim Coupon As String
+    If CheckTable(cmbTableNo.Text) = False Then
+        SendKeys "{Home}+{End}"
+        Cancel = True
+        Exit Sub
+    End If
+    '
+    Dim rsKOT As New ADODB.Recordset, i As Integer
+    With rsKOT
+        .CursorLocation = adUseClient
+        .Open "SELECT SUM( K.Qty * K.Rate ) AS NetAmt FROM OpenTables O INNER JOIN KOT K ON O.Srl = K.Srl AND O.Type = K.Type AND O.TableCode=K.TableCode AND O.DocDate=K.DocDate And O.Branch=K.Branch WHERE O.TableCode = '" & cmbTableNo.Text & "' AND O.Branch='" & gsBranch & "' AND O.DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " ", xSTD.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+        If .EOF Then Call ClearProdDetails: Exit Sub
+        txtNetAmt.Text = IIf(IsNull(!NetAmt), 0, !NetAmt)
+        .Close
+    End With
+    Set rsKOT = Nothing
+    '
+    Dim mLocation As String
+    mLocation = TableLocation(cmbTableNo.Text)
+    Call FillCoupons(cmbCoupon, mLocation)
+    '
+    txtCaptain.Tag = xSTD.FieldOfTable("OpenTables", "Captain", "TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " ", "T", "D")
+    txtCaptain.Text = xSTD.FieldOfTable("SalesMan", "Name", "Code = '" & txtCaptain.Tag & "'", "T", "D")                                            ' AND Branch='" & gsBranch & "'
+    '
+    txtBearer.Tag = xSTD.FieldOfTable("OpenTables", "Bearer", "TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " ", "T", "D")
+    txtBearer.Text = xSTD.FieldOfTable("SalesMan", "Name", "Code = '" & txtBearer.Tag & "'", "T", "D")                                              ' AND Branch='" & gsBranch & "'
+    '
+    Coupon = xSTD.FieldOfTable("OpenTables", "Coupon", "TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " ", "T", "D")
+    cmbCoupon.ListIndex = -1
+    For i = 0 To cmbCoupon.ListCount - 1
+        If cmbCoupon.ItemData(i) & "" = Coupon Then cmbCoupon.ListIndex = i: Exit For
+    Next
+    txtDiscPerc.Text = xSTD.FieldOfTable("OpenTables", "Disc", "TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " ", "N", "D")
+    '
+    If chkSplit.Value = 1 Then Call SummarizeProdDetails Else Call FillProdDetails
+    '
+    Label1(21).Caption = ProdGrid.GridColumnTotal(3)
+    txtParty.Tag = xSTD.FieldOfTable("OpenTables", "Code", "TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " Order By DocDate Desc, DocTime Desc", "T", "D")
+    txtParty.Text = xSTD.FieldOfTable("OpenTables", "PartyName", "TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " Order By DocDate Desc, DocTime Desc", "T", "D")            ' xStd.NameOfAccount(txtParty.Tag)
+    txtPx.Text = xSTD.FieldOfTable("OpenTables", "Px", "TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " Order By DocDate Desc, DocTime Desc", "T", "D")                      ' xStd.NameOfAccount(txtParty.Tag)
+    txtPartyAddr.Text = xSTD.FieldOfTable("OpenTables", "PartyAddr", "TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " Order By DocDate Desc, DocTime Desc", "T", "D")        ' xStd.NameOfAccount(txtParty.Tag)
+    txtPartyContact.Text = xSTD.FieldOfTable("OpenTables", "PartyContact", "TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " Order By DocDate Desc, DocTime Desc", "T", "D")  ' xStd.NameOfAccount(txtParty.Tag)
+    txtPartyPickup.Text = xSTD.FieldOfTable("OpenTables", "PartyPickup", "TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " Order By DocDate Desc, DocTime Desc", "T", "D")    ' xStd.NameOfAccount(txtParty.Tag)
+    txtPartyRemark.Text = xSTD.FieldOfTable("OpenTables", "PartyRemark", "TableCode = '" & cmbTableNo.Text & "' AND Branch='" & gsBranch & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " Order By DocDate Desc, DocTime Desc", "T", "D")    ' xStd.NameOfAccount(txtParty.Tag)
+End Sub
+
+Public Sub CalcBillAmt()
+    On Error GoTo mError
+    Dim Total As Double
+    Total = txtNetAmt.Text - txtDiscAmt.Text + txtChrg1.Text + txtChrg2.Text + txtChrg3.Text
+    ''  For Billwise
+''    txtTaxAmt.Text = FormatNumber(Total * txtTaxPerc.Text / 100, gsCurrDec, , , vbFalse)
+    txtBillAmt.Text = FormatNumber(Round(Total + txtTaxAmt.Text + txtAddTaxAmt.Text, 0), 2, , , vbFalse)
+    txtRoundOff.Text = FormatNumber(txtBillAmt.Text - Total - txtTaxAmt.Text - txtAddTaxAmt.Text, 2, , , vbFalse)
+mError:
+End Sub
+
+Public Sub ClearProdDetails()
+    Dim c As Integer, GridWidth
+    With ProdGrid
+        GridWidth = Array(500, 800, 3000, 700, 1000, 1000, 600, 1000, 800, 1200, 1500, 0)
+        '                 SNo,Code, Name, Qty,Rate,Disc,Tax, Amt, Pax, KOT, Remark,RecordKey
+        If chkSplit.Value = 0 Then GridWidth(8) = 1500
+        .Cols = .FixedCols + 1
+        .FormatString = IIf(chkSplit.Value = 1, _
+                                "^Sr    |>Code    |Desciption                                        |>Qty     |>Rate      |>Disc %  |Tax Code  |>Amt         |>PaxNo |>KOT No |Remark      |RecordKey", _
+                                "^Sr    |>Code    |Desciption                                        |>Qty     |>Rate      |>Disc %  |Tax Code  |>Amt         |Remark      ")
+        .Rows = 2
+        For c = 0 To .Cols - 1
+            .ColWidth(c) = GridWidth(c)
+            .ColProperty(c, ColType) = "T"
+            .TextMatrix(1, c) = ""
+        Next c
+    End With
+End Sub
+
+Public Sub FillProdDetails()
+    Call ClearProdDetails
+    Dim rsKOT As New ADODB.Recordset, i As Integer
+    On Error GoTo mError
+    With rsKOT
+        .CursorLocation = adUseClient
+        .Open " SELECT  K.TableCode, K.Code, I.Name AS Description, Case When K.PaxNo=0 Then 1 Else K.PaxNo End AS PaxNo, " & _
+              "         SUM(K.Qty) AS Qty, K.Rate AS Rate, K.Disc, K.TaxCode, SUM(K.Amt) AS Amt, CAST(K.Remark AS varchar(3000)) AS Remark " & _
+              " FROM    (KOT K INNER JOIN ItemMaster I ON K.Code = I.Code) INNER JOIN OpenTables O ON K.Srl = O.Srl AND O.Type = K.Type AND O.TableCode=K.TableCode AND O.DocDate=K.DocDate And O.Branch=K.Branch AND O.Store=K.Store " & _
+              " WHERE   K.TableCode = '" & cmbTableNo.Text & "' AND K.Branch='" & gsBranch & "' AND O.DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " " & _
+              " GROUP BY  K.TableCode, K.Code, I.Name, K.PaxNo, K.Rate, K.Disc, K.TaxCode, CAST(K.Remark AS VarChar(3000)), K.Branch " & _
+              " HAVING  SUM(K.Qty) <> 0 ", xSTD.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+        If .EOF Then GoTo mError
+        '
+        With ProdGrid
+            .Rows = .FixedRows + 1
+            If .Rows < 2 Then .Rows = 2
+            .FixedRows = 1
+            .GridEdit = False
+        End With
+        '
+        i = ProdGrid.Rows - ProdGrid.FixedRows
+        While Not rsKOT.EOF
+            If Not i = ProdGrid.Rows - ProdGrid.FixedRows Then ProdGrid.AddItem (i)
+            ProdGrid.TextMatrix(i, 0) = i
+            ProdGrid.TextMatrix(i, 1) = !Code
+            ProdGrid.TextMatrix(i, 2) = !Description
+            ProdGrid.TextMatrix(i, 3) = !Qty
+            ProdGrid.TextMatrix(i, 4) = FormatNumber(!Rate, 2, , , vbFalse)
+            ProdGrid.TextMatrix(i, 5) = FormatNumber(!Disc, 2, , , vbFalse)
+            ProdGrid.TextMatrix(i, 6) = !TaxCode
+            ProdGrid.TextMatrix(i, 7) = FormatNumber(!Amt, 2, , , vbFalse)
+            ProdGrid.TextMatrix(i, 8) = !Remark
+            '
+            i = i + 1
+            .MoveNext
+        Wend
+        '
+    End With
+    CalcTotal
+mError:
+    If Err.Number <> 0 Then nMsgBox "Error : " & vbCrLf & Err.Description
+    Set rsKOT = Nothing
+End Sub
+
+Public Sub SummarizeProdDetails()
+    Call ClearProdDetails
+    Dim rsKOT As New ADODB.Recordset, i As Integer
+    On Error GoTo mError
+    With rsKOT
+        .CursorLocation = adUseClient
+''        .Open " SELECT  K.TableCode, K.Srl, K.Code, I.Name AS Description, Case When K.PaxNo=0 Then 1 Else K.PaxNo End AS PaxNo, " & _
+''              "         SUM(K.Qty) AS Qty, K.Rate AS Rate, K.Disc, K.TaxCode, SUM(K.Amt) AS Amt, CAST(K.Remark AS varchar(3000)) AS Remark " & _
+''              " FROM    KOT K INNER JOIN ItemMaster I ON K.Code = I.Code " & _
+''              " WHERE   K.TableCode = '" & cmbTableNo.Text & "' AND K.Branch='" & gsBranch & "' " & _
+''              " GROUP BY  K.TableCode, K.Srl, K.Code, I.Name, K.PaxNo, K.Rate, K.Disc, K.TaxCode, CAST(K.Remark AS VarChar(3000)), K.Branch " & _
+''              " HAVING  SUM(K.Qty) <> 0 ", xStd.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+        .Open " SELECT  K.TableCode, (K.Type+K.Srl) AS Srl, K.Code, I.Name AS Description, Case When K.PaxNo=0 Then 1 Else K.PaxNo End AS PaxNo, " & _
+              "         K.Qty AS Qty, K.Rate AS Rate, K.Disc, K.TaxCode, K.Amt AS Amt, CAST(K.Remark AS varchar(3000)) AS Remark, K.RecordKey " & _
+              " FROM    (KOT K INNER JOIN ItemMaster I ON K.Code = I.Code) INNER JOIN OpenTables O ON K.Srl = O.Srl AND O.Type = K.Type AND O.TableCode=K.TableCode And O.Branch=K.Branch AND O.DocDate=K.DocDate " & _
+              " WHERE   K.TableCode = '" & cmbTableNo.Text & "' AND K.Branch='" & gsBranch & "' AND O.DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " ", xSTD.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+        If .EOF Then GoTo mError
+        '
+        With ProdGrid
+            .Rows = .FixedRows + 1
+            If .Rows < 2 Then .Rows = 2
+            .FixedRows = 1
+            .GridEdit = True
+            '
+            .ColProperty(8, AllowEdit) = True
+            .ColProperty(8, ColType) = "N"
+            .ColProperty(8, EditType) = 1
+        End With
+        '
+        i = ProdGrid.Rows - ProdGrid.FixedRows
+        While Not rsKOT.EOF
+            If Not i = ProdGrid.Rows - ProdGrid.FixedRows Then ProdGrid.AddItem (i)
+            ProdGrid.TextMatrix(i, 0) = i
+            ProdGrid.TextMatrix(i, 1) = !Code
+            ProdGrid.TextMatrix(i, 2) = !Description
+            ProdGrid.TextMatrix(i, 3) = !Qty
+            ProdGrid.TextMatrix(i, 4) = FormatNumber(!Rate, 2, , , vbFalse)
+            ProdGrid.TextMatrix(i, 5) = FormatNumber(!Disc, 2, , , vbFalse)
+            ProdGrid.TextMatrix(i, 6) = !TaxCode
+            ProdGrid.TextMatrix(i, 7) = FormatNumber(!Amt, 2, , , vbFalse)
+            ProdGrid.TextMatrix(i, 8) = !PaxNo
+            ProdGrid.TextMatrix(i, 9) = !Srl
+            ProdGrid.TextMatrix(i, 10) = !Remark
+            ProdGrid.TextMatrix(i, 11) = !Recordkey
+            i = i + 1
+            .MoveNext
+        Wend
+        '
+    End With
+    CalcTotal
+mError:
+    If Err.Number <> 0 Then nMsgBox "Error : " & vbCrLf & Err.Description
+    Set rsKOT = Nothing
+End Sub
+
+Private Sub CalcTotal()
+    Dim i As Integer, NetAmt As Double, DiscAmt As Double, BillAmt As Double
+    Dim mTaxPerc As Double, mTax As Double, TaxAmt As Double, AddTaxAmt As Double, mAddTaxPerc As Currency
+    With ProdGrid
+        For i = .FixedRows To .Rows - 1
+            Dim ProdAmt As Double, ProdRate As Double, ProdDisc As Double
+            ProdRate = Val(.TextMatrix(i, 3)) * Val(.TextMatrix(i, 4))
+            NetAmt = NetAmt + ProdRate
+            ProdDisc = ProdRate * Val(.TextMatrix(i, 5)) / 100
+            DiscAmt = DiscAmt + ProdDisc
+            ProdAmt = ProdRate - ProdDisc
+            mTaxPerc = IIf(Trim(.TextMatrix(i, 6)) = "", 0, TaxPerc(.TextMatrix(i, 6)))
+            mAddTaxPerc = IIf(Trim(.TextMatrix(i, 6)) = "", 0, AddTaxPerc(.TextMatrix(i, 6)))
+            mTax = ProdAmt * mTaxPerc / 100
+            TaxAmt = TaxAmt + mTax
+            mTax = ProdAmt * mAddTaxPerc / 100
+            AddTaxAmt = AddTaxAmt + mTax
+            BillAmt = BillAmt + FormatNumber(ProdAmt + (ProdAmt * mTaxPerc / 100) + (ProdAmt * mAddTaxPerc / 100), 0)
+        Next
+    End With
+    txtNetAmt.Text = FormatNumber(NetAmt, 2, , , vbFalse)
+    txtDiscAmt.Text = FormatNumber(DiscAmt, 2, , , vbFalse)
+    txtTaxAmt.Text = FormatNumber(TaxAmt, 2, , , vbFalse)
+    txtAddTaxAmt.Text = FormatNumber(AddTaxAmt, 2, , , vbFalse)
+    Call CalcBillAmt
+End Sub
+
+'Private Sub ExpandBOM(mBillNo As String)
+'    Dim mRs As New ADODB.Recordset, mSql As String
+'    Dim mRate As Double, mTaxCode As String
+'    With mRs
+'        ' new field - itemmaster - Stocking
+'        '             Kot        - NotInStock
+'        .CursorLocation = adUseClient
+'        ' billno condition is removed by SDS
+''              " WHERE  M.code=K.Code AND M.Stocking=4 AND M.Flag='L' AND K.BillNo='" & mBillNo & "' " & _
+''
+'        .Open " SELECT K.* FROM KOT K, ItemMaster M " & _
+'              " WHERE  M.code=K.Code AND M.Stocking=4 AND M.Flag='L' " & _
+'              " AND    K.TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' " & _
+'              " ORDER BY K.Code ", xStd.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+'        ''
+'        If .RecordCount > 0 Then
+'            mSql = " INSERT INTO rStock (Amt, Code, Disc, Qty, Rate, Srl, Type, SubType, DocDate, DocTime, TaxCode, TableCode, Store, PaxNo, BillNo, Remark, BomItem, TouchValue, Authorise, AuthIDs, HWSerial, HWSerial2, Branch, YearCode) " & _
+'                   " SELECT K.Amt, K.Code, K.Disc, K.Qty, K.Rate, K.Srl, K.Type, K.SubType, K.DocDate, K.DocTime, K.TaxCode, K.TableCode, K.Store, K.PaxNo, '" & mBillNo & "' AS BillNo, K.Remark, -1 AS BomItem, K.TouchValue, K.Authorise, K.AuthIDs, K.HWSerial, K.HWSerial2, K.Branch, K.YearCode " & _
+'                   " From   KOT K, ItemMaster M " & _
+'                   " WHERE  M.code=K.Code AND M.Stocking=4 AND M.Flag='L' " & _
+'                   " AND    K.TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' "
+'            xStd.gsDbDbf.Execute mSql   ''  AND K.BillNo='" & mBillNo & "'
+'        End If
+'        Do While .EOF = False
+'            mRate = ProdRate(!Code)
+'            mTaxCode = ProdTaxCode(!Code, !Store)
+'            ' update all items to notinstock for kit parent item
+'            mSql = " INSERT INTO rStock( SubType, Type, Srl, Code, Qty, Rate, TaxCode, " & _
+'                                       " BillNo, TableCode, PaxNo, Remark, Store, DocDate, DocTime, BomItem, " & _
+'                                       " YearCode, Branch, TouchValue, Authorise, AuthIDs, HWSerial, HWSerial2 ) " & _
+'                   " SELECT  K.SubType, K.Type, K.Srl, B.BomCode, K.Qty * B.Qty*-1, " & mRate & " AS SalesRate, '" & mTaxCode & "' AS TaxCode, " & _
+'                   "         '" & mBillNo & "' AS BillNo, K.TableCode, K.PaxNo, K.Remark, K.Store, K.DocDate, K.DocTime, -1 AS BomItem, " & _
+'                   "         K.YearCode , K.Branch, K.TouchValue, K.Authorise, K.AuthIDs, K.HWSerial, K.HWSerial2 " & _
+'                   " FROM    ItemBom B INNER JOIN KOT K ON B.Code=K.Code " & _
+'                   " WHERE   B.BomType<>0 AND K.RecordKey=" & !RecordKey & " AND K.Code='" & !Code & "' " & _
+'                   " AND     B.EffectiveDate=(SELECT Max(EffectiveDate) FROM ItemBOM WHERE Code='" & !Code & "' AND EffectiveDate<=" & xLib.dtMmDdYy(gsLoginDate) & " AND BomType<>0 ) "
+'            ''     No need because of using RecordKey
+'            ''     " AND     K.Type='" & !Type & "' AND K.Srl='" & !Srl & "' AND K.Code='" & !Code & "' " & _
+'            ''     " AND     K.Qty=" & !Qty & " AND K.Rate=" & !Rate & " AND K.BillNo='" & mBillNo & "' " & _
+'            ''     " AND     K.TableCode='" & cmbTableNo.Text & "' AND K.DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And K.Branch='" & gsBranch & "' "
+'            xStd.gsDbDbf.Execute mSql
+'            ''
+'            .MoveNext
+'        Loop
+'        .Close
+'    End With
+'    Set mRs = Nothing
+'End Sub
+
+Private Sub ExpandBOM(mBillNo As String)
+    Dim mRs As New ADODB.Recordset, mSQL As String
+    Dim mRate As Double, mTaxCode As String
+    With mRs
+        .CursorLocation = adUseClient
+        ' billno condition is removed by SDS
+'              " WHERE  M.code=K.Code AND M.Stocking=4 AND M.Flag='L' AND K.BillNo='" & mBillNo & "' " & _
+'
+        .Open " SELECT K.* FROM KOT K, ItemMaster M " & _
+              " WHERE  M.code=K.Code AND M.Stocking=4 AND M.Flag='L' " & _
+              " AND    K.TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' " & _
+              " ORDER BY K.Code ", xSTD.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+        '
+        If .RecordCount > 0 Then
+            mSQL = " INSERT INTO rStock (CancelBill,MainType,Amt, Code, Disc, Qty, Rate, Srl, Type, SubType, DocDate, DocTime, TaxCode, TableCode, Store, PaxNo, BillNo, Remark, BomItem, TouchValue, Authorise, AuthIDs, HWSerial, HWSerial2, Branch, YearCode) " & _
+                   " SELECT CancelBill,'SL',K.Amt, K.Code, K.Disc, K.Qty, K.Rate, K.Srl, K.Type, K.SubType, K.DocDate, K.DocTime, K.TaxCode, K.TableCode, K.Store, K.PaxNo, '" & mBillNo & "' AS BillNo, K.Remark, -1 AS BomItem, K.TouchValue, K.Authorise, K.AuthIDs, K.HWSerial, K.HWSerial2, K.Branch, K.YearCode " & _
+                   " From   KOT K, ItemMaster M " & _
+                   " WHERE  M.code=K.Code AND M.Stocking=4 AND M.Flag='L' " & _
+                   " AND    K.TableCode='" & cmbTableNo.Text & "' AND DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And Branch='" & gsBranch & "' "
+            xSTD.gsDbDbf.Execute mSQL   ''  AND K.BillNo='" & mBillNo & "'
+        End If
+        Do While .EOF = False
+        ''    mRate = ProdRate(!Code)
+            mTaxCode = ProdTaxCode(!Code, !Store)
+            ' update all items to notinstock for kit parent item
+            mSQL = " INSERT INTO rStock(CancelBill,MainType,Amt, SubType, Type, Srl, Code, Qty, Rate, TaxCode, " & _
+                                       " BillNo, TableCode, PaxNo, Remark, Store, DocDate, DocTime, BomItem, " & _
+                                       " YearCode, Branch, TouchValue, Authorise, AuthIDs, HWSerial, HWSerial2,Captain ) " & _
+                   " SELECT  CancelBill,'SL',K.Qty*B.Qty*-1*B.Rate,K.SubType, K.Type, K.Srl, B.BomCode, K.Qty * B.Qty*-1, B.Rate AS SalesRate, '" & mTaxCode & "' AS TaxCode, " & _
+                   "         '" & mBillNo & "' AS BillNo, K.TableCode, K.PaxNo, K.Remark, K.Store, K.DocDate, K.DocTime, -1 AS BomItem, " & _
+                   "         K.YearCode , K.Branch, K.TouchValue, K.Authorise, K.AuthIDs, K.HWSerial, K.HWSerial2,K.Captain " & _
+                   " FROM    ItemBom B INNER JOIN KOT K ON B.Code=K.Code " & _
+                   " WHERE   B.BomType<>0 AND K.RecordKey=" & !Recordkey & " AND K.Code='" & !Code & "' " & _
+                   " AND     B.EffectiveDate=(SELECT Max(EffectiveDate) FROM ItemBOM WHERE Code='" & !Code & "' AND EffectiveDate<=" & xLib.dtMmDdYy(gsLoginDate) & " AND BomType<>0 ) "
+            ''     No need because of using RecordKey
+            ''     " AND     K.Type='" & !Type & "' AND K.Srl='" & !Srl & "' AND K.Code='" & !Code & "' " & _
+            ''     " AND     K.Qty=" & !Qty & " AND K.Rate=" & !Rate & " AND K.BillNo='" & mBillNo & "' " & _
+            ''     " AND     K.TableCode='" & cmbTableNo.Text & "' AND K.DocDate=" & xLib.dtMmDdYy(gsLoginDate) & " And K.Branch='" & gsBranch & "' "
+            xSTD.gsDbDbf.Execute mSQL
+            '
+            .MoveNext
+        Loop
+        .Close
+    End With
+    Set mRs = Nothing
+End Sub
+
+
+
+

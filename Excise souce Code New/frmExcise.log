@@ -1,0 +1,409 @@
+Line 92: Class MSComCtl2.DTPicker of control DTPSDate was not a loaded control class.
+Line 113: Class MSComCtl2.DTPicker of control DTPEDate was not a loaded control class.
+Line 134: Class MSForms.Label of control lblwait was not a loaded control class.
+Line 151: Class MSForms.OptionButton of control obrg23c2 was not a loaded control class.
+Line 169: Class MSForms.OptionButton of control OBPLA was not a loaded control class.
+Line 188: Class MSForms.OptionButton of control obrt12er1 was not a loaded control class.
+Line 207: Class MSForms.OptionButton of control OBRG23A2 was not a loaded control class.
+Line 225: Class MSForms.OptionButton of control OBRG23A1 was not a loaded control class.
+Line 243: Class MSForms.OptionButton of control OBRT12SUP was not a loaded control class.
+Line 262: Class MSForms.Label of control lblheading1 was not a loaded control class.
+Line 284: Class MSForms.CheckBox of control ChkBlank was not a loaded control class.
+Line 303: Class MSForms.CheckBox of control ChkAllocation was not a loaded control class.
+Line 322: Class MSForms.Label of control lblStore was not a loaded control class.
+Line 337: Class MSForms.Label of control lblBranch was not a loaded control class.
+Line 351: Class MSForms.Label of control lblComp was not a loaded control class.
+Line 365: Class MSForms.ComboBox of control CmbComp was not a loaded control class.
+Line 383: Class MSForms.ComboBox of control CmbBranch was not a loaded control class.
+Line 401: Class MSForms.ComboBox of control CmbStore was not a loaded control class.
+Line 420: Class MSForms.Label of control lblFrom was not a loaded control class.
+Line 434: Class MSForms.Label of control lblTo was not a loaded control class.
+Line 448: Class MSForms.Label of control lblCode was not a loaded control class.
+Line 463: Class MSForms.Label of control lblname was not a loaded control class.
+Line 478: Class MSForms.Label of control lblTariff was not a loaded control class.
+Line 493: Class MSForms.Label of control lblGroup was not a loaded control class.
+Line 508: Class MSForms.Label of control LblRG1 was not a loaded control class.
+Line 523: Class MSForms.Label of control LblRT12SUP was not a loaded control class.
+Line 538: Class MSForms.Label of control Lblpla was not a loaded control class.
+Line 553: Class MSForms.Label of control lblRG23AI was not a loaded control class.
+Line 568: Class MSForms.Label of control lblRG23AII was not a loaded control class.
+Line 583: Class MSForms.Label of control LblRG23CI was not a loaded control class.
+Line 598: Class MSForms.Label of control LBLRT12ER1 was not a loaded control class.
+Line 613: Class MSForms.Label of control LblRG23CII was not a loaded control class.
+Line 628: Class MSForms.OptionButton of control OBRG1 was not a loaded control class.
+Line 652: Class MSForms.OptionButton of control OBRG23C1 was not a loaded control class.
+Line 670: Class MSForms.CheckBox of control OBCode was not a loaded control class.
+Line 689: Class MSForms.CheckBox of control OBTariff was not a loaded control class.
+Line 708: Class MSForms.CheckBox of control OBName was not a loaded control class.
+Line 727: Class MSForms.CheckBox of control OBGroup was not a loaded control class.
+Line 764: Class MSForms.Label of control lblexciseP was not a loaded control class.
+Line 780: Class MSForms.TextBox of control TxtExcise was not a loaded control class.
+Line 805: Class MSForms.TextBox of control TxtCess was not a loaded control class.
+Line 830: Class MSForms.TextBox of control TxtSheCess was not a loaded control class.
+Line 855: Class MSForms.Label of control LblExcise was not a loaded control class.
+Line 871: Class MSForms.Label of control lblcess was not a loaded control class.
+Line 887: Class MSForms.Label of control Lblshecess was not a loaded control class.
+Line 903: Class MSForms.OptionButton of control OBGFormIV was not a loaded control class.
+Line 922: Class MSForms.CheckBox of control ChkTfat was not a loaded control class.
+Line 943: Class MSForms.Label of control LblSubPGroup was not a loaded control class.
+Line 979: Class MSForms.OptionButton of control OBAnnexureIV was not a loaded control class.
+Line 997: Class MSForms.OptionButton of control OBAnnexureV was not a loaded control class.
+Line 1016: Class MSForms.OptionButton of control OBAnnexureVIII was not a loaded control class.
+Line 98: The property name _ExtentX in DTPSDate is invalid.
+Line 99: The property name _ExtentY in DTPSDate is invalid.
+Line 100: The property name _Version in DTPSDate is invalid.
+Line 110: The property name Format in DTPSDate is invalid.
+Line 111: The property name CurrentDate in DTPSDate is invalid.
+Line 119: The property name _ExtentX in DTPEDate is invalid.
+Line 120: The property name _ExtentY in DTPEDate is invalid.
+Line 121: The property name _Version in DTPEDate is invalid.
+Line 131: The property name Format in DTPEDate is invalid.
+Line 132: The property name CurrentDate in DTPEDate is invalid.
+Line 142: The property name VariousPropertyBits in lblwait is invalid.
+Line 143: The property name Caption in lblwait is invalid.
+Line 144: The property name Size in lblwait is invalid.
+Line 146: The property name FontEffects in lblwait is invalid.
+Line 147: The property name FontHeight in lblwait is invalid.
+Line 148: The property name FontCharSet in lblwait is invalid.
+Line 149: The property name FontPitchAndFamily in lblwait is invalid.
+Line 157: The property name VariousPropertyBits in obrg23c2 is invalid.
+Line 160: The property name DisplayStyle in obrg23c2 is invalid.
+Line 161: The property name Size in obrg23c2 is invalid.
+Line 162: The property name Value in obrg23c2 is invalid.
+Line 163: The property name Caption in obrg23c2 is invalid.
+Line 165: The property name FontHeight in obrg23c2 is invalid.
+Line 166: The property name FontCharSet in obrg23c2 is invalid.
+Line 167: The property name FontPitchAndFamily in obrg23c2 is invalid.
+Line 176: The property name VariousPropertyBits in OBPLA is invalid.
+Line 179: The property name DisplayStyle in OBPLA is invalid.
+Line 180: The property name Size in OBPLA is invalid.
+Line 181: The property name Value in OBPLA is invalid.
+Line 182: The property name Caption in OBPLA is invalid.
+Line 184: The property name FontHeight in OBPLA is invalid.
+Line 185: The property name FontCharSet in OBPLA is invalid.
+Line 186: The property name FontPitchAndFamily in OBPLA is invalid.
+Line 195: The property name VariousPropertyBits in obrt12er1 is invalid.
+Line 198: The property name DisplayStyle in obrt12er1 is invalid.
+Line 199: The property name Size in obrt12er1 is invalid.
+Line 200: The property name Value in obrt12er1 is invalid.
+Line 201: The property name Caption in obrt12er1 is invalid.
+Line 203: The property name FontHeight in obrt12er1 is invalid.
+Line 204: The property name FontCharSet in obrt12er1 is invalid.
+Line 205: The property name FontPitchAndFamily in obrt12er1 is invalid.
+Line 213: The property name VariousPropertyBits in OBRG23A2 is invalid.
+Line 216: The property name DisplayStyle in OBRG23A2 is invalid.
+Line 217: The property name Size in OBRG23A2 is invalid.
+Line 218: The property name Value in OBRG23A2 is invalid.
+Line 219: The property name Caption in OBRG23A2 is invalid.
+Line 221: The property name FontHeight in OBRG23A2 is invalid.
+Line 222: The property name FontCharSet in OBRG23A2 is invalid.
+Line 223: The property name FontPitchAndFamily in OBRG23A2 is invalid.
+Line 231: The property name VariousPropertyBits in OBRG23A1 is invalid.
+Line 234: The property name DisplayStyle in OBRG23A1 is invalid.
+Line 235: The property name Size in OBRG23A1 is invalid.
+Line 236: The property name Value in OBRG23A1 is invalid.
+Line 237: The property name Caption in OBRG23A1 is invalid.
+Line 239: The property name FontHeight in OBRG23A1 is invalid.
+Line 240: The property name FontCharSet in OBRG23A1 is invalid.
+Line 241: The property name FontPitchAndFamily in OBRG23A1 is invalid.
+Line 250: The property name VariousPropertyBits in OBRT12SUP is invalid.
+Line 253: The property name DisplayStyle in OBRT12SUP is invalid.
+Line 254: The property name Size in OBRT12SUP is invalid.
+Line 255: The property name Value in OBRT12SUP is invalid.
+Line 256: The property name Caption in OBRT12SUP is invalid.
+Line 258: The property name FontHeight in OBRT12SUP is invalid.
+Line 259: The property name FontCharSet in OBRT12SUP is invalid.
+Line 260: The property name FontPitchAndFamily in OBRT12SUP is invalid.
+Line 268: The property name VariousPropertyBits in lblheading1 is invalid.
+Line 269: The property name Caption in lblheading1 is invalid.
+Line 270: The property name Size in lblheading1 is invalid.
+Line 272: The property name FontEffects in lblheading1 is invalid.
+Line 273: The property name FontHeight in lblheading1 is invalid.
+Line 274: The property name FontCharSet in lblheading1 is invalid.
+Line 275: The property name FontPitchAndFamily in lblheading1 is invalid.
+Line 276: The property name FontWeight in lblheading1 is invalid.
+Line 291: The property name VariousPropertyBits in ChkBlank is invalid.
+Line 294: The property name DisplayStyle in ChkBlank is invalid.
+Line 295: The property name Size in ChkBlank is invalid.
+Line 296: The property name Value in ChkBlank is invalid.
+Line 297: The property name Caption in ChkBlank is invalid.
+Line 299: The property name FontHeight in ChkBlank is invalid.
+Line 300: The property name FontCharSet in ChkBlank is invalid.
+Line 301: The property name FontPitchAndFamily in ChkBlank is invalid.
+Line 310: The property name VariousPropertyBits in ChkAllocation is invalid.
+Line 313: The property name DisplayStyle in ChkAllocation is invalid.
+Line 314: The property name Size in ChkAllocation is invalid.
+Line 315: The property name Value in ChkAllocation is invalid.
+Line 316: The property name Caption in ChkAllocation is invalid.
+Line 318: The property name FontHeight in ChkAllocation is invalid.
+Line 319: The property name FontCharSet in ChkAllocation is invalid.
+Line 320: The property name FontPitchAndFamily in ChkAllocation is invalid.
+Line 328: The property name VariousPropertyBits in lblStore is invalid.
+Line 329: The property name Caption in lblStore is invalid.
+Line 330: The property name Size in lblStore is invalid.
+Line 332: The property name FontEffects in lblStore is invalid.
+Line 333: The property name FontHeight in lblStore is invalid.
+Line 334: The property name FontCharSet in lblStore is invalid.
+Line 335: The property name FontPitchAndFamily in lblStore is invalid.
+Line 343: The property name VariousPropertyBits in lblBranch is invalid.
+Line 344: The property name Caption in lblBranch is invalid.
+Line 345: The property name Size in lblBranch is invalid.
+Line 347: The property name FontHeight in lblBranch is invalid.
+Line 348: The property name FontCharSet in lblBranch is invalid.
+Line 349: The property name FontPitchAndFamily in lblBranch is invalid.
+Line 357: The property name VariousPropertyBits in lblComp is invalid.
+Line 358: The property name Caption in lblComp is invalid.
+Line 359: The property name Size in lblComp is invalid.
+Line 361: The property name FontHeight in lblComp is invalid.
+Line 362: The property name FontCharSet in lblComp is invalid.
+Line 363: The property name FontPitchAndFamily in lblComp is invalid.
+Line 371: The property name VariousPropertyBits in CmbComp is invalid.
+Line 373: The property name DisplayStyle in CmbComp is invalid.
+Line 374: The property name Size in CmbComp is invalid.
+Line 375: The property name MatchEntry in CmbComp is invalid.
+Line 376: The property name ShowDropButtonWhen in CmbComp is invalid.
+Line 377: The property name SpecialEffect in CmbComp is invalid.
+Line 379: The property name FontHeight in CmbComp is invalid.
+Line 380: The property name FontCharSet in CmbComp is invalid.
+Line 381: The property name FontPitchAndFamily in CmbComp is invalid.
+Line 389: The property name VariousPropertyBits in CmbBranch is invalid.
+Line 391: The property name DisplayStyle in CmbBranch is invalid.
+Line 392: The property name Size in CmbBranch is invalid.
+Line 393: The property name MatchEntry in CmbBranch is invalid.
+Line 394: The property name ShowDropButtonWhen in CmbBranch is invalid.
+Line 395: The property name SpecialEffect in CmbBranch is invalid.
+Line 397: The property name FontHeight in CmbBranch is invalid.
+Line 398: The property name FontCharSet in CmbBranch is invalid.
+Line 399: The property name FontPitchAndFamily in CmbBranch is invalid.
+Line 407: The property name VariousPropertyBits in CmbStore is invalid.
+Line 409: The property name DisplayStyle in CmbStore is invalid.
+Line 410: The property name Size in CmbStore is invalid.
+Line 411: The property name MatchEntry in CmbStore is invalid.
+Line 412: The property name ShowDropButtonWhen in CmbStore is invalid.
+Line 413: The property name SpecialEffect in CmbStore is invalid.
+Line 415: The property name FontEffects in CmbStore is invalid.
+Line 416: The property name FontHeight in CmbStore is invalid.
+Line 417: The property name FontCharSet in CmbStore is invalid.
+Line 418: The property name FontPitchAndFamily in CmbStore is invalid.
+Line 426: The property name VariousPropertyBits in lblFrom is invalid.
+Line 427: The property name Caption in lblFrom is invalid.
+Line 428: The property name Size in lblFrom is invalid.
+Line 430: The property name FontHeight in lblFrom is invalid.
+Line 431: The property name FontCharSet in lblFrom is invalid.
+Line 432: The property name FontPitchAndFamily in lblFrom is invalid.
+Line 440: The property name VariousPropertyBits in lblTo is invalid.
+Line 441: The property name Caption in lblTo is invalid.
+Line 442: The property name Size in lblTo is invalid.
+Line 444: The property name FontHeight in lblTo is invalid.
+Line 445: The property name FontCharSet in lblTo is invalid.
+Line 446: The property name FontPitchAndFamily in lblTo is invalid.
+Line 455: The property name VariousPropertyBits in lblCode is invalid.
+Line 456: The property name Caption in lblCode is invalid.
+Line 457: The property name Size in lblCode is invalid.
+Line 459: The property name FontHeight in lblCode is invalid.
+Line 460: The property name FontCharSet in lblCode is invalid.
+Line 461: The property name FontPitchAndFamily in lblCode is invalid.
+Line 470: The property name VariousPropertyBits in lblname is invalid.
+Line 471: The property name Caption in lblname is invalid.
+Line 472: The property name Size in lblname is invalid.
+Line 474: The property name FontHeight in lblname is invalid.
+Line 475: The property name FontCharSet in lblname is invalid.
+Line 476: The property name FontPitchAndFamily in lblname is invalid.
+Line 485: The property name VariousPropertyBits in lblTariff is invalid.
+Line 486: The property name Caption in lblTariff is invalid.
+Line 487: The property name Size in lblTariff is invalid.
+Line 489: The property name FontHeight in lblTariff is invalid.
+Line 490: The property name FontCharSet in lblTariff is invalid.
+Line 491: The property name FontPitchAndFamily in lblTariff is invalid.
+Line 500: The property name VariousPropertyBits in lblGroup is invalid.
+Line 501: The property name Caption in lblGroup is invalid.
+Line 502: The property name Size in lblGroup is invalid.
+Line 504: The property name FontHeight in lblGroup is invalid.
+Line 505: The property name FontCharSet in lblGroup is invalid.
+Line 506: The property name FontPitchAndFamily in lblGroup is invalid.
+Line 515: The property name VariousPropertyBits in LblRG1 is invalid.
+Line 516: The property name Caption in LblRG1 is invalid.
+Line 517: The property name Size in LblRG1 is invalid.
+Line 519: The property name FontHeight in LblRG1 is invalid.
+Line 520: The property name FontCharSet in LblRG1 is invalid.
+Line 521: The property name FontPitchAndFamily in LblRG1 is invalid.
+Line 530: The property name VariousPropertyBits in LblRT12SUP is invalid.
+Line 531: The property name Caption in LblRT12SUP is invalid.
+Line 532: The property name Size in LblRT12SUP is invalid.
+Line 534: The property name FontHeight in LblRT12SUP is invalid.
+Line 535: The property name FontCharSet in LblRT12SUP is invalid.
+Line 536: The property name FontPitchAndFamily in LblRT12SUP is invalid.
+Line 545: The property name VariousPropertyBits in Lblpla is invalid.
+Line 546: The property name Caption in Lblpla is invalid.
+Line 547: The property name Size in Lblpla is invalid.
+Line 549: The property name FontHeight in Lblpla is invalid.
+Line 550: The property name FontCharSet in Lblpla is invalid.
+Line 551: The property name FontPitchAndFamily in Lblpla is invalid.
+Line 560: The property name VariousPropertyBits in lblRG23AI is invalid.
+Line 561: The property name Caption in lblRG23AI is invalid.
+Line 562: The property name Size in lblRG23AI is invalid.
+Line 564: The property name FontHeight in lblRG23AI is invalid.
+Line 565: The property name FontCharSet in lblRG23AI is invalid.
+Line 566: The property name FontPitchAndFamily in lblRG23AI is invalid.
+Line 575: The property name VariousPropertyBits in lblRG23AII is invalid.
+Line 576: The property name Caption in lblRG23AII is invalid.
+Line 577: The property name Size in lblRG23AII is invalid.
+Line 579: The property name FontHeight in lblRG23AII is invalid.
+Line 580: The property name FontCharSet in lblRG23AII is invalid.
+Line 581: The property name FontPitchAndFamily in lblRG23AII is invalid.
+Line 590: The property name VariousPropertyBits in LblRG23CI is invalid.
+Line 591: The property name Caption in LblRG23CI is invalid.
+Line 592: The property name Size in LblRG23CI is invalid.
+Line 594: The property name FontHeight in LblRG23CI is invalid.
+Line 595: The property name FontCharSet in LblRG23CI is invalid.
+Line 596: The property name FontPitchAndFamily in LblRG23CI is invalid.
+Line 605: The property name VariousPropertyBits in LBLRT12ER1 is invalid.
+Line 606: The property name Caption in LBLRT12ER1 is invalid.
+Line 607: The property name Size in LBLRT12ER1 is invalid.
+Line 609: The property name FontHeight in LBLRT12ER1 is invalid.
+Line 610: The property name FontCharSet in LBLRT12ER1 is invalid.
+Line 611: The property name FontPitchAndFamily in LBLRT12ER1 is invalid.
+Line 620: The property name VariousPropertyBits in LblRG23CII is invalid.
+Line 621: The property name Caption in LblRG23CII is invalid.
+Line 622: The property name Size in LblRG23CII is invalid.
+Line 624: The property name FontHeight in LblRG23CII is invalid.
+Line 625: The property name FontCharSet in LblRG23CII is invalid.
+Line 626: The property name FontPitchAndFamily in LblRG23CII is invalid.
+Line 634: The property name VariousPropertyBits in OBRG1 is invalid.
+Line 637: The property name DisplayStyle in OBRG1 is invalid.
+Line 638: The property name Size in OBRG1 is invalid.
+Line 639: The property name Value in OBRG1 is invalid.
+Line 640: The property name Caption in OBRG1 is invalid.
+Line 642: The property name FontHeight in OBRG1 is invalid.
+Line 643: The property name FontCharSet in OBRG1 is invalid.
+Line 644: The property name FontPitchAndFamily in OBRG1 is invalid.
+Line 658: The property name VariousPropertyBits in OBRG23C1 is invalid.
+Line 661: The property name DisplayStyle in OBRG23C1 is invalid.
+Line 662: The property name Size in OBRG23C1 is invalid.
+Line 663: The property name Value in OBRG23C1 is invalid.
+Line 664: The property name Caption in OBRG23C1 is invalid.
+Line 666: The property name FontHeight in OBRG23C1 is invalid.
+Line 667: The property name FontCharSet in OBRG23C1 is invalid.
+Line 668: The property name FontPitchAndFamily in OBRG23C1 is invalid.
+Line 677: The property name VariousPropertyBits in OBCode is invalid.
+Line 680: The property name DisplayStyle in OBCode is invalid.
+Line 681: The property name Size in OBCode is invalid.
+Line 682: The property name Value in OBCode is invalid.
+Line 683: The property name Caption in OBCode is invalid.
+Line 685: The property name FontHeight in OBCode is invalid.
+Line 686: The property name FontCharSet in OBCode is invalid.
+Line 687: The property name FontPitchAndFamily in OBCode is invalid.
+Line 696: The property name VariousPropertyBits in OBTariff is invalid.
+Line 699: The property name DisplayStyle in OBTariff is invalid.
+Line 700: The property name Size in OBTariff is invalid.
+Line 701: The property name Value in OBTariff is invalid.
+Line 702: The property name Caption in OBTariff is invalid.
+Line 704: The property name FontHeight in OBTariff is invalid.
+Line 705: The property name FontCharSet in OBTariff is invalid.
+Line 706: The property name FontPitchAndFamily in OBTariff is invalid.
+Line 715: The property name VariousPropertyBits in OBName is invalid.
+Line 718: The property name DisplayStyle in OBName is invalid.
+Line 719: The property name Size in OBName is invalid.
+Line 720: The property name Value in OBName is invalid.
+Line 721: The property name Caption in OBName is invalid.
+Line 723: The property name FontHeight in OBName is invalid.
+Line 724: The property name FontCharSet in OBName is invalid.
+Line 725: The property name FontPitchAndFamily in OBName is invalid.
+Line 734: The property name VariousPropertyBits in OBGroup is invalid.
+Line 737: The property name DisplayStyle in OBGroup is invalid.
+Line 738: The property name Size in OBGroup is invalid.
+Line 739: The property name Value in OBGroup is invalid.
+Line 740: The property name Caption in OBGroup is invalid.
+Line 742: The property name FontHeight in OBGroup is invalid.
+Line 743: The property name FontCharSet in OBGroup is invalid.
+Line 744: The property name FontPitchAndFamily in OBGroup is invalid.
+Line 772: The property name VariousPropertyBits in lblexciseP is invalid.
+Line 773: The property name Caption in lblexciseP is invalid.
+Line 774: The property name Size in lblexciseP is invalid.
+Line 776: The property name FontHeight in lblexciseP is invalid.
+Line 777: The property name FontCharSet in lblexciseP is invalid.
+Line 778: The property name FontPitchAndFamily in lblexciseP is invalid.
+Line 796: The property name VariousPropertyBits in TxtExcise is invalid.
+Line 798: The property name Size in TxtExcise is invalid.
+Line 799: The property name SpecialEffect in TxtExcise is invalid.
+Line 801: The property name FontHeight in TxtExcise is invalid.
+Line 802: The property name FontCharSet in TxtExcise is invalid.
+Line 803: The property name FontPitchAndFamily in TxtExcise is invalid.
+Line 821: The property name VariousPropertyBits in TxtCess is invalid.
+Line 823: The property name Size in TxtCess is invalid.
+Line 824: The property name SpecialEffect in TxtCess is invalid.
+Line 826: The property name FontHeight in TxtCess is invalid.
+Line 827: The property name FontCharSet in TxtCess is invalid.
+Line 828: The property name FontPitchAndFamily in TxtCess is invalid.
+Line 846: The property name VariousPropertyBits in TxtSheCess is invalid.
+Line 848: The property name Size in TxtSheCess is invalid.
+Line 849: The property name SpecialEffect in TxtSheCess is invalid.
+Line 851: The property name FontHeight in TxtSheCess is invalid.
+Line 852: The property name FontCharSet in TxtSheCess is invalid.
+Line 853: The property name FontPitchAndFamily in TxtSheCess is invalid.
+Line 863: The property name VariousPropertyBits in LblExcise is invalid.
+Line 864: The property name Caption in LblExcise is invalid.
+Line 865: The property name Size in LblExcise is invalid.
+Line 867: The property name FontHeight in LblExcise is invalid.
+Line 868: The property name FontCharSet in LblExcise is invalid.
+Line 869: The property name FontPitchAndFamily in LblExcise is invalid.
+Line 879: The property name VariousPropertyBits in lblcess is invalid.
+Line 880: The property name Caption in lblcess is invalid.
+Line 881: The property name Size in lblcess is invalid.
+Line 883: The property name FontHeight in lblcess is invalid.
+Line 884: The property name FontCharSet in lblcess is invalid.
+Line 885: The property name FontPitchAndFamily in lblcess is invalid.
+Line 895: The property name VariousPropertyBits in Lblshecess is invalid.
+Line 896: The property name Caption in Lblshecess is invalid.
+Line 897: The property name Size in Lblshecess is invalid.
+Line 899: The property name FontHeight in Lblshecess is invalid.
+Line 900: The property name FontCharSet in Lblshecess is invalid.
+Line 901: The property name FontPitchAndFamily in Lblshecess is invalid.
+Line 910: The property name VariousPropertyBits in OBGFormIV is invalid.
+Line 913: The property name DisplayStyle in OBGFormIV is invalid.
+Line 914: The property name Size in OBGFormIV is invalid.
+Line 915: The property name Value in OBGFormIV is invalid.
+Line 916: The property name Caption in OBGFormIV is invalid.
+Line 918: The property name FontHeight in OBGFormIV is invalid.
+Line 919: The property name FontCharSet in OBGFormIV is invalid.
+Line 920: The property name FontPitchAndFamily in OBGFormIV is invalid.
+Line 929: The property name VariousPropertyBits in ChkTfat is invalid.
+Line 932: The property name DisplayStyle in ChkTfat is invalid.
+Line 933: The property name Size in ChkTfat is invalid.
+Line 934: The property name Value in ChkTfat is invalid.
+Line 935: The property name Caption in ChkTfat is invalid.
+Line 937: The property name FontEffects in ChkTfat is invalid.
+Line 938: The property name FontHeight in ChkTfat is invalid.
+Line 939: The property name FontCharSet in ChkTfat is invalid.
+Line 940: The property name FontPitchAndFamily in ChkTfat is invalid.
+Line 941: The property name FontWeight in ChkTfat is invalid.
+Line 950: The property name VariousPropertyBits in LblSubPGroup is invalid.
+Line 951: The property name Caption in LblSubPGroup is invalid.
+Line 952: The property name Size in LblSubPGroup is invalid.
+Line 954: The property name FontHeight in LblSubPGroup is invalid.
+Line 955: The property name FontCharSet in LblSubPGroup is invalid.
+Line 956: The property name FontPitchAndFamily in LblSubPGroup is invalid.
+Line 985: The property name VariousPropertyBits in OBAnnexureIV is invalid.
+Line 988: The property name DisplayStyle in OBAnnexureIV is invalid.
+Line 989: The property name Size in OBAnnexureIV is invalid.
+Line 990: The property name Value in OBAnnexureIV is invalid.
+Line 991: The property name Caption in OBAnnexureIV is invalid.
+Line 993: The property name FontHeight in OBAnnexureIV is invalid.
+Line 994: The property name FontCharSet in OBAnnexureIV is invalid.
+Line 995: The property name FontPitchAndFamily in OBAnnexureIV is invalid.
+Line 1004: The property name VariousPropertyBits in OBAnnexureV is invalid.
+Line 1007: The property name DisplayStyle in OBAnnexureV is invalid.
+Line 1008: The property name Size in OBAnnexureV is invalid.
+Line 1009: The property name Value in OBAnnexureV is invalid.
+Line 1010: The property name Caption in OBAnnexureV is invalid.
+Line 1012: The property name FontHeight in OBAnnexureV is invalid.
+Line 1013: The property name FontCharSet in OBAnnexureV is invalid.
+Line 1014: The property name FontPitchAndFamily in OBAnnexureV is invalid.
+Line 1023: The property name VariousPropertyBits in OBAnnexureVIII is invalid.
+Line 1026: The property name DisplayStyle in OBAnnexureVIII is invalid.
+Line 1027: The property name Size in OBAnnexureVIII is invalid.
+Line 1028: The property name Value in OBAnnexureVIII is invalid.
+Line 1029: The property name Caption in OBAnnexureVIII is invalid.
+Line 1031: The property name FontHeight in OBAnnexureVIII is invalid.
+Line 1032: The property name FontCharSet in OBAnnexureVIII is invalid.
+Line 1033: The property name FontPitchAndFamily in OBAnnexureVIII is invalid.

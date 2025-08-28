@@ -1,0 +1,11 @@
+Line 543: Property Picture in cmdaccept had an invalid file reference.
+Line 565: Property Picture in cmddiscard had an invalid file reference.
+Line 1082: Property Picture in cmdPrint had an invalid file reference.
+Line 1104: Property Picture in cmdCancel had an invalid file reference.
+Line 1126: Property Picture in cmdSave had an invalid file reference.
+Line 1149: Property Picture in cmdDelete had an invalid file reference.
+Line 1171: Property Picture in cmdAddon had an invalid file reference.
+Line 1228: Property ItemData in cmbshift had an invalid file reference.
+Line 1230: Property List in cmbshift had an invalid file reference.
+Line 1418: Property Picture in CmdExit had an invalid file reference.
+Line 1441: Property Picture in cmdProductDetail had an invalid file reference.

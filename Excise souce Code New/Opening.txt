@@ -1,0 +1,2 @@
+isnull((SELECT SUM(Case When Unit ='Nos' Then Qty Else qty2 End) FROM stock AS a WHERE docdate < Stock.docdate and" _
+                                & " Code in (select code from itemmaster where tariff = '" + CmbCode.Text + "' ) ),0)

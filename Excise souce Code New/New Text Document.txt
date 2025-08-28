@@ -1,0 +1,29 @@
+		sqlstring = "SELECT Stock.DocDate," _ 
+                        		& " 0 as packedopening ," _ 
+                        		& " isnull((SELECT SUM(qty) FROM stock AS a WHERE docdate < Stock.docdate and"  _
+			& " Code in (select code from itemmaster where tariff = '"+ cmbCode.text +"' ) ),0) AS opening," _
+	                        	& " 0 as Packed," _
+                        		& " SUM(CASE WHEN Stock.subtype = 'MP' AND Stock.qty > 0 THEN Stock.qty ELSE 0 END) AS [Manufacturing Qty]," _ 
+                        		& " 0 as mpacked," _ 
+                        		& " (isnull((SELECT SUM(qty) FROM stock AS a  WHERE  docdate < Stock.docdate and code in (select code from itemmaster" _ 
+                        		& " where tariff='" & CmbCode.Text & "' )),0)+SUM(CASE WHEN Stock.subtype = 'MP' AND Stock.qty > 0 " _ 
+			& "  THEN Stock.qty ELSE 0 END)) as Total," _ 
+                        		& " SUM(CASE WHEN Stock.subtype in  ('RS') THEN Stock.qty * - 1 ELSE 0 END) AS [For Home Comsumption], " _ 
+			& " SUM(CASE WHEN Stock.subtype in ('RS')  THEN Stock.amt * - 1 ELSE 0 END) as TValue, " _ 
+			& " 0 as EUBTOTAL, " _ 
+			& " SUM(CASE WHEN Stock.subtype in ('XS') THEN Stock.qty * - 1 ELSE 0 END) AS [For Export Under Claim or Rebate], " _ 
+			& " SUM(CASE WHEN Stock.subtype = 'XS' THEN Stock.amt * - 1 ELSE 0 END) as evalue, " _
+			& "  0 as pTotal,0 as QTotal, " _ 
+                        		& " isnull( (select top 1 excrate from stockexcise where subtype in ('RS','XS') and docdate=Stock.docdate and code in" _ 
+                        		& " (select code from itemmaster where tariff='" & CmbCode.Text & "' )),0) as excrate," _ 
+                        		& " isnull((SUM(CASE WHEN Stock.subtype in ('RS','XS') THEN Stock.amt * - 1 ELSE 0 END) * (select top 1 excrate from stockexcise where subtype in ('RS','XS') and docdate=Stock.docdate and code in (select code from itemmaster where tariff='" & CmbCode.Text & "' ))/100),0) as excamt," _ 
+                        		& " isnull((SUM(CASE WHEN Stock.subtype in ('RS','XS') THEN Stock.amt * - 1 ELSE 0 END) * (select top 1 cess    from stockexcise where subtype in ('RS','XS') and docdate=Stock.docdate and code in (select code from itemmaster where tariff='" & CmbCode.Text & "' ))/100),0) as edcess," _ 
+                        		& " isnull((SUM(CASE WHEN Stock.subtype in ('RS','XS') THEN Stock.amt * - 1 ELSE 0 END) * (select top 1 shecess from stockexcise where subtype in ('RS','XS') and docdate=Stock.docdate and code in (select code from itemmaster where tariff='" & CmbCode.Text & "' ))/100),0) as shecess," _ 
+                        		& " (SELECT SUM(qty) FROM stock AS a WHERE  docdate <= Stock.docdate and code in " _ 
+                        		& " (select code from itemmaster where tariff='" & CmbCode.Text & "' )) AS [Closing Balance] , 0 as BPacked, " _
+			& " ' ' as invoiceno,' ' as remark,' ' as a  ,' ' as sign FROM Stock " _ 
+                        		& " WHERE (DocDate BETWEEN '" & Format(CDate(DTPSDate.Value), "dd-mmm-yyyy") & "'" _
+			& " AND '" & Format(CDate(DTPEDate.Value), "dd-mmm-yyyy") & "' ) " _    
+			& " and Stock.Code IN (Select code from itemmaster where tariff='" & CmbCode.Text & "') " _ 
+			& " GROUP BY DocDate ORDER BY DocDate " _
+        

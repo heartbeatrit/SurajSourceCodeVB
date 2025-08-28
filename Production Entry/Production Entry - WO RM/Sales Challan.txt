@@ -1,0 +1,5 @@
+SALES CHALLAN SETUP :- 
+
+RM ISSUE TYPE -> Challan's Associate Type
+Finish Store  -> Challan's Default Store 
+Finish Type   -> WorkOrder's Associate Type 

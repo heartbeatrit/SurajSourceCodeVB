@@ -1,0 +1,111 @@
+Line 377: Class SSLProd.datecontrol of control dateexpiry was not a loaded control class.
+Line 386: Class SSLProd.datecontrol of control datemfg was not a loaded control class.
+Line 545: Class SSLProd.allocation of control allocation was not a loaded control class.
+Line 554: Class SSLProd.numtxt of control txtamt was not a loaded control class.
+Line 564: Class SSLProd.numtxt of control txtper was not a loaded control class.
+Line 574: Class SSLProd.numtxt of control txtrate was not a loaded control class.
+Line 584: Class SSLProd.numtxt of control txtqty2 was not a loaded control class.
+Line 595: Class SSLProd.numtxt of control txtconverter was not a loaded control class.
+Line 606: Class SSLProd.numtxt of control txtqty was not a loaded control class.
+Line 616: Class XButtons.XButton of control cmdaccept was not a loaded control class.
+Line 638: Class XButtons.XButton of control cmddiscard was not a loaded control class.
+Line 1124: Class XButtons.XButton of control cmdPrint was not a loaded control class.
+Line 1146: Class XButtons.XButton of control cmdCancel was not a loaded control class.
+Line 1168: Class XButtons.XButton of control cmdSave was not a loaded control class.
+Line 1190: Class XButtons.XButton of control cmdDelete was not a loaded control class.
+Line 1213: Class XButtons.XButton of control cmdsurajdet was not a loaded control class.
+Line 1236: Class XButtons.XButton of control cmdTimeValidate was not a loaded control class.
+Line 1259: Class XButtons.XButton of control cmdAddon was not a loaded control class.
+Line 1306: Class SSLProd.printdoc of control printdoc was not a loaded control class.
+Line 1370: Class SSLProd.datecontrol of control DateDoc was not a loaded control class.
+Line 1436: Class MSHierarchicalFlexGridLib.MSHFlexGrid of control gridproduct was not a loaded control class.
+Line 1507: Class XButtons.XButton of control CmdExit was not a loaded control class.
+Line 1529: Class XButtons.XButton of control cmdProductDetail was not a loaded control class.
+Line 383: The property name _ExtentX in dateexpiry is invalid.
+Line 384: The property name _ExtentY in dateexpiry is invalid.
+Line 393: The property name _ExtentX in datemfg is invalid.
+Line 394: The property name _ExtentY in datemfg is invalid.
+Line 551: The property name _ExtentX in allocation is invalid.
+Line 552: The property name _ExtentY in allocation is invalid.
+Line 561: The property name _ExtentX in txtamt is invalid.
+Line 562: The property name _ExtentY in txtamt is invalid.
+Line 571: The property name _ExtentX in txtper is invalid.
+Line 572: The property name _ExtentY in txtper is invalid.
+Line 581: The property name _ExtentX in txtrate is invalid.
+Line 582: The property name _ExtentY in txtrate is invalid.
+Line 592: The property name _ExtentX in txtqty2 is invalid.
+Line 593: The property name _ExtentY in txtqty2 is invalid.
+Line 603: The property name _ExtentX in txtconverter is invalid.
+Line 604: The property name _ExtentY in txtconverter is invalid.
+Line 613: The property name _ExtentX in txtqty is invalid.
+Line 614: The property name _ExtentY in txtqty is invalid.
+Line 622: The property name _ExtentX in cmdaccept is invalid.
+Line 623: The property name _ExtentY in cmdaccept is invalid.
+Line 625: The property name Caption in cmdaccept is invalid.
+Line 636: The property name ContainerID in cmdaccept is invalid.
+Line 616: Property Picture in cmdaccept could not be set.
+Line 644: The property name _ExtentX in cmddiscard is invalid.
+Line 645: The property name _ExtentY in cmddiscard is invalid.
+Line 647: The property name Caption in cmddiscard is invalid.
+Line 658: The property name ContainerID in cmddiscard is invalid.
+Line 638: Property Picture in cmddiscard could not be set.
+Line 1130: The property name _ExtentX in cmdPrint is invalid.
+Line 1131: The property name _ExtentY in cmdPrint is invalid.
+Line 1133: The property name Caption in cmdPrint is invalid.
+Line 1144: The property name ContainerID in cmdPrint is invalid.
+Line 1124: Property Picture in cmdPrint could not be set.
+Line 1152: The property name _ExtentX in cmdCancel is invalid.
+Line 1153: The property name _ExtentY in cmdCancel is invalid.
+Line 1155: The property name Caption in cmdCancel is invalid.
+Line 1166: The property name ContainerID in cmdCancel is invalid.
+Line 1146: Property Picture in cmdCancel could not be set.
+Line 1174: The property name _ExtentX in cmdSave is invalid.
+Line 1175: The property name _ExtentY in cmdSave is invalid.
+Line 1177: The property name Caption in cmdSave is invalid.
+Line 1188: The property name ContainerID in cmdSave is invalid.
+Line 1168: Property Picture in cmdSave could not be set.
+Line 1197: The property name _ExtentX in cmdDelete is invalid.
+Line 1198: The property name _ExtentY in cmdDelete is invalid.
+Line 1200: The property name Caption in cmdDelete is invalid.
+Line 1211: The property name ContainerID in cmdDelete is invalid.
+Line 1190: Property Picture in cmdDelete could not be set.
+Line 1220: The property name _ExtentX in cmdsurajdet is invalid.
+Line 1221: The property name _ExtentY in cmdsurajdet is invalid.
+Line 1223: The property name Caption in cmdsurajdet is invalid.
+Line 1234: The property name ContainerID in cmdsurajdet is invalid.
+Line 1213: Property Picture in cmdsurajdet could not be set.
+Line 1243: The property name _ExtentX in cmdTimeValidate is invalid.
+Line 1244: The property name _ExtentY in cmdTimeValidate is invalid.
+Line 1246: The property name Caption in cmdTimeValidate is invalid.
+Line 1257: The property name ContainerID in cmdTimeValidate is invalid.
+Line 1236: Property Picture in cmdTimeValidate could not be set.
+Line 1265: The property name _ExtentX in cmdAddon is invalid.
+Line 1266: The property name _ExtentY in cmdAddon is invalid.
+Line 1268: The property name Caption in cmdAddon is invalid.
+Line 1279: The property name ContainerID in cmdAddon is invalid.
+Line 1259: Property Picture in cmdAddon could not be set.
+Line 1313: The property name _ExtentX in printdoc is invalid.
+Line 1314: The property name _ExtentY in printdoc is invalid.
+Line 1376: The property name _ExtentX in DateDoc is invalid.
+Line 1377: The property name _ExtentY in DateDoc is invalid.
+Line 1442: The property name _ExtentX in gridproduct is invalid.
+Line 1443: The property name _ExtentY in gridproduct is invalid.
+Line 1444: The property name _Version in gridproduct is invalid.
+Line 1445: The property name RowHeightMin in gridproduct is invalid.
+Line 1446: The property name BackColorFixed in gridproduct is invalid.
+Line 1447: The property name BackColorBkg in gridproduct is invalid.
+Line 1448: The property name WordWrap in gridproduct is invalid.
+Line 1449: The property name AllowUserResizing in gridproduct is invalid.
+Line 1468: The property name FontFixed in gridproduct is invalid.
+Line 1469: The property name _NumberOfBands in gridproduct is invalid.
+Line 1470: The property name _Band(0).Cols in gridproduct is invalid.
+Line 1513: The property name _ExtentX in CmdExit is invalid.
+Line 1514: The property name _ExtentY in CmdExit is invalid.
+Line 1516: The property name ImageLeft in CmdExit is invalid.
+Line 1527: The property name ContainerID in CmdExit is invalid.
+Line 1507: Property Picture in CmdExit could not be set.
+Line 1536: The property name _ExtentX in cmdProductDetail is invalid.
+Line 1537: The property name _ExtentY in cmdProductDetail is invalid.
+Line 1539: The property name ImageLeft in cmdProductDetail is invalid.
+Line 1550: The property name ContainerID in cmdProductDetail is invalid.
+Line 1529: Property Picture in cmdProductDetail could not be set.

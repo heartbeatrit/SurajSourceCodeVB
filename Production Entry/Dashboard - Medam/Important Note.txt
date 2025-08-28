@@ -1,0 +1,329 @@
+Option Explicit
+    Dim TotFlds As Integer, mArr() As Variant, mHeight As Integer
+    Public lCheck As Boolean, bDirectCheck As Boolean, mQty As Currency, mQty2 As Currency, mRate As Currency
+    Public mCode As String, mProduct As ProductGetPlus, mParentCode As String, mParentQty As Currency
+
+Private Sub cmd_Click(Index As Integer)
+    With frmAddonMatrix
+        .Tag = IIf(txtFldGet(Index).Text = "", "0303~", txtFldGet(Index).Text)
+        .Show vbModal
+        If .Tag <> "X" Then
+            txtFldGet(Index).Text = .Tag
+        End If
+    End With
+    Unload frmAddonMatrix
+    Set frmAddonMatrix = Nothing
+End Sub
+
+Private Sub cmdPick_Click()
+    XStd.AddOnFetch mCode, "", "@P", "", Me, "", "", False, True, True
+End Sub
+
+Private Sub Form_Load()
+    XStd.UpdateAuditTrail Me.lblCaption.Caption
+    XStd.SetColours Me
+    mHeight = 350
+    chkSelect(0).Visible = lCheck
+'    Me.Hide
+End Sub
+
+Private Sub Form_Activate()
+    Dim n As Integer
+'    bDirectCheck = False
+    ReDim Preserve mArr(txtFldGet.count - 1)
+'    VScroll.min = 0
+'    VScroll.Max = 3000
+'    VScroll.LargeChange = 3000
+'    VScroll.SmallChange = mHeight
+    For n = 0 To txtFldGet.count - 1
+        mArr(n) = txtFldGet(n).Text
+    Next
+    If txtFldGet(0).Enabled = True And txtFldGet(0).Visible Then txtFldGet(0).SetFocus
+End Sub
+
+Private Sub txtFldGet_GotFocus(Index As Integer)
+    'if hidden up
+    On Error Resume Next
+    If Index < Fix(Abs(PicFlds.Top) / 350) Then ' first visible charge is greater than the current index
+        VScroll.Value = Index
+    ElseIf Index - Fix(Abs(PicFlds.Top) / 350) + 1 > 8 Then ' current charges - first visible charge is greater than max display are
+    ' if hidden below
+        ' SDS 7-3-2003
+        ' SDS 29.07.2005 commented
+'''''        Picflds.Top = -txtFldGet(Index).Top
+        'vScroll.value = Index - 8 + 1
+    End If
+    If Left(txtFldGet(Index).Tag, 1) = "D" Then ' Date
+        If IsDate(txtFldGet(Index).Text) = False Then
+            txtFldGet(Index).Text = Format(xMain.gsLoginDate, "dd/MM/yyyy")
+        End If
+    End If
+'    txtFldGet(index).SelStart = 0
+'    txtFldGet(index).SelLength = Len(txtFldGet(index).Text)
+End Sub
+
+Private Sub txtFldGet_Validate(Index As Integer, Cancel As Boolean)
+    Dim sType As String, mEqsn As String, n As Integer, mEQ As String
+    ' 1st character in the tag is fldtype,2nd max length.
+    sType = Left(txtFldGet(Index).Tag, 1)
+    If sType = "S" Then ' Numeric
+        If IsNumeric(txtFldGet(Index).Text) = False Then
+            XStd.nMsgBox "Please enter Numeric data.."
+            Cancel = True
+            Exit Sub
+        End If
+    ElseIf sType = "D" Then ' Date
+        If IsDate(txtFldGet(Index).Text) = False Then
+            XStd.nMsgBox "Please enter a Date.."
+            txtFldGet(Index).Text = Format(xMain.gsLoginDate, "dd/MM/yyyy")
+            Cancel = True
+            Exit Sub
+        End If
+    End If
+    '
+    mEqsn = Trim(lblEqsn(Index).Caption)
+    If mEqsn <> "" Then ' if Eqsn
+        mEQ = ExecuteAddonEqsn(mEqsn, Index)
+        If mEQ <> "" Then txtFldGet(Index).Text = mEQ
+    End If
+    sType = lblFldSno(Index)
+    ' check for current fld available in other addons' equation
+    For n = 0 To txtFldGet.count - 1
+        mEQ = Trim(lblEqsn(n).Caption)
+        If mEQ <> "" Then
+            If InStr(mEQ, "%" & sType) Then
+                mEQ = ExecuteAddonEqsn(mEQ, n)
+                If mEQ <> "" Then txtFldGet(n).Text = mEQ
+            End If
+        End If
+    Next
+    '
+    ' update return variables
+    mEQ = XStd.EqsnExecuteCMD(Me, "~GetVar{0,|Qty|}")
+    If mEQ <> "" Then
+        If Val(mEQ) <> mQty Then mQty = mEQ
+    End If
+    mEQ = XStd.EqsnExecuteCMD(Me, "~GetVar{0,|Rate|}")
+    If mEQ <> "" Then
+        If Val(mEQ) <> mRate Then mRate = mEQ
+    End If
+    mEQ = XStd.EqsnExecuteCMD(Me, "~GetVar{0,|Qty2|}")
+    If mEQ <> "" Then
+        If Val(mEQ) <> mQty2 Then mQty2 = mEQ
+    End If
+    mEQ = XStd.EqsnExecuteCMD(Me, "~GetVar{0,|Code|}")
+    'Changed By Jignesh 16-05-2011 for Knack %Code not fetch product code
+    'If mEQ <> mCode Then mCode = mEQ
+    If mEQ <> "" Then mCode = mEQ
+    
+    ' update return product allocation variables
+    On Error Resume Next
+    For n = 1 To mProduct.GetAllocCount
+        mEQ = XStd.EqsnExecuteCMD(Me, "~GetVar{0,|" + mProduct.GetAllocValues(n, "D") + "|}")
+        If mEQ <> "" Then
+            If mEQ <> mProduct.GetAllocValues(n, "A") Then mProduct.SetAllocValues n, mEQ, "A"
+        End If
+    Next
+'    '~QueryToFill{|Select Code from Master Where Code='|%F001|'|}
+'    If InStr(UCase(mEqsn), "~QUERYTOFILL{") <> 0 Then
+'        mEqsn = Replace(mEqsn, "|", "")
+'        mEqsn = Mid(mEqsn, 14)
+'        mEqsn = xStd.CutRightString(mEqsn, 1)
+'        Dim mRs As New ADODB.Recordset
+'        With mRs
+'            .CursorLocation = adUseClient
+'            .Open mEqsn, xMain.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+'            txtFldGet(Index).Clear
+'            Do While .EOF = False
+'                txtFldGet(Index).AddItem .Fields(0).value
+'                .MoveNext
+'            Loop
+'            .Close
+'        End With
+'    End If
+    On Error GoTo 0
+End Sub
+
+Private Function ExecuteAddonEqsn(ByVal mEqsn As String, ByVal mIndex As Integer) As Variant
+    Dim n As Integer, m As Integer, mStr As String, X As Integer
+    If InStr(mEqsn, "%F") Then
+        For n = 0 To txtFldGet.count - 1
+            mEqsn = Replace(mEqsn, "%" & lblFldSno(n).Caption, txtFldGet(n).Text)
+        Next
+    End If
+    mEqsn = Replace(mEqsn, "%Code", mCode)
+    mEqsn = Replace(mEqsn, "%Qty", mQty)
+    mEqsn = Replace(mEqsn, "%Rate", mRate)
+    mEqsn = Replace(mEqsn, "%Qty2", mQty2)
+    mEqsn = Replace(mEqsn, "%ParentQty", mParentQty)
+    mEqsn = Replace(mEqsn, "%ParentCode", mParentCode)
+    ' Substitute values of product allocations
+    If InStr(mEqsn, "%") Then
+        For n = 1 To mProduct.GetAllocCount
+            mEqsn = Replace(mEqsn, "%" + mProduct.GetAllocValues(n, "D"), mProduct.GetAllocValues(n, "A"))
+        Next
+    End If
+    '
+    On Error GoTo mErr
+    '~QueryToFill{|Select Code from Master Where Code='|%F001|'|}
+    If InStr(UCase(mEqsn), "~QUERYTOFILL{") <> 0 Then
+        mEqsn = Mid(mEqsn, 14)
+        mStr = XStd.GetArguments(mEqsn, 1)
+        mEqsn = XStd.GetArguments(mEqsn, 2)
+        mEqsn = XStd.CutRightString(mEqsn, 1)
+        'm = InStrRev(mEqsn, "|")
+        'n = val(Mid(mEqsn, m + 2))
+        'mEqsn = Left(mEqsn, m - 1)
+        mStr = Replace(mStr, "|", "")
+        Dim mRs As New ADODB.Recordset
+        With mRs
+            .CursorLocation = adUseClient
+            .Open mStr, xMain.gsDbDbf, adOpenStatic, adLockReadOnly, adCmdText
+            m = -1
+            For n = 0 To txtFldGet.count - 1
+                If lblFldSno(n) = mEqsn Then
+                    m = n
+                End If
+            Next
+            If m <> -1 Then
+                txtFldGet(m).Clear
+                Do While .EOF = False
+                    txtFldGet(m).AddItem .Fields(0).Value
+                    .MoveNext
+                Loop
+            End If
+            .Close
+        End With
+        ExecuteAddonEqsn = ""
+    Else
+        ExecuteAddonEqsn = XStd.EqsnExecuteCMD(Me, mEqsn)
+    End If
+    Exit Function
+mErr:
+    ExecuteAddonEqsn = ""
+End Function
+
+Private Sub VScroll_Change()
+'''    Picflds.Top = -(vScroll.Value * 350)
+'    On Error Resume Next
+    PicFlds.Top = -(CLng(VScroll.Value) * CLng(mHeight))
+'    Dim nTop As Long
+'    nTop = VScroll.Value
+'  ' mHeight is the distance between tops of 2 consecutive text boxes
+'  ' 0 is the top postition of the picture box
+'    If nTop < (txtFldGet.Count) * mHeight Then
+'        PicFlds.Top = 0 - ((nTop - 0) \ mHeight) * mHeight
+'    End If
+'    If nTop > txtFldGet.Count * mHeight Then
+'        VScroll.Value = nTop - mHeight
+'    End If
+'    If (txtFldGet.Count * (txtFldGet(0).Height + 20)) > VScroll.Height Then
+'        VScroll.Visible = True
+'    Else
+'        VScroll.Visible = False
+'    End If
+End Sub
+
+Private Sub cmdSave_Click()
+    Dim X As Integer, mFld As String
+    'Add By Jignesh 12-03-2010 for Suraj Check validaiton in Addons Table's NotEdit field
+    'If Addons.NotEdit=1 then check addon value with All Addons.Dft & not match than exit sub
+    
+    
+    'Add By Jignesh 08-06-2010
+    If Dir(App.Path + "\TfatAddonBlankValidate.Inf") <> "" Then
+        Dim mStr As String
+        mStr = UCase(xMain.ReadFile(App.Path + "TfatAddonBlankValidate.Inf"))
+        If InStr(mStr, UCase(Me.Tag)) <> 0 Then
+            If XStd.FieldOfTable("Addons", "Fld", " SubType='@D' And Branch='" & xMain.gsCurBranch & "' And NotEdit=1") <> "" Then
+                For X = 0 To txtFldGet.count - 1
+                    If XStd.FieldOfTable("Addons", "Fld", " SubType='@D' and Branch='" & xMain.gsCurBranch & "' And Fld='" & Trim(lblFldSno(X).Caption) & "' and NotEdit=1") <> "" Then
+                        If XStd.FieldOfTable("Addons", "Dft", " SubType='@D' and Branch='" & xMain.gsCurBranch & "' And Fld='" & Trim(lblFldSno(X).Caption) & "' and NotEdit=1 and Upper(Dft)='" & UCase(txtFldGet(X).Text) & "'") = "" Then
+                            XStd.nMsgBox "Value of " + lblFldSno(X).Caption + " " + Trim(lblFldName(X).Caption) + " is not match with selection parameter. Can't Accept", vbOKOnly + vbInformation
+                            Exit Sub
+                        End If
+                    End If
+                Next
+            End If
+        End If
+    Else
+        'original string add on 12-03-2010
+        If XStd.FieldOfTable("Addons", "Fld", " SubType='@D' And Branch='" & xMain.gsCurBranch & "' And NotEdit=1") <> "" Then
+            For X = 0 To txtFldGet.count - 1
+                If XStd.FieldOfTable("Addons", "Fld", " SubType='@D' and Branch='" & xMain.gsCurBranch & "' And Fld='" & Trim(lblFldSno(X).Caption) & "' and NotEdit=1") <> "" Then
+                    If XStd.FieldOfTable("Addons", "Dft", " SubType='@D' and Branch='" & xMain.gsCurBranch & "' And Fld='" & Trim(lblFldSno(X).Caption) & "' and NotEdit=1 and Upper(Dft)='" & UCase(txtFldGet(X).Text) & "'") = "" Then
+                        XStd.nMsgBox "Value of " + lblFldSno(X).Caption + " " + Trim(lblFldName(X).Caption) + " is not match with selection parameter. Can't Accept", vbOKOnly + vbInformation
+                        Exit Sub
+                    End If
+                End If
+            Next
+        End If
+    End If
+    
+    
+    Me.Tag = ""
+    For X = 0 To txtFldGet.count - 1
+'        If (bDirectCheck = True And txtFldGet(X).Visible And txtFldGet(X).Enabled) Then
+        If (bDirectCheck = True And txtFldGet(X).Enabled) Then
+            If lblFldName(X).Tag = "Y" And Trim(txtFldGet(X).Text) = "" Then
+                If lCheck = True Then
+                   If chkSelect(X).Value = 0 Then
+                      GoTo 1
+                   End If
+                End If
+                mFld = Trim(lblFldName(X).Caption)
+                If Right(mFld, 1) = ":" Then mFld = Left(mFld, Len(mFld) - 1)
+                Me.Tag = "InCorrect"
+                MsgBox mFld & " Can't be Blank..", vbCritical + vbOKOnly
+                If txtFldGet(X).Visible And txtFldGet(X).Enabled Then txtFldGet(X).SetFocus
+'                frmItemAddOnGet.Show vbModal
+                Exit Sub
+            End If
+        End If
+1
+    Next
+    '
+    For X = 0 To txtFldGet.count - 1
+        If (bDirectCheck = True And txtFldGet(X).Visible And txtFldGet(X).Enabled) Then
+            If Len(txtFldGet(X).Text) > Val(Mid(txtFldGet(X).Tag, 2)) Then  'And Left(txtFldGet(x).Tag, 1) <> "D" Then
+            ''If Len(txtFldGet(x).Text) > val(txtFldGet(x).Tag) Then
+                mFld = Trim(lblFldName(X).Caption)
+                If Right(mFld, 1) = ":" Then mFld = Left(mFld, Len(mFld) - 1)
+                Me.Tag = "InCorrect"
+                MsgBox "Maximum Characters allowed: " & Val(txtFldGet(X).Tag) & " for " & mFld
+                Exit Sub
+            End If
+        End If
+    Next
+    Me.Tag = "S"s
+    If Me.Visible Then Me.Hide
+End Sub
+
+Private Sub cmdCancel_Click()
+    Dim n As Integer
+    For n = 0 To txtFldGet.count - 1
+        txtFldGet(n) = mArr(n)
+    Next
+    Me.Tag = "C"
+    Me.Hide
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = 13 Then
+        KeyAscii = 0
+        SendKeys "{Tab}"
+    End If
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, y As Single)
+    If Button = vbLeftButton Then XStd.MoveTheForm Me.hwnd
+End Sub
+
+Private Sub cmdHelp_Click()
+    Me.WhatsThisMode
+End Sub
+
+Private Sub VScroll_Scroll()
+    VScroll_Change
+End Sub
+

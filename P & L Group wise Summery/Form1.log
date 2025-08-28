@@ -1,0 +1,14 @@
+Line 22: Class ProjetXPButton.XPButton of control CmdSelectAll was not a loaded control class.
+Line 50: Class ProjetXPButton.XPButton of control CmdGenerate was not a loaded control class.
+Line 28: The property name _ExtentX in CmdSelectAll is invalid.
+Line 29: The property name _ExtentY in CmdSelectAll is invalid.
+Line 30: The property name Caption in CmdSelectAll is invalid.
+Line 56: The property name _ExtentX in CmdGenerate is invalid.
+Line 57: The property name _ExtentY in CmdGenerate is invalid.
+Line 58: The property name Caption in CmdGenerate is invalid.
+Line 28: The property name _ExtentX in CmdSelectAll is invalid.
+Line 29: The property name _ExtentY in CmdSelectAll is invalid.
+Line 30: The property name Caption in CmdSelectAll is invalid.
+Line 56: The property name _ExtentX in CmdGenerate is invalid.
+Line 57: The property name _ExtentY in CmdGenerate is invalid.
+Line 58: The property name Caption in CmdGenerate is invalid.

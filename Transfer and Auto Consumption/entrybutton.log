@@ -1,0 +1,12 @@
+Line 11: Property ToolboxBitmap in ucentrybutton had an invalid file reference.
+Line 15: Property DownPicture in cmdexit had an invalid file reference.
+Line 27: Property Picture in cmdexit had an invalid file reference.
+Line 48: Property Picture in cmdnext had an invalid file reference.
+Line 68: Property Picture in cmdedit had an invalid file reference.
+Line 88: Property Picture in cmddelete had an invalid file reference.
+Line 108: Property Picture in cmdfind had an invalid file reference.
+Line 128: Property Picture in cmdsave had an invalid file reference.
+Line 148: Property Picture in cmdcancel had an invalid file reference.
+Line 168: Property Picture in cmdprint had an invalid file reference.
+Line 188: Property Picture in cmdprev had an invalid file reference.
+Line 208: Property Picture in cmdadd had an invalid file reference.

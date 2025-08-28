@@ -1,0 +1,5 @@
+MainProcCommon = 0, 0, 0, 0, C
+FrmMonthly = 52, 52, 846, 478, Z, 25, 25, 917, 476, C
+MainProcOwnHRD = 0, 0, 0, 0, C
+frmGridPrint = 0, 0, 0, 0, C, 25, 25, 854, 450, C
+FrmSalaryUpdate = 0, 0, 0, 0, C, 75, 75, 904, 500, C

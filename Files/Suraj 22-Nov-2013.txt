@@ -1,0 +1,22 @@
+* Production :- 
+
+Short Qty :- 
+
+1.Pcs (Pending2 from qty2 update in Internal Order/ Workorder)
+2.Internal Order pending Qty update on second Qty (Update second qty of Workorder)
+3.Workorder pending qty update on Second Qty (Update second qty of Internal Order)
+4.Planning copy pending qty update on second Qty
+
+Note : - Pending2 Field Open.
+
+5.Internal order pending then new workorder entry done or not 
+6.Sales Challan 
+7.Pending Internal order Sno shown in List at the time of Workorder 
+
+
+* Payroll :- 
+
+
+
+
+

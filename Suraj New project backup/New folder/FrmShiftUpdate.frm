@@ -1,0 +1,137 @@
+VERSION 5.00
+'Object Offset: 457205
+Begin VB.Form FrmShiftUpdate
+     BackColor = 12648447  ' GuiOpcode: 3 Offset Dec: 427229
+     ScaleMode = 1  ' GuiOpcode: 25 Offset Dec: 427234
+     WhatsThisButton = -1  ' GuiOpcode: 66 Offset Dec: 427237
+     BorderStyle = 1  ' GuiOpcode: 34 Offset Dec: 427239
+     LinkTopic = "Form1"  ' GuiOpcode: 36 Offset Dec: 427246
+     MaxButton = -1  ' GuiOpcode: 38 Offset Dec: 427255
+     MinButton = -1  ' GuiOpcode: 39 Offset Dec: 427257
+     ControlBox = -1  ' GuiOpcode: 40 Offset Dec: 427259
+     ClientLeft = 72
+     ClientTop = 120
+     ClientWidth = 12780
+     ClientHeight = 8568
+     Appearance = 0  ' GuiOpcode: 65 Offset Dec: 427278
+     'Object Offset: 427281
+     Begin VB.TextBox Txtip1
+          Left = 7080
+          Top = 840
+          Height = 315
+          Width = 1935
+          Text = "192.168.1.201"  ' GuiOpcode: 11 Offset Dec: 427306
+          TabIndex = 30  ' GuiOpcode: 18 Offset Dec: 427323
+               BeginProperty Font
+                    Name = "Tahoma"
+                    Size = 9
+                    Charset = 0
+                    Weight = 700
+                    Italic = 0
+                    Underline = 0
+                    Strikethrough = 0
+               EndProperty
+          Appearance = 0  ' GuiOpcode: 48 Offset Dec: 427344
+     End
+     'Object Offset: 427347
+     Begin VB.TextBox txtport1
+          Left = 9720
+          Top = 840
+          Height = 315
+          Width = 1095
+          Text = "4370"  ' GuiOpcode: 11 Offset Dec: 427374
+          TabIndex = 29  ' GuiOpcode: 18 Offset Dec: 427382
+               BeginProperty Font
+                    Name = "Tahoma"
+                    Size = 9
+                    Charset = 0
+                    Weight = 700
+                    Italic = 0
+                    Underline = 0
+                    Strikethrough = 0
+               EndProperty
+          Appearance = 0  ' GuiOpcode: 48 Offset Dec: 427403
+     End
+     'Object Offset: 427406
+     Begin VB.CommandButton CmdConnect1
+          Caption = "&Connect"  ' GuiOpcode: 1 Offset Dec: 427427
+          BackColor = 16777215  ' GuiOpcode: 3 Offset Dec: 427439
+          Left = 11040
+          Top = 840
+          Height = 315
+          Width = 1455
+          TabIndex = 28  ' GuiOpcode: 17 Offset Dec: 427453
+               BeginProperty Font
+                    Name = "Trebuchet MS"
+                    Size = 9.6
+                    Charset = 0
+                    Weight = 700
+                    Italic = 0
+                    Underline = 0
+                    Strikethrough = 0
+               EndProperty
+          Appearance = 0  ' GuiOpcode: 31 Offset Dec: 427480
+          Style = 1  ' GuiOpcode: 41 Offset Dec: 427482
+     End
+     'Object Offset: 427485
+     Begin VB.CommandButton CmdConnect
+          Caption = "&Connect"  ' GuiOpcode: 1 Offset Dec: 427505
+          BackColor = 16777215  ' GuiOpcode: 3 Offset Dec: 427517
+          Left = 4560
+          Top = 840
+          Height = 315
+          Width = 1455
+          TabIndex = 25  ' GuiOpcode: 17 Offset Dec: 427531
+               BeginProperty Font
+                    Name = "Trebuchet MS"
+                    Size = 9.6
+                    Charset = 0
+                    Weight = 700
+                    Italic = 0
+                    Underline = 0
+                    Strikethrough = 0
+               EndProperty
+          Appearance = 0  ' GuiOpcode: 31 Offset Dec: 427558
+          Style = 1  ' GuiOpcode: 41 Offset Dec: 427560
+     End
+     'Object Offset: 427563
+     Begin VB.PictureBox Picture3
+          BackColor = 8780529  ' GuiOpcode: 1 Offset Dec: 427581
+          ForeColor = -2147483640  ' GuiOpcode: 4 Offset Dec: 427586
+          Left = 240
+          Top = 1560
+          Height = 1095
+          Width = 12255
+          TabIndex = 14  ' GuiOpcode: 18 Offset Dec: 427600
+          ScaleMode = 1  ' GuiOpcode: 26 Offset Dec: 427603
+          Appearance = 0  ' GuiOpcode: 59 Offset Dec: 427608
+          'Object Offset: 427611
+          Begin VB.Checkbox ChkLocation
+               Caption = "&Location"  ' GuiOpcode: 1 Offset Dec: 427632
+               BackColor = 8780529  ' GuiOpcode: 3 Offset Dec: 427645
+               ForeColor = -2147483640  ' GuiOpcode: 4 Offset Dec: 427650
+               Left = 120
+               Top = 120
+               Height = 270
+               Width = 1095
+               TabIndex = 24  ' GuiOpcode: 18 Offset Dec: 427664
+                    BeginProperty Font
+                         Name = "Trebuchet MS"
+                         Size = 9.6
+                         Charset = 0
+                         Weight = 700
+                         Italic = 0
+                         Underline = 0
+                         Strikethrough = 0
+                    EndProperty
+               Appearance = -256  ' GuiOpcode: 34 Offset Dec: 427691
+          End
+          'Object Offset: 374473
+
+'Generated by Semi VB Decompiler -vbgamer45
+Sub OpenRsAdd()
+End Sub
+Sub NullValueCheck()
+End Sub
+Sub ComboDataSelect()
+End Sub

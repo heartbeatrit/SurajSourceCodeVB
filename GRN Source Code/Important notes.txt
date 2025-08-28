@@ -1,0 +1,20 @@
+DATEENTRY - INWARD CHALLAN
+
+
+PICKDATA - PURCHASE ORDER
+
+
+
+
+ inactive field remove from enter key press : Machine,
+by default from transaction classification :: -> process,stores,rate, per,value,process,machine,narration,wonumber,
+quality wise reason selection 
+
+
+
+
+after enter on date cursor should be go in new product entry.
+after click on accept any detail should not be change pick as per last.
+
+
+

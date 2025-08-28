@@ -1,0 +1,30 @@
+******* Delivery Letter Register ********
+Select S.DocDate as DoLeDate,I.Name as Model ,Address.Name as CustName, Address.Tel1+' '+Address.Tel2 as TelNo ,  S.BillNumber as ChassisNo, M.Name  as SalesmanName ,Abs(s.Qty) as Qty,Convert(Varchar(10),S.DocDate,112) as Date,BillNo=IsNull(Bill.Srl,'')          
+
+From Stock S    
+
+Inner Join Sales L on L.Type=S.Type  And L.Prefix=S.Prefix    and L.Srl=S.Srl  And  L.Branch=S.Branch       
+
+Inner Join ItemMaster I  on I.Code = S.Code   And I.Name   in  (~Model) 
+
+Inner Join Salesman M on M.Code=L.Salesman  And M.Name   in   (~Salesman)     And M.Branch=S.Branch       
+
+Inner Join Address on Address.Code=L.Code  And Address.Branch=S.Branch      
+
+Left outer Join Sales Bill on Bill.Code=L.Code And Bill.SubType='RS'  And Bill.Branch=L.Branch              
+s
+Where S.DocDate Between '~FromDate' And '~ToDate'    And  S.Branch=~Branch    And (  
+(S.SubType='OC' And S.Type='ODO') Or ( S.DocDate Between '~FromDate'   And '~ToDate'  And S.Subtype='RS' and  S.billnumber+S.Code Not In (Select   Billnumber+Code   From         stock a where SubType='OC' And Type='ODO' and branch=~Branch))
+         )     
+
+
+!!{Para FromDate#D#10  %  ToDate#D#10 
+
+% Model#SQX#Select Name as Model from ItemMaster where Flag='L' order by Name#Model 
+
+% Salesman#SQX#Select Name   as  Salesman from  Salesman Where    Branch=~Branch  order by Name#Salesman}
+
+
+
+
+***********

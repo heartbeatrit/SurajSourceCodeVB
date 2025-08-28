@@ -1,0 +1,59 @@
+Line 91: Class MSFlexGridLib.MSFlexGrid of control GridOA was not a loaded control class.
+Line 110: Class MSFlexGridLib.MSFlexGrid of control GridOAProd was not a loaded control class.
+Line 128: Class MSFlexGridLib.MSFlexGrid of control GridSales was not a loaded control class.
+Line 147: Class MSFlexGridLib.MSFlexGrid of control GridPo was not a loaded control class.
+Line 164: Class MSFlexGridLib.MSFlexGrid of control GRID was not a loaded control class.
+Line 183: Class MSFlexGridLib.MSFlexGrid of control GridDom was not a loaded control class.
+Line 97: The property name _ExtentX in GridOA is invalid.
+Line 98: The property name _ExtentY in GridOA is invalid.
+Line 99: The property name _Version in GridOA is invalid.
+Line 100: The property name RowHeightMin in GridOA is invalid.
+Line 102: The property name BackColorFixed in GridOA is invalid.
+Line 103: The property name BackColorBkg in GridOA is invalid.
+Line 104: The property name GridColor in GridOA is invalid.
+Line 105: The property name GridLinesFixed in GridOA is invalid.
+Line 106: The property name AllowUserResizing in GridOA is invalid.
+Line 116: The property name _ExtentX in GridOAProd is invalid.
+Line 117: The property name _ExtentY in GridOAProd is invalid.
+Line 118: The property name _Version in GridOAProd is invalid.
+Line 119: The property name RowHeightMin in GridOAProd is invalid.
+Line 120: The property name BackColorFixed in GridOAProd is invalid.
+Line 121: The property name BackColorBkg in GridOAProd is invalid.
+Line 122: The property name GridColor in GridOAProd is invalid.
+Line 123: The property name GridLinesFixed in GridOAProd is invalid.
+Line 124: The property name AllowUserResizing in GridOAProd is invalid.
+Line 134: The property name _ExtentX in GridSales is invalid.
+Line 135: The property name _ExtentY in GridSales is invalid.
+Line 136: The property name _Version in GridSales is invalid.
+Line 137: The property name RowHeightMin in GridSales is invalid.
+Line 139: The property name BackColorFixed in GridSales is invalid.
+Line 140: The property name BackColorBkg in GridSales is invalid.
+Line 141: The property name GridColor in GridSales is invalid.
+Line 142: The property name GridLinesFixed in GridSales is invalid.
+Line 143: The property name AllowUserResizing in GridSales is invalid.
+Line 153: The property name _ExtentX in GridPo is invalid.
+Line 154: The property name _ExtentY in GridPo is invalid.
+Line 155: The property name _Version in GridPo is invalid.
+Line 156: The property name RowHeightMin in GridPo is invalid.
+Line 157: The property name BackColorBkg in GridPo is invalid.
+Line 158: The property name GridColor in GridPo is invalid.
+Line 159: The property name GridLinesFixed in GridPo is invalid.
+Line 160: The property name AllowUserResizing in GridPo is invalid.
+Line 170: The property name _ExtentX in GRID is invalid.
+Line 171: The property name _ExtentY in GRID is invalid.
+Line 172: The property name _Version in GRID is invalid.
+Line 173: The property name RowHeightMin in GRID is invalid.
+Line 175: The property name BackColorFixed in GRID is invalid.
+Line 176: The property name BackColorBkg in GRID is invalid.
+Line 177: The property name GridColor in GRID is invalid.
+Line 178: The property name GridLinesFixed in GRID is invalid.
+Line 179: The property name AllowUserResizing in GRID is invalid.
+Line 189: The property name _ExtentX in GridDom is invalid.
+Line 190: The property name _ExtentY in GridDom is invalid.
+Line 191: The property name _Version in GridDom is invalid.
+Line 192: The property name RowHeightMin in GridDom is invalid.
+Line 194: The property name BackColorFixed in GridDom is invalid.
+Line 195: The property name BackColorBkg in GridDom is invalid.
+Line 196: The property name GridColor in GridDom is invalid.
+Line 197: The property name GridLinesFixed in GridDom is invalid.
+Line 198: The property name AllowUserResizing in GridDom is invalid.

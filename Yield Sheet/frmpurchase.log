@@ -1,0 +1,21 @@
+Line 31: Class nApplication.datecontrol of control datemfg was not a loaded control class.
+Line 1222: Class nApplication.docno of control docno was not a loaded control class.
+Line 1232: Class nApplication.addon of control addon was not a loaded control class.
+Line 1242: Class nApplication.excise of control excise was not a loaded control class.
+Line 1252: Class nApplication.addon of control prodaddon was not a loaded control class.
+Line 1700: Class nApplication.datecontrol of control datechallan was not a loaded control class.
+Line 1781: Class nApplication.datecontrol of control datedoc was not a loaded control class.
+Line 37: The property name _ExtentX in datemfg is invalid.
+Line 38: The property name _ExtentY in datemfg is invalid.
+Line 1229: The property name _ExtentX in docno is invalid.
+Line 1230: The property name _ExtentY in docno is invalid.
+Line 1239: The property name _ExtentX in addon is invalid.
+Line 1240: The property name _ExtentY in addon is invalid.
+Line 1249: The property name _ExtentX in excise is invalid.
+Line 1250: The property name _ExtentY in excise is invalid.
+Line 1259: The property name _ExtentX in prodaddon is invalid.
+Line 1260: The property name _ExtentY in prodaddon is invalid.
+Line 1706: The property name _ExtentX in datechallan is invalid.
+Line 1707: The property name _ExtentY in datechallan is invalid.
+Line 1787: The property name _ExtentX in datedoc is invalid.
+Line 1788: The property name _ExtentY in datedoc is invalid.

@@ -1,0 +1,81 @@
+E:\C#\IFace\RTEvents\bin\Release\RTEvents.exe
+E:\C#\IFace\RTEvents\bin\Release\RTEvents.pdb
+E:\C#\IFace\RTEvents\bin\Release\Interop.zkemkeeper.dll
+E:\C#\IFace\RTEvents\bin\Release\AxInterop.zkemkeeper.dll
+E:\C#\IFace\RTEvents\obj\Release\ResolveAssemblyReference.cache
+E:\C#\IFace\RTEvents\obj\Release\Interop.zkemkeeper.dll
+E:\C#\IFace\RTEvents\obj\Release\AxInterop.zkemkeeper.dll
+E:\C#\IFace\RTEvents\obj\Release\RTEvents.csproj.ResolveComReference.cache
+E:\C#\IFace\RTEvents\obj\Release\RTEvents.RTEventsMain.resources
+E:\C#\IFace\RTEvents\obj\Release\RTEvents.Properties.Resources.resources
+E:\C#\IFace\RTEvents\obj\Release\RTEvents.csproj.GenerateResource.Cache
+E:\C#\IFace\RTEvents\obj\Release\RTEvents.exe
+E:\C#\IFace\RTEvents\obj\Release\RTEvents.pdb
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\obj\Release\Interop.zkemkeeper.dll
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\obj\Release\AxInterop.zkemkeeper.dll
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\obj\Release\RTEvents.csproj.ResolveComReference.cache
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\obj\Release\RTEvents.exe
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\obj\Release\RTEvents.pdb
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\bin\Release\RTEvents.exe
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\bin\Release\RTEvents.pdb
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\bin\Release\Interop.zkemkeeper.dll
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\bin\Release\AxInterop.zkemkeeper.dll
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\obj\Release\ResolveAssemblyReference.cache
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\obj\Release\RTEvents.RTEventsMain.resources
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\obj\Release\RTEvents.Properties.Resources.resources
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\obj\Release\GenerateResource-ResGen.read.1.tlog
+G:\Communication_Protocol_SDK(32Bit_Ver6.2.4.1)\Communication Protocol SDK(32Bit Ver6.2.4.1)\Demo\C#\IFace\RTEvents\obj\Release\GenerateResource-ResGen.write.1.tlog
+F:\OFFICE DATA\Pankaj\RTEvents\obj\Release\RTEvents.csproj.ResolveComReference.cache
+F:\OFFICE DATA\Pankaj\RTEvents\obj\Release\RTEvents.exe
+F:\OFFICE DATA\Pankaj\RTEvents\obj\Release\RTEvents.pdb
+F:\OFFICE DATA\Pankaj\RTEvents\bin\Release\RTEvents.exe
+F:\OFFICE DATA\Pankaj\RTEvents\bin\Release\RTEvents.pdb
+F:\OFFICE DATA\Pankaj\RTEvents\bin\Release\Interop.zkemkeeper.dll
+F:\OFFICE DATA\Pankaj\RTEvents\bin\Release\AxInterop.zkemkeeper.dll
+F:\OFFICE DATA\Pankaj\RTEvents\obj\Release\ResolveAssemblyReference.cache
+F:\OFFICE DATA\Pankaj\RTEvents\obj\Release\Interop.zkemkeeper.dll
+F:\OFFICE DATA\Pankaj\RTEvents\obj\Release\AxInterop.zkemkeeper.dll
+F:\OFFICE DATA\Pankaj\RTEvents\obj\Release\RTEvents.RTEventsMain.resources
+F:\OFFICE DATA\Pankaj\RTEvents\obj\Release\RTEvents.Properties.Resources.resources
+F:\OFFICE DATA\Pankaj\RTEvents\obj\Release\GenerateResource-ResGen.read.1.tlog
+F:\OFFICE DATA\Pankaj\RTEvents\obj\Release\GenerateResource-ResGen.write.1.tlog
+F:\OFFICE DATA\Pankaj\RTEvents\bin\Release\RTEvents.exe.manifest
+F:\OFFICE DATA\Pankaj\RTEvents\bin\Release\RTEvents.application
+F:\OFFICE DATA\Pankaj\RTEvents\obj\Release\RTEvents.exe.manifest
+F:\OFFICE DATA\Pankaj\RTEvents\obj\Release\RTEvents.application
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\obj\Release\Interop.zkemkeeper.dll
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\obj\Release\AxInterop.zkemkeeper.dll
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\obj\Release\RTEvents.csproj.ResolveComReference.cache
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\obj\Release\RTEvents.exe
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\obj\Release\RTEvents.pdb
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\bin\Release\RTEvents.exe.manifest
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\bin\Release\RTEvents.application
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\bin\Release\RTEvents.exe
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\obj\Release\ResolveAssemblyReference.cache
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\obj\Release\RTEvents.RTEventsMain.resources
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\obj\Release\RTEvents.Properties.Resources.resources
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\obj\Release\GenerateResource-ResGen.read.1.tlog
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\obj\Release\GenerateResource-ResGen.write.1.tlog
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\obj\Release\RTEvents.exe.manifest
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\obj\Release\RTEvents.application
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\bin\Release\RTEvents.pdb
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\bin\Release\Interop.zkemkeeper.dll
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE\Update Attendance\bin\Release\AxInterop.zkemkeeper.dll
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\obj\Release\Interop.zkemkeeper.dll
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\obj\Release\AxInterop.zkemkeeper.dll
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\obj\Release\RTEvents.csproj.ResolveComReference.cache
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\obj\Release\RTEvents.exe
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\obj\Release\RTEvents.pdb
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\bin\Release\RTEvents.exe.manifest
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\bin\Release\RTEvents.application
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\bin\Release\RTEvents.exe
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\bin\Release\RTEvents.pdb
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\bin\Release\Interop.zkemkeeper.dll
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\bin\Release\AxInterop.zkemkeeper.dll
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\obj\Release\ResolveAssemblyReference.cache
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\obj\Release\RTEvents.RTEventsMain.resources
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\obj\Release\RTEvents.Properties.Resources.resources
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\obj\Release\GenerateResource-ResGen.read.1.tlog
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\obj\Release\GenerateResource-ResGen.write.1.tlog
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\obj\Release\RTEvents.exe.manifest
+G:\VB Application\Server Source Code\Suraj Source Code Latest\Source Code - Suraj\Programme\IFACE MACHINE UPDATE WITH OUT Duplicate\Update Attendance\obj\Release\RTEvents.application

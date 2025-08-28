@@ -1,0 +1,68 @@
+module for --> Restaurant , Take Away -- Food Parcel, home Delivery , Room services-Hospitality
+ddefine in outlet master
+
+
+
+Misc. sales -- weafer , buiscuit
+
+
+Cash calculation - coin calculation
+
+Table assign to captain
+
+menu master - 0 rate not save in menu
+
+
+If kotrinter = "" in Menu master then kot will print in itemmaster.store
+
+Define non discontable Item in Menu Master
+
+outlet master 
+	--> check stop kot,stop bill etc.... use it in counter sale,pizza hut
+	kot type= sales order type
+	settlement - receipt type
+	remove -> 
+
+kot 
+	split bill concept
+	
+settlement - Food coupan , gift  coupan
+	barcode concept - uniq coupan no. concept
+
+currency & coin master -> cash balance & other calc.
+
+member card : 
+
+add Toke No. while billgenerate & update it in WorkingInfo
+
+
+
+
+******************** Checking List Dipak
+
+
+
+max. 6 dec. set in Bom report & entry time
+Printing of MRP
+show qty. of finish goods
+In Bom Entry, shown finishi item's cost as per standard rate.
+
+Check item code in Inv. adjustment entry select Bom update.
+
+Packing material ..   in sales entry, set command button, after click on this button show all packing material item & 
+  user will tick on required packing material. It should be consume after save sales entry
+Prepack raw material will be set in Bom. 
+
+Stock ledger - right now sales item not deduct in stock ledger
+
+Food Cost
+
+
+
+
+
+
+
+
+
+

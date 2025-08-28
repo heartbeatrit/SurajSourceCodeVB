@@ -1,0 +1,28 @@
+Line 348: Class Payroll.jcbutton of control CmdSave was not a loaded control class.
+Line 404: Class Payroll.jcbutton of control CmdExcel was not a loaded control class.
+Line 428: Class Payroll.jcbutton of control CmdCancel was not a loaded control class.
+Line 492: Class Payroll.jcbutton of control CmdRefresh was not a loaded control class.
+Line 354: The property name _ExtentX in CmdSave is invalid.
+Line 355: The property name _ExtentY in CmdSave is invalid.
+Line 356: The property name ButtonStyle in CmdSave is invalid.
+Line 368: The property name Caption in CmdSave is invalid.
+Line 369: The property name UseMaskCOlor in CmdSave is invalid.
+Line 370: The property name MaskColor in CmdSave is invalid.
+Line 410: The property name _ExtentX in CmdExcel is invalid.
+Line 411: The property name _ExtentY in CmdExcel is invalid.
+Line 412: The property name ButtonStyle in CmdExcel is invalid.
+Line 424: The property name Caption in CmdExcel is invalid.
+Line 425: The property name UseMaskCOlor in CmdExcel is invalid.
+Line 426: The property name MaskColor in CmdExcel is invalid.
+Line 434: The property name _ExtentX in CmdCancel is invalid.
+Line 435: The property name _ExtentY in CmdCancel is invalid.
+Line 436: The property name ButtonStyle in CmdCancel is invalid.
+Line 447: The property name Caption in CmdCancel is invalid.
+Line 448: The property name UseMaskCOlor in CmdCancel is invalid.
+Line 449: The property name MaskColor in CmdCancel is invalid.
+Line 498: The property name _ExtentX in CmdRefresh is invalid.
+Line 499: The property name _ExtentY in CmdRefresh is invalid.
+Line 500: The property name ButtonStyle in CmdRefresh is invalid.
+Line 512: The property name Caption in CmdRefresh is invalid.
+Line 513: The property name UseMaskCOlor in CmdRefresh is invalid.
+Line 514: The property name MaskColor in CmdRefresh is invalid.

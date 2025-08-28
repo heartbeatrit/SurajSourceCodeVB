@@ -1,0 +1,175 @@
+StockExcise
+*******
+rssales.Open "select * from Stock Where  yearcode='" + xYearCode + "' and Branch='" + gBranch + "' And Type='" + xtype + "' and prefix='" + xPrefix + "' and srl='" + xsrl + "' and Qty>0", CnnDatabase, adOpenKeyset, adLockPessimistic
+    If rssales.EOF = False Then
+        rsExcise.CursorLocation = adUseClient
+        rsExcise.Open "select * from stockexcise where 1=2", CnnDatabase, adOpenKeyset, adLockPessimistic, adCmdText
+        rssales.MoveFirst
+        Do Until rssales.EOF
+            With rsExcise
+                .AddNew
+                'NullValueCheck rsExcise
+                .Fields("YearCode") = rssales.Fields("YearCode")
+                .Fields("Branch") = rssales.Fields("Branch")
+                .Fields("Type") = rssales.Fields("Type")
+                .Fields("Prefix") = rssales.Fields("Prefix")
+                .Fields("Srl") = rssales.Fields("Srl")
+                .Fields("Sno") = rssales.Fields("Sno")
+                .Fields("Code") = rssales.Fields("Code")
+                .Fields("Qty") = rssales.Fields("Qty")
+                .Fields("AssRate") = rssales.Fields("Rate")
+                .Fields("AssAmt") = rssales.Fields("amt")
+                .Fields("ExcRate") = Val(txtexcrate.text)
+                .Fields("ExcAmt") = Round(rssales.Fields("amt") * Val(txtexcrate.text) / 100, 2)
+                .Fields("ExcInvNo") = IIf(txtinvno.text <> "", txtinvno.text, IIf(xbillnumber <> "", xbillnumber, ""))
+                .Fields("TotExcAmt") = Val(txtexcise.text)
+                .Fields("TotExcRate") = Val(txtexcrate.text)
+                .Fields("TotAssAmt") = Val(txtassessable.text)
+                    'Dim xexciseas As String
+                    If FrmSubCont.cmbExcise.text = "None" Then
+                       xexciseas = 0
+                    Else
+                       xexciseas = 2
+                    End If
+                .Fields("CessAmt") = Round(!ExcAmt * Val(txtexcrate.text) / 100, 2)
+                .Fields("SHECessAmt") = Round(!ExcAmt * Val(txtshsrate.text) / 100, 2)
+                
+                .Fields("ExciseAs") = xexciseas
+                .Fields("MainType") = rssales.Fields("MainType")
+                .Fields("SubType") = rssales.Fields("SubType")
+                .Fields("DocDate") = rssales.Fields("DocDate")
+                .Fields("Excise000009993") = Val(txtexcise.text)
+                .Fields("Excise000100000") = 0
+                .Fields("Excise000009987") = 0
+                .Fields("Excise000009998") = Val(txtexcise.text)
+                .Fields("Excise000009995") = 0
+                .Fields("Excise000009999") = 0
+                .Fields("ECCode") = mexciseas
+                .Fields("ExciseRebate") = IIf(chkclaim.Value = 1, 1, 0)
+                .Fields("IsNotExcise") = 0
+                mtariff = FindValue("select tariff from itemmaster where code='" + rssales.Fields("code") + "'")
+                .Fields("Tariff") = IIf(mtariff <> "", mtariff, "")
+                .Fields("TouchValue") = rssales.Fields("TouchValue")
+                .Fields("Authorise") = rssales.Fields("Authorise")
+                .Fields("AuthIds") = rssales.Fields("AuthIds")
+                .Fields("Qty2") = rssales.Fields("Qty2")
+                .Fields("Unit2") = rssales.Fields("Unit2")
+                .Fields("Unit") = rssales.Fields("Unit")
+                .Fields("Rate") = rssales.Fields("Rate")
+                .Fields("HWSerial") = rssales.Fields("HWSerial")
+                .Fields("ExcDate") = dateexcise.mDocDate
+                .Fields("TotQty") = xqty
+                .Fields("ExciseReason") = IIf(txtreason.text <> "", txtreason.text, "")
+                .Fields("ReasonType") = cmbreason.ListIndex
+                .Fields("ExcUnits") = ""
+                .Fields("RateType") = 0
+                .Fields("AmoRate") = 0
+                .Fields("cRate") = 0
+                .Fields("Cess") = Val(txtcessrate.text)
+                .Fields("TotCessAmt") = Val(txtcess.text)
+                .Fields("TotCess") = Val(txtcessrate.text)
+                .Fields("BEDAmt") = Val(txtexcise.text)
+                .Fields("TotBEDAmt") = Val(txtexcise.text)
+                .Fields("Excise000009986") = 0
+                .Fields("Excise000100006") = 0
+                .Fields("MRPRate") = 0
+                .Fields("AbtRate") = 0
+                .Fields("FirstSno") = rssales.Fields("FirstSno")
+                .Fields("AssRateOrg") = 0
+                .Fields("QtyEqsn") = ""
+                .Fields("Excise000009985") = 0
+                .Fields("Excise000100007") = 0
+                .Fields("HWSERIAL2") = rssales.Fields("HWSERIAL2")
+                .Fields("Excise000009983") = 0
+                .Fields("Excise000009984") = 0
+                .Fields("SHECess") = Val(txtshsrate.text)
+                .Fields("TotSHECess") = Val(txtshsrate.text)
+                .Fields("TotSHECessAmt") = Val(txtshscess.text)
+                .Fields("ADC") = 0
+                .Fields("ADCAmt") = 0
+                .Fields("Excise000100010") = 0
+                .Fields("TotADC") = 0
+                .Fields("TotADCAmt") = 0
+                .Fields("Excise000009988") = 0
+                .Fields("EnteredBy") = rssales.Fields("EnteredBy")
+                .Fields("Excise000009971") = 0
+                .Fields("Excise000009972") = 0
+                .Fields("Excise000009973") = 0
+                .Fields("Excise000009974") = 0
+                .Fields("Excise000009975") = 0
+                .Fields("Excise000009978") = 0
+                .Fields("Excise000009979") = 0
+                .Fields("Excise000100011") = 0
+                .Fields("Excise000100012") = Val(txtshscess.text)
+                .Fields("Excise000100013") = Val(txtcess.text)
+                .Update
+            End With
+            rssales.MoveNext
+        Loop
+        rsExcise.Close
+*******
+Ledger 
+*******
+rssales.MoveFirst
+        With rsExcise
+            .CursorLocation = adUseClient
+            .Open "Select * from ledger where 1=2", CnnDatabase, adOpenKeyset, adLockOptimistic, adCmdText
+            For i = 0 To 4
+                .AddNew
+                'NullValueRemove rsExcise
+                !YearCode = xYearCode
+                !Branch = gBranch
+                !MainType = "PR"
+                !SubType = "IC"
+                !Type = xtype
+                !Prefix = xPrefix
+                !srl = xsrl
+                !Docdate = rssales!Docdate
+                !CurrName = "INR"
+                !CurrRate = 1
+                !Cheque = ""
+                !RecoFlag = ""
+                !ClearDate = "01/01/1950"
+                !TouchValue = xtouchvalue
+                !Authorise = "A00"
+                !AuthIds = gUser
+                !BillDate = rssales!Docdate
+                !BillNo = xbillnumber
+                !ValueDate = rssales!Docdate
+                !HWSerial = gHWSerial
+                !HWSerial2 = gHWSerial2
+                !EnteredBy = gUser
+                If i = 0 Then
+                    !Sno = "00001"
+                    !Code = "000009993"
+                    !Credit = Val(txtexciseamt.text)
+                    !Debit = 0
+                    !AltCode = "000009998"
+                ElseIf i = 1 Then
+                    !Sno = "00002"
+                    !Code = "000009998"
+                    !Debit = Val(txtexcise.text)
+                    !Credit = 0
+                    !AltCode = "000009993"
+                ElseIf i = 2 Then
+                    !Sno = "00003"
+                    !Code = "000100013"
+                    !Debit = Val(txtcess.text)
+                    !Credit = 0
+                    !AltCode = "000009993"
+                ElseIf i = 3 Then
+                    !Sno = "00004"
+                    !Code = "000100012"
+                    !Debit = Val(txtshscess.text)
+                    !Credit = 0
+                    !AltCode = "000009993"
+                ElseIf i = 4 Then
+                    !Sno = "00005"
+                    !Code = "000100014"
+                    !Debit = Val(txtadc.text)
+                    !Credit = 0
+                    !AltCode = "000009993"
+                End If
+                .Update
+            Next
+    

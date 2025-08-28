@@ -1,0 +1,125 @@
+[Root]
+Most Recent Package=nApplication
+
+
+[Package|nApplication|Root]
+SubWizProgID=PDWizard.SetupPkgSubWiz
+BuildFolder=G:\VB Application\Server Source Code\Suraj Source Code Latest\Production Entry\Production Entry\Package
+
+[Package|nApplication|Configure DAO ISAMs]
+Applicable=No
+
+[Package|nApplication|Configure DAO ODBC]
+JetWorkspace=
+ODBCDirect=
+
+[Package|nApplication|Files Found]
+
+[Package|nApplication|Files Released]
+
+[Package|nApplication|Missing Dependency Information]
+D:\office\Vertical\TFAT-2011\XButtons.OCX=
+C:\Windows\System32\MSHFLXGD.OCX=
+D:\office\Vertical\TFAT-2011\TfatStdLibrary.dll=
+C:\Program Files\Microsoft Office\Office12\MSACC.OLB=
+C:\Windows\System32\MSSTDFMT.DLL=
+C:\Program Files\Common Files\System\ado\msado26.tlb=
+
+[Package|nApplication|Out-of-Date Dependency Information]
+C:\Windows\System32\MSCOMCTL.OCX=
+C:\Windows\System32\MSDATLST.OCX=
+C:\Windows\System32\MSCOMCT2.OCX=
+C:\Windows\System32\TABCTL32.OCX=
+C:\Windows\System32\MSADODC.OCX=
+
+[Package|nApplication|Files Added]
+
+[Package|nApplication|Files Removed]
+
+[Package|nApplication|Files In Project]
+C:\Users\Rits\Desktop\SalesChallan.exe=Yes
+C:\Windows\System32\msvbvm60.dll=Yes
+C:\Windows\System32\oleaut32.dll=Yes
+C:\Windows\System32\olepro32.dll=Yes
+C:\Windows\System32\asycfilt.dll=Yes
+C:\Windows\System32\stdole2.tlb=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\COMCAT.DLL=Yes
+C:\Program Files\Common Files\System\ado\msado26.tlb=Yes
+C:\Windows\System32\MSSTDFMT.DLL=Yes
+C:\Program Files\Microsoft Office\Office12\MSACC.OLB=Yes
+D:\office\Vertical\TFAT-2011\TfatStdLibrary.dll=Yes
+C:\Windows\System32\MSHFLXGD.OCX=Yes
+C:\Windows\System32\MSCOMM32.OCX=Yes
+C:\Windows\System32\MSADODC.OCX=Yes
+C:\Windows\System32\TABCTL32.OCX=Yes
+C:\Windows\System32\MSCOMCT2.OCX=Yes
+C:\Windows\System32\DBLIST32.OCX=Yes
+C:\Windows\System32\MSDATLST.OCX=Yes
+C:\Windows\System32\MSCOMCTL.OCX=Yes
+D:\office\Vertical\TFAT-2011\XButtons.OCX=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP.EXE=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP1.EXE=Yes
+C:\Windows\System32\VB6STKIT.DLL=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\ST6UNST.EXE=Yes
+
+[Package|nApplication|Configure Registry Files]
+Applicable=No
+
+[Package|nApplication|Configure Remote Servers]
+Applicable=No
+
+[Package|nApplication|Install Locations]
+C:\Users\Rits\Desktop\SalesChallan.exe=$(AppPath)
+C:\Windows\System32\msvbvm60.dll=$(WinSysPathSysFile)
+C:\Windows\System32\oleaut32.dll=$(WinSysPathSysFile)
+C:\Windows\System32\olepro32.dll=$(WinSysPathSysFile)
+C:\Windows\System32\asycfilt.dll=$(WinSysPathSysFile)
+C:\Windows\System32\stdole2.tlb=$(WinSysPathSysFile)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\COMCAT.DLL=$(WinSysPathSysFile)
+C:\Program Files\Common Files\System\ado\msado26.tlb=$(WinSysPath)
+C:\Windows\System32\MSSTDFMT.DLL=$(WinSysPath)
+C:\Program Files\Microsoft Office\Office12\MSACC.OLB=$(WinSysPath)
+D:\office\Vertical\TFAT-2011\TfatStdLibrary.dll=$(WinSysPath)
+C:\Windows\System32\MSHFLXGD.OCX=$(WinSysPath)
+C:\Windows\System32\MSCOMM32.OCX=$(WinSysPath)
+C:\Windows\System32\MSADODC.OCX=$(WinSysPath)
+C:\Windows\System32\TABCTL32.OCX=$(WinSysPath)
+C:\Windows\System32\MSCOMCT2.OCX=$(WinSysPath)
+C:\Windows\System32\DBLIST32.OCX=$(WinSysPath)
+C:\Windows\System32\MSDATLST.OCX=$(WinSysPath)
+C:\Windows\System32\MSCOMCTL.OCX=$(WinSysPath)
+D:\office\Vertical\TFAT-2011\XButtons.OCX=$(WinSysPath)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP.EXE=$(AppPath)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP1.EXE=$(WinPath)
+C:\Windows\System32\VB6STKIT.DLL=$(WinSysPathSysFile)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\ST6UNST.EXE=$(WinPath)
+
+[Package|nApplication|Configure Shared Files]
+Applicable=Yes
+C:\Users\Rits\Desktop\SalesChallan.exe=Yes
+
+[Package|nApplication|Distribution]
+Type=single
+Size=
+Title=nApplication
+
+[Package|nApplication|IconGroups]
+Group0=nApplication
+PrivateGroup0=True
+Parent0=$(Programs)
+
+[Package|nApplication|nApplication]
+Icon1=SalesChallan.exe
+Title1=nApplication
+StartIn1=$(AppPath)
+Key1=Icon1
+
+[Package|nApplication|Package]
+PackageFolder=G:\VB Application\Server Source Code\Suraj Source Code Latest\Production Entry\Production Entry\Package
+ProjectFolder=G:\VB Application\Server Source Code\Suraj Source Code Latest\Production Entry\Production Entry
+ServerSideCab=
+File1=G:\VB Application\Server Source Code\Suraj Source Code Latest\Production Entry\Production Entry\Package\setup.exe
+File2=G:\VB Application\Server Source Code\Suraj Source Code Latest\Production Entry\Production Entry\Package\Setup.Lst
+File3=G:\VB Application\Server Source Code\Suraj Source Code Latest\Production Entry\Production Entry\Package\SalesChallan.CAB
+Handler1=PDWizard.FolderDplySubWiz
+Handler2=PDWizard.WebPostDplySubWiz
